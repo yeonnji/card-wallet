@@ -1,0 +1,513 @@
+[
+  {
+    "id": "kb-youth-b",
+    "order": 1,
+    "name": "테스트 카드 A",
+    "short": "테스트A",
+    "issuer": "테스트카드사",
+    "kind": "체크",
+    "target": 200000,
+    "promoEnd": "2026-12-31",
+    "exclusions": [
+      "상품권·포인트리",
+      "선불충전",
+      "관리비",
+      "세금",
+      "무승인교통"
+    ],
+    "spendNote": "",
+    "note": "테스트용 가상 카드",
+    "theme": {
+      "c1": "#FFE24D",
+      "c2": "#F5B301",
+      "d1": "#232529",
+      "ink": "#191713",
+      "sub": "rgba(25,23,19,.62)",
+      "wire": "rgba(20,20,20,.09)"
+    },
+    "groups": [
+      {
+        "key": "pack",
+        "label": "B팩 혜택"
+      },
+      {
+        "key": "promo",
+        "label": "프로모션",
+        "sub": "~26.12.31"
+      }
+    ],
+    "benefits": [
+      {
+        "id": "kb-shop",
+        "group": "pack",
+        "name": "쇼핑멤버십",
+        "type": "rate",
+        "rate": 0.5,
+        "limit": 5000,
+        "note": "네이버플러스 멤버십·쿠팡 와우",
+        "keywords": [
+          "네이버플러스",
+          "네플멤",
+          "쿠팡와우"
+        ]
+      },
+      {
+        "id": "kb-tel",
+        "group": "pack",
+        "name": "통신요금",
+        "type": "rate",
+        "rate": 0.3,
+        "limit": 5000,
+        "note": "SKT·KT·LGU+·Liiv M 자동납부",
+        "keywords": [
+          "skt",
+          "kt",
+          "lgu",
+          "유플러스",
+          "liiv",
+          "통신"
+        ]
+      },
+      {
+        "id": "kb-fashion",
+        "group": "pack",
+        "name": "패션·라이프",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 2000,
+        "note": "무신사·29CM·W컨셉·지그재그·에이블리·올리브영·야놀자",
+        "keywords": [
+          "무신사",
+          "29cm",
+          "w컨셉",
+          "지그재그",
+          "에이블리",
+          "올리브영",
+          "야놀자"
+        ]
+      },
+      {
+        "id": "kb-delivery",
+        "group": "pack",
+        "name": "배달",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 2000,
+        "note": "배달의민족·쿠팡이츠",
+        "keywords": [
+          "배달의민족",
+          "배민",
+          "쿠팡이츠"
+        ]
+      },
+      {
+        "id": "kb-cvs",
+        "group": "pack",
+        "name": "편의점",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 2000,
+        "note": "편의점",
+        "keywords": [
+          "gs25",
+          "지에스25",
+          "cu",
+          "씨유",
+          "편의점"
+        ]
+      },
+      {
+        "id": "kb-date",
+        "group": "pack",
+        "name": "데이트",
+        "type": "fixed",
+        "amount": 4000,
+        "limit": 4000,
+        "minAmount": 10000,
+        "perMonth": 1,
+        "note": "아웃백·VIPS·에버랜드·롯데월드 · 건당 1만원 이상",
+        "keywords": [
+          "아웃백",
+          "vips",
+          "빕스",
+          "에버랜드",
+          "롯데월드"
+        ]
+      },
+      {
+        "id": "kb-coffee",
+        "group": "promo",
+        "name": "커피",
+        "type": "rate",
+        "rate": 0.3,
+        "limit": 5000,
+        "note": "스타벅스·메가커피",
+        "keywords": [
+          "스타벅스",
+          "메가커피",
+          "메가엠지씨",
+          "커피"
+        ],
+        "period": {
+          "end": "2026-12-31"
+        }
+      },
+      {
+        "id": "kb-online",
+        "group": "promo",
+        "name": "온라인쇼핑",
+        "type": "rate",
+        "rate": 0.5,
+        "limit": 3000,
+        "note": "네이버플러스 스토어·쿠팡",
+        "keywords": [
+          "네이버플러스스토어",
+          "네이버쇼핑",
+          "쿠팡"
+        ],
+        "period": {
+          "end": "2026-12-31"
+        }
+      },
+      {
+        "id": "kb-transit",
+        "group": "promo",
+        "name": "대중교통",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 2000,
+        "note": "RF 지하철·버스",
+        "keywords": [
+          "지하철",
+          "버스",
+          "티머니",
+          "교통카드"
+        ],
+        "period": {
+          "end": "2026-12-31"
+        }
+      },
+      {
+        "id": "kb-global",
+        "group": "promo",
+        "name": "해외 가맹점",
+        "type": "rate",
+        "rate": 0.1,
+        "limit": 20000,
+        "note": "해외 결제",
+        "keywords": [
+          "해외"
+        ],
+        "period": {
+          "end": "2026-12-31"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mg-daon",
+    "order": 2,
+    "name": "테스트 카드 B",
+    "short": "테스트B",
+    "issuer": "테스트카드사",
+    "kind": "체크",
+    "target": 300000,
+    "exclusions": [
+      "해외"
+    ],
+    "spendNote": "",
+    "note": "테스트용 가상 카드",
+    "theme": {
+      "c1": "#2E7CF6",
+      "c2": "#0B54C9",
+      "d1": "#08265F",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "groups": [
+      {
+        "key": "cash",
+        "label": "캐시백 혜택",
+        "sub": "영역별 월 6,000원"
+      }
+    ],
+    "benefits": [
+      {
+        "id": "mg-pay",
+        "group": "cash",
+        "name": "간편결제",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 6000,
+        "minAmount": 10000,
+        "note": "네이버페이·카카오페이·페이코 · 건당 1만원 이상",
+        "keywords": [
+          "네이버페이",
+          "카카오페이",
+          "페이코"
+        ]
+      },
+      {
+        "id": "mg-shop",
+        "group": "cash",
+        "name": "온라인쇼핑",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 6000,
+        "minAmount": 10000,
+        "note": "쿠팡·무신사·지그재그·W컨셉·에이블리 · 건당 1만원 이상",
+        "keywords": [
+          "쿠팡",
+          "무신사",
+          "지그재그",
+          "w컨셉",
+          "에이블리"
+        ]
+      },
+      {
+        "id": "mg-cafe",
+        "group": "cash",
+        "name": "카페",
+        "type": "rate",
+        "rate": 0.2,
+        "limit": 6000,
+        "minAmount": 5000,
+        "note": "스타벅스·투썸·커피빈·메가·빽다방·컴포즈 · 건당 5천원 이상",
+        "keywords": [
+          "스타벅스",
+          "스벅",
+          "투썸",
+          "커피빈",
+          "메가커피",
+          "빽다방",
+          "컴포즈"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "toss-offline",
+    "order": 3,
+    "name": "테스트 카드 C",
+    "short": "테스트C",
+    "issuer": "테스트카드사",
+    "kind": "체크",
+    "target": 0,
+    "exclusions": [],
+    "spendNote": "",
+    "note": "테스트용 가상 카드",
+    "theme": {
+      "c1": "#2F5BFF",
+      "c2": "#123391",
+      "d1": "#0A1230",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.74)",
+      "wire": "rgba(255,255,255,.09)"
+    },
+    "groups": [
+      {
+        "key": "off",
+        "label": "오프라인 캐시백",
+        "sub": "건당 1만원+ 500원 / 3천~1만 100원"
+      }
+    ],
+    "benefits": [
+      {
+        "id": "ts-cvs",
+        "group": "off",
+        "name": "편의점",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "gs25",
+          "지에스25",
+          "cu",
+          "씨유",
+          "세븐일레븐",
+          "이마트24",
+          "편의점"
+        ]
+      },
+      {
+        "id": "ts-transit",
+        "group": "off",
+        "name": "대중교통",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 0,
+            "amount": 500
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "최소 결제금액 없이 500원",
+        "keywords": [
+          "지하철",
+          "버스",
+          "티머니",
+          "교통카드",
+          "기후동행"
+        ]
+      },
+      {
+        "id": "ts-food",
+        "group": "off",
+        "name": "음식&음료",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "식당",
+          "카페",
+          "커피",
+          "김밥",
+          "분식",
+          "베이커리",
+          "치킨",
+          "맥도날드",
+          "스타벅스",
+          "국밥",
+          "고깃집"
+        ]
+      },
+      {
+        "id": "ts-mart",
+        "group": "off",
+        "name": "마트&백화점",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "이마트",
+          "홈플러스",
+          "롯데마트",
+          "코스트코",
+          "하나로마트",
+          "백화점",
+          "노브랜드"
+        ]
+      },
+      {
+        "id": "ts-book",
+        "group": "off",
+        "name": "서점",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "교보문고",
+          "예스24",
+          "알라딘",
+          "영풍문고",
+          "서점"
+        ]
+      },
+      {
+        "id": "ts-photo",
+        "group": "off",
+        "name": "즉석사진",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "인생네컷",
+          "포토이즘",
+          "하루필름",
+          "사진관",
+          "즉석사진"
+        ]
+      },
+      {
+        "id": "ts-movie",
+        "group": "off",
+        "name": "영화관",
+        "type": "tier",
+        "tiers": [
+          {
+            "min": 10000,
+            "amount": 500
+          },
+          {
+            "min": 3000,
+            "amount": 100
+          }
+        ],
+        "limit": 5000,
+        "perDay": 1,
+        "perMonth": 10,
+        "note": "건당 1만원 이상 500원 · 3천~1만 100원",
+        "keywords": [
+          "cgv",
+          "롯데시네마",
+          "메가박스",
+          "영화관",
+          "영화"
+        ]
+      }
+    ]
+  }
+]
