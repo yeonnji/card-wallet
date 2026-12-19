@@ -1,13 +1,13 @@
   :root {
     color-scheme: light dark;
-    --bg: #F2EFE8;
-    --surface: #FFFDF8;
-    --surface2: #F6F2E9;
-    --surface3: #EBE6DA;
+    --bg: #F5F6F8;
+    --surface: #FFFFFF;
+    --surface2: #F1F3F6;
+    --surface3: #E6E9EE;
     --ink: #191A1D;
     --ink2: #5C5F66;
     --ink3: #8B8E96;
-    --line: #E4DFD2;
+    --line: #E3E6EB;
     --hero: #15171B;
     --hero-ink: #F7F4EC;
     --money: #0B7A5C;
@@ -47,7 +47,7 @@
     min-height: 100vh;
     overflow-x: hidden;
     background:
-      radial-gradient(900px 420px at 88% -8%, rgba(255, 212, 0, .10), transparent 62%),
+      radial-gradient(900px 420px at 88% -8%, rgba(11, 98, 216, .05), transparent 62%),
       radial-gradient(760px 380px at -6% 4%, rgba(11, 98, 216, .07), transparent 60%),
       var(--bg);
     color: var(--ink);
@@ -68,7 +68,7 @@
   .chrome {
     position: sticky; top: 0; z-index: 30;
     padding: 10px 16px 9px;
-    background: rgba(242, 239, 232, .88);
+    background: rgba(245, 246, 248, .88);
     border-bottom: 1px solid var(--line);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);

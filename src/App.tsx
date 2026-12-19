@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import catalogJson from './data/cards.json';
+import { fromCatalog, type CatalogCard } from './lib/catalog';
 import {
-  condLabel, dayLabel, expectedBenefit, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
+  cappedUsed, condLabel, dayLabel, expectedBenefit, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
   rateLabel, spendDefault, spendOf, usageOf, won,
 } from './lib/calc';
 import { emptyState, exportJSON, load, merge, sanitize, save, uid, type State } from './lib/store';
 import type { BenefitRule, Card, Transaction } from './lib/types';
 
-const CATALOG = catalogJson as unknown as Card[];
+const CATALOG = fromCatalog(catalogJson as unknown as CatalogCard[]);
 type Tab = 'wallet' | 'tx' | 'backup';
 type PayInit = { tx?: Transaction; cardId?: string; benefitId?: string; benefitOnly?: boolean };
 type SheetKind = 'catalog' | 'custom';
@@ -138,7 +139,8 @@ function Wallet({ cards, txs, today, month, onOpen, onAdd }: {
   const all = txs.filter((t) => monthOf(t.date) === month);
   const totalBenefit = sumBen(all);
   const totalLimit = cards.reduce((s, c) => s + limitOf(c), 0);
-  const usedPct = totalLimit ? Math.min(100, (totalBenefit / totalLimit) * 100) : 0;
+  const totalCapped = cards.reduce((s, c) => s + cappedUsed(c, month, txs), 0);
+  const usedPct = totalLimit ? Math.min(100, (totalCapped / totalLimit) * 100) : 0;
   const spendCards = cards.filter((c) => c.target > 0);
   const met = spendCards.filter((c) => spendOf(c, month, txs) >= c.target).length;
   const CIRC = 2 * Math.PI * 26;
@@ -158,7 +160,8 @@ function Wallet({ cards, txs, today, month, onOpen, onAdd }: {
           <div className="kicker">이번 달 받은 혜택</div>
           <div className="amt"><b className="mono">{fmt(totalBenefit)}</b><span>원</span></div>
           <div className="sub">
-            {cards.length ? `한도 ${fmt(totalLimit)}원 중 ${Math.round(usedPct)}% 사용 · ${fmt(Math.max(0, totalLimit - totalBenefit))}원 남았어요` : '카드를 추가하면 이번 달 혜택이 여기에 쌓여요'}
+            {!cards.length ? '카드를 추가하면 이번 달 혜택이 여기에 쌓여요'
+              : totalLimit ? `한도 ${fmt(totalLimit)}원 중 ${Math.round(usedPct)}% 사용 · ${fmt(Math.max(0, totalLimit - totalCapped))}원 남았어요` : '한도 없는 혜택만 있어요'}
           </div>
           <div className="tags">
             <span className="htag">{spendCards.length ? `실적 충족 ${met}/${spendCards.length}` : '실적 조건 없음'}</span>
@@ -188,7 +191,7 @@ function Wallet({ cards, txs, today, month, onOpen, onAdd }: {
           const ct = monthTxs(c.id, month, txs);
           const spend = spendOf(c, month, txs);
           const ben = sumBen(ct);
-          const rem = Math.max(0, limitOf(c) - ben);
+          const rem = Math.max(0, limitOf(c) - cappedUsed(c, month, txs));
           const spendPct = c.target ? Math.min(100, (spend / c.target) * 100) : 0;
           return (
             <article key={c.id} className="card-block" role="button" tabIndex={0}
@@ -207,7 +210,7 @@ function Wallet({ cards, txs, today, month, onOpen, onAdd }: {
                 ) : (
                   <div className="mline"><span>전월 실적 조건 없음</span><span>이번 달 혜택 <b className="money">{fmt(ben)}원</b></span></div>
                 )}
-                <div className="mline tiny"><span>혜택 한도 {fmt(rem)}원 남음 · {c.benefits.length}개 혜택</span><span className="chev">›</span></div>
+                <div className="mline tiny"><span>{limitOf(c) ? `혜택 한도 ${fmt(rem)}원 남음` : '혜택 한도 없음'} · {c.benefits.length}개 혜택</span><span className="chev">›</span></div>
               </div>
             </article>
           );
@@ -219,16 +222,16 @@ function Wallet({ cards, txs, today, month, onOpen, onAdd }: {
           <div className="sec-head"><h2>남은 혜택 한도</h2><span className="hint">{month.slice(5)}월 기준</span></div>
           <div className="panel-list">
             {cards.map((c) => {
-              const ben = sumBen(monthTxs(c.id, month, txs));
+              const ben = cappedUsed(c, month, txs);
               const lim = limitOf(c);
               return (
                 <div className="limit-row" key={c.id} onClick={() => onOpen(c.id)}>
                   <span className="dot" style={{ background: c.theme.c1 }} />
                   <div className="lr-main">
-                    <div className="lr-top"><b>{c.short}</b><span className="mono">{fmt(ben)} / {fmt(lim)}원</span></div>
+                    <div className="lr-top"><b>{c.short}</b><span className="mono">{lim ? `${fmt(ben)} / ${fmt(lim)}원` : '한도 없음'}</span></div>
                     <div className="bar"><i style={{ width: `${lim ? Math.min(100, (ben / lim) * 100) : 0}%` }} /></div>
                   </div>
-                  <span className="lr-rem">{fmt(Math.max(0, lim - ben))}원</span>
+                  <span className="lr-rem">{lim ? `${fmt(Math.max(0, lim - ben))}원` : ''}</span>
                 </div>
               );
             })}
@@ -316,7 +319,7 @@ function Detail({ card: c, cards, txs, today, month, onBack, onPay, onEditTx, on
   const ct = monthTxs(c.id, month, txs);
   const spend = spendOf(c, month, txs);
   const ben = sumBen(ct);
-  const rem = Math.max(0, limitOf(c) - ben);
+  const rem = Math.max(0, limitOf(c) - cappedUsed(c, month, txs));
   const spendPct = c.target ? Math.min(100, (spend / c.target) * 100) : 0;
   const recent = txs.filter((t) => t.cardId === c.id).sort(byRecent).slice(0, 3);
   const groups = c.groups.length ? c.groups : [{ key: 'base', label: '혜택' }];
@@ -328,7 +331,7 @@ function Detail({ card: c, cards, txs, today, month, onBack, onPay, onEditTx, on
       <div className="stats">
         <div className="stat"><span>이번 달 실적</span><b className="mono">{fmt(spend)}<i>원</i></b>
           <em>{c.target ? (spend >= c.target ? '목표 충족 ✓' : `${fmt(c.target - spend)}원 남음`) : '실적 조건 없음'}</em></div>
-        <div className="stat"><span>이번 달 혜택</span><b className="mono money">{fmt(ben)}<i>원</i></b><em>한도 {fmt(rem)}원 남음</em></div>
+        <div className="stat"><span>이번 달 혜택</span><b className="mono money">{fmt(ben)}<i>원</i></b><em>{limitOf(c) ? `한도 ${fmt(rem)}원 남음` : '한도 없음'}</em></div>
       </div>
       {c.target > 0 && (
         <div className="spend-wrap">
@@ -341,7 +344,7 @@ function Detail({ card: c, cards, txs, today, month, onBack, onPay, onEditTx, on
       {c.note && <div className="note">{c.note}</div>}
       {c.unverified && <div className="note"><b>확인 전 정보</b> · 공식 상품설명서로 확인하기 전의 혜택이에요. 결제 전에 카드사 안내를 꼭 확인해 주세요.</div>}
       {(c.verifiedAt || c.sourceUrl) && (
-        <div className="note">{c.verifiedAt && <>확인일 {c.verifiedAt} </>}{c.sourceUrl && <a href={c.sourceUrl} target="_blank" rel="noreferrer">공식 상품설명서</a>}</div>
+        <div className="note">{c.verifiedAt && <>확인일 {c.verifiedAt} </>}{c.sourceUrl && <a href={c.sourceUrl} target="_blank" rel="noreferrer">카드사 공식 안내</a>}</div>
       )}
       <div className="actions">
         <button type="button" className="btn primary" onClick={() => onPay({ cardId: c.id })}>＋ 결제 입력</button>
@@ -375,8 +378,9 @@ function Detail({ card: c, cards, txs, today, month, onBack, onPay, onEditTx, on
 
 function BenRow({ card, b, month, today, txs, onQuick }: { card: Card; b: BenefitRule; month: string; today: string; txs: Transaction[]; onQuick: () => void }) {
   const u = usageOf(card, b.id, month, txs);
+  const unlimited = b.limit === null;
   const lim = Number(b.limit) || 0;
-  const rem = Math.max(0, lim - u.used);
+  const rem = u.remaining;
   const ended = !!(b.period?.end && today > b.period.end);
   const full = rem <= 0;
   const todayCount = monthTxs(card.id, month, txs).filter((t) => t.benefitId === b.id && t.date === today && t.benefitAmount > 0).length;
@@ -388,10 +392,10 @@ function BenRow({ card, b, month, today, txs, onQuick }: { card: Card; b: Benefi
         <div className="ben-right">{cnt && <span className="cnt mono">{cnt}</span>}<span className="rate mono">{rateLabel(b)}</span></div>
       </div>
       {b.note && <div className="ben-note">{b.note}</div>}
-      <div className="bar benbar"><i style={{ width: `${lim ? Math.min(100, (u.used / lim) * 100) : 0}%` }} /></div>
+      {!unlimited && <div className="bar benbar"><i style={{ width: `${lim ? Math.min(100, (u.used / lim) * 100) : 0}%` }} /></div>}
       <div className="ben-bot">
-        <span className="mono">{fmt(lim)}원 중 {fmt(u.used)}원 사용</span>
-        <span className={`rem${full ? ' full' : ''}`}>{full ? '한도 소진' : `${fmt(rem)}원 남음`}</span>
+        <span className="mono">{unlimited ? `${fmt(u.used)}원 받음` : `${fmt(lim)}원 중 ${fmt(u.used)}원 사용`}</span>
+        <span className={`rem${full ? ' full' : ''}`}>{unlimited ? '한도 없음' : full ? '한도 소진' : `${fmt(rem)}원 남음`}</span>
       </div>
       <div className="ben-foot">
         <span className="cond">{condLabel(b)}</span>
@@ -602,11 +606,11 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
               <span className="bp-name">혜택 없음</span><span className="bp-meta">실적만 기록</span></button>
           )}
           {card.benefits.map((b) => {
-            const rem = Math.max(0, b.limit - usageOf({ ...card }, b.id, monthOf(date), cardMonth).used);
+            const rem = usageOf(card, b.id, monthOf(date), cardMonth).remaining;
             return (
               <button type="button" key={b.id} className={`bp-row${benefitId === b.id ? ' on' : ''}`} onClick={() => { setBenefitId(b.id); setAutoPick(false); setOverride(''); }}>
                 <span className="bp-name">{b.name}{match?.id === b.id && <em>추천</em>}</span>
-                <span className="bp-meta"><span className="mono">{rateLabel(b)}</span><span>{rem ? `${fmt(rem)}원 남음` : '소진'}</span></span>
+                <span className="bp-meta"><span className="mono">{rateLabel(b)}</span>{!!b.minAmount && <span>{fmt(b.minAmount)}원+</span>}<span>{rem === Infinity ? '한도 없음' : rem ? `${fmt(rem)}원 남음` : '소진'}</span></span>
               </button>
             );
           })}

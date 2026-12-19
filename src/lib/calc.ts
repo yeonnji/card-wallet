@@ -23,13 +23,15 @@ export function spendOf(card: Card, month: string, txs: Transaction[]): number {
   );
 }
 
+const capOf = (b?: BenefitRule) => (b?.limit === null ? Infinity : num(b?.limit));
+
 /** 혜택 사용량: benefitAmount 기준 (autoAmount 아님) */
 export function usageOf(card: Card, benefitId: string, month: string, txs: Transaction[]) {
   const list = monthTxs(card.id, month, txs).filter((t) => t.benefitId === benefitId);
   const got = list.filter((t) => num(t.benefitAmount) > 0);
   const ben = card.benefits.find((b) => b.id === benefitId);
   const used = sum(list, 'benefitAmount');
-  return { used, count: got.length, remaining: Math.max(0, num(ben?.limit) - used), list, got };
+  return { used, count: got.length, remaining: Math.max(0, capOf(ben) - used), list, got };
 }
 
 /** 카드의 실적 제외 항목이면 false. 실적 없는 카드(target 0)는 항상 false */
@@ -53,12 +55,12 @@ export function expectedBenefit(
   );
   const used = sum(mL, 'benefitAmount');
   const got = mL.filter((t) => num(t.benefitAmount) > 0);
-  const limit = num(ben.limit);
+  const limit = capOf(ben);
   const rem = Math.max(0, limit - used);
   const out: Expected = { amount: 0, raw: 0, reasons: [], limit, remaining: rem };
 
   if (ben.period?.end && date > ben.period.end) { out.reasons.push('프로모션 종료'); return out; }
-  if (ben.minAmount && amount < ben.minAmount) { out.reasons.push('건당 최소금액 미달'); return out; }
+  if (ben.minAmount && amount < ben.minAmount) { out.reasons.push(`${ben.minAmount.toLocaleString('ko-KR')}원 이상 결제해야 적용돼요`); return out; }
   if (rem <= 0) { out.reasons.push('월 한도 소진'); return out; }
   if (ben.perMonth && got.length >= ben.perMonth) { out.reasons.push('월 횟수 소진'); return out; }
   if (ben.perDay && got.filter((t) => t.date === date).length >= ben.perDay) {
@@ -100,14 +102,19 @@ export const fmt = (n: number) => Math.round(num(n)).toLocaleString('ko-KR');
 export const won = (n: number) => `${fmt(n)}원`;
 
 export function rateLabel(b: BenefitRule): string {
-  if (b.type === 'rate') return `${Math.round(num(b.rate) * 100)}%`;
+  if (b.type === 'rate') return `${Number((num(b.rate) * 100).toFixed(2))}%`;
   if (b.type === 'fixed') return won(num(b.amount));
   const t = b.tiers ?? [];
   if (t.length === 1) return won(t[0].amount);
   return t.map((x) => `${fmt(x.min)}+ ${fmt(x.amount)}`).join(' / ');
 }
 
+/** 한도가 있는 혜택의 월 한도 합 */
 export const limitOf = (card: Card) => card.benefits.reduce((s, b) => s + num(b.limit), 0);
+
+/** 한도 있는 혜택으로 받은 금액 (limitOf 와 비교할 때 사용) */
+export const cappedUsed = (card: Card, month: string, txs: Transaction[]) =>
+  card.benefits.filter((b) => b.limit !== null).reduce((s, b) => s + usageOf(card, b.id, month, txs).used, 0);
 
 export function condLabel(b: BenefitRule): string {
   const p: string[] = [];

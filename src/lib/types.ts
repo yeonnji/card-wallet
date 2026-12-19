@@ -8,7 +8,7 @@ export type BenefitRule = {
   rate?: number;
   amount?: number;
   tiers?: { min: number; amount: number }[];
-  limit: number;
+  limit: number | null;     // null: 한도 없음
   minAmount?: number;
   perDay?: number;
   perMonth?: number;

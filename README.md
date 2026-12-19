@@ -1,7 +1,9 @@
-# 💳 카드 혜택 지갑
+# 카드 혜택 지갑
 
 카드를 추가하고 결제를 입력하면 **전월 실적 달성률**과 **혜택별 남은 한도**를 계산해 주는 웹앱입니다.
 서버도 회원가입도 없고, 데이터는 내 브라우저(`localStorage`)에만 저장됩니다.
+
+**[바로 사용해 보기](https://yeonnji.github.io/card-wallet/)**
 
 ## 기능
 
@@ -25,8 +27,9 @@ npm run build
 
 ## 카드 카탈로그
 
-`src/data/cards.json`에 카드를 넣으면 앱에서 이름으로 검색해 바로 추가할 수 있습니다. 기본값은 빈 목록입니다.
-카드 형식은 `src/lib/types.ts`와 `src/lib/fixtures.json`(테스트용 가상 카드)을 참고하세요.
+14개 카드사의 신용·체크카드 50종이 들어 있어, 이름이나 카드사로 검색해 바로 추가할 수 있습니다.
+선택형 혜택이 있는 카드는 모드별로 따로 고릅니다.
+카드를 더하려면 `src/data/cards.json`에 항목을 넣으면 됩니다. 형식은 `src/lib/catalog.ts`를 참고하세요.
 
 ## 구조
 
@@ -34,6 +37,7 @@ npm run build
 src/
   App.tsx           화면
   lib/calc.ts       순수 계산 함수 (모든 집계는 거래 목록에서 매번 재계산)
+  lib/catalog.ts    카탈로그를 앱 카드 형식으로 변환
   lib/store.ts      저장·내보내기·가져오기
   lib/types.ts      타입
   data/cards.json   카드 카탈로그
