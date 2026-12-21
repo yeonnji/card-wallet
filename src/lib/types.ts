@@ -31,6 +31,8 @@ export type Card = {
   spendNote: string;
   note: string;
   theme: Theme;
+  /** 사용자가 직접 고른 색이면 true (카드사 로고 색 대신 이 색을 씀) */
+  themeCustom?: boolean;
   groups: { key: string; label: string; sub?: string }[];
   benefits: BenefitRule[];
   unverified?: boolean;        // true: 공식 상품설명서로 아직 확인 전

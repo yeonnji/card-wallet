@@ -136,3 +136,41 @@ export function promoDays(end: string | undefined, today: string): number | null
   if (!end) return null;
   return Math.ceil((new Date(end + 'T00:00:00').getTime() - new Date(today + 'T00:00:00').getTime()) / 86400000);
 }
+
+/** 해당 거래 목록의 결제 금액 합 (혜택만 기록한 건은 결제가 아니다) */
+export const payTotal = (txs: Transaction[]) => sum(txs.filter((t) => t.kind !== 'benefit'), 'amount');
+
+/** 피킹률(%) = 받은 혜택 ÷ 결제 금액. 결제가 없으면 null */
+export function pickRate(txs: Transaction[]): number | null {
+  const paid = payTotal(txs);
+  return paid > 0 ? (sum(txs, 'benefitAmount') / paid) * 100 : null;
+}
+export const pickLabel = (txs: Transaction[]) => {
+  const r = pickRate(txs);
+  return r === null ? '—' : `${Number(r.toFixed(2))}%`;
+};
+
+/** 옆으로 민 거리로 이동할 탭 번호를 정한다. 세로 스크롤에 가까우면 그대로 */
+export function swipeTo(index: number, count: number, dx: number, dy: number): number {
+  if (Math.abs(dx) <= 60 || Math.abs(dx) <= Math.abs(dy) * 1.5) return index;
+  return Math.min(count - 1, Math.max(0, index + (dx < 0 ? 1 : -1)));
+}
+
+/** 달력 한 달: 앞쪽 빈 칸(null) + 날짜(YYYY-MM-DD) */
+export function monthDays(month: string): (string | null)[] {
+  const [y, m] = month.split('-').map(Number);
+  const lead: null[] = Array(new Date(y, m - 1, 1).getDay()).fill(null);
+  const days = new Date(y, m, 0).getDate();
+  return [...lead, ...Array.from({ length: days }, (_, i) => isoOf(new Date(y, m - 1, i + 1)))];
+}
+export const shiftMonth = (month: string, step: number) => {
+  const [y, m] = month.split('-').map(Number);
+  return monthOf(isoOf(new Date(y, m - 1 + step, 1)));
+};
+
+/** from 위치의 항목을 to 위치로 옮긴 새 배열 */
+export function moveItem<T>(list: T[], from: number, to: number): T[] {
+  const next = [...list];
+  next.splice(Math.max(0, Math.min(list.length - 1, to)), 0, ...next.splice(from, 1));
+  return next;
+}
