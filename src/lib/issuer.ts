@@ -18,6 +18,8 @@ const ISSUERS: IssuerStyle[] = [
   { match: /ibk|기업/i, bg: 'linear-gradient(135deg,#1A6ED8,#004EA2)', ink: '#FFFFFF', label: 'IBK기업', mono: 'IBK' },
   { match: /카카오/i, bg: 'linear-gradient(135deg,#FFE838,#F5CE00)', ink: '#1E1E1E', label: '카카오뱅크', mono: 'kakao' },
   { match: /케이|kbank|k뱅크/i, bg: 'linear-gradient(135deg,#2B2B9E,#0F0F70)', ink: '#FFFFFF', label: '케이뱅크', mono: 'Kbank' },
+  { match: /네이버/, bg: 'linear-gradient(135deg,#03C75A,#029A46)', ink: '#FFFFFF', label: '네이버페이', mono: 'N' },
+  { match: /KG|모빌/, bg: 'linear-gradient(135deg,#E8414B,#B81F3A)', ink: '#FFFFFF', label: '모빌', mono: 'KG' },
 ];
 
 export type Thumb = { bg: string; ink: string; text: string; sub: string };

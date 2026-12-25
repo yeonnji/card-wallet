@@ -4544,7 +4544,7 @@
             "type": "rate",
             "rate": 0.05,
             "limit": 5000,
-            "minAmount": 100000,
+            "minAmount": 0,
             "perDay": null,
             "perMonth": null,
             "period": null,
@@ -8679,7 +8679,7 @@
             "name": "영화·외식 영역 KT멤버십 캐시백",
             "category": "culture",
             "type": "rate",
-            "rate": 1.0,
+            "rate": 1,
             "limit": 5000,
             "minAmount": 0,
             "perDay": null,
@@ -8700,7 +8700,7 @@
             "name": "편의점·쇼핑 영역 KT멤버십 캐시백",
             "category": "convenience",
             "type": "rate",
-            "rate": 1.0,
+            "rate": 1,
             "limit": 5000,
             "minAmount": 0,
             "perDay": null,
@@ -9510,6 +9510,4151 @@
               "이디야",
               "엔제리너스",
               "커피"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-toktok-my-point",
+    "rank": 51,
+    "name": "KB국민 톡톡 my point 카드",
+    "short": "톡톡 my point",
+    "issuer": "KB국민카드",
+    "kind": "신용",
+    "annualFee": "12,000원(모바일단독 6,000원) · 국내전용·국내외겸용(Master) 동일",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09206&mainCC=a",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "무이자할부 이용금액",
+      "취소금액",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "상품권·선불카드 구입·충전",
+      "아파트관리비",
+      "초·중·고 학교납입금",
+      "정부지원금",
+      "대학(원)등록금",
+      "각종 세금(국세·지방세·자동차세 연납 포함)",
+      "공과금(전기·수도)",
+      "4대 사회보험료",
+      "각종 수수료·이자·연체료·연회비",
+      "신차구매청구 할인 전표",
+      "해외이용 전표(KB Pay 적립·연간 리워드)"
+    ],
+    "spendNote": "⚠️ 운영 종료(2023-12-21 신규·추가·교체 발급 및 갱신 중단) 상품이에요. 지금은 기존 보유자만 유효기간까지 이용할 수 있고 분실·훼손 재발급만 가능해요. 전월 실적 조건이 없는 무실적 카드로, 국내외 모든 가맹점 0.5% 포인트리 적립은 한도가 없어요. 국내 온·오프라인 가맹점에서 KB Pay로 결제하면 5%가 추가 적립(월 최대 1만 포인트, 기본 0.5%와 합산 시 최대 5.5%)돼요. KB Pay 결제·납부 실적이 발급월 기준 연 300만원 이상이면 연간 리워드 12,000 포인트리가 적립돼요. 포인트리는 1점=1원이며 적립 시점부터 60개월 유효해요.",
+    "theme": {
+      "c1": "#FFE24D",
+      "c2": "#F5B301",
+      "d1": "#232529",
+      "ink": "#191713",
+      "sub": "rgba(25,23,19,.62)",
+      "wire": "rgba(20,20,20,.09)"
+    },
+    "spendTiers": [],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "base",
+            "label": "모든 가맹점 적립",
+            "sub": "0.5% · 무실적"
+          },
+          {
+            "key": "pay",
+            "label": "KB Pay 추가 적립",
+            "sub": "5% · 월 1만 포인트"
+          },
+          {
+            "key": "reward",
+            "label": "연간 리워드",
+            "sub": "KB Pay 연 300만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "tmp-base",
+            "group": "base",
+            "name": "국내외 모든 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.005,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 모든 가맹점 0.5% 포인트리 적립 · 전월 실적·적립한도 없음 · 신용카드 결제일 다음 영업일 적립",
+            "keywords": []
+          },
+          {
+            "id": "tmp-kbpay",
+            "group": "pay",
+            "name": "KB Pay 결제",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내 온·오프라인 가맹점 KB Pay 결제 시 5% 추가 적립 · 월 최대 1만 포인트리 · 기본 0.5%와 합산 시 최대 5.5% · 해외이용 전표 제외",
+            "keywords": [
+              "kb pay",
+              "kb페이",
+              "kbpay"
+            ]
+          },
+          {
+            "id": "tmp-reward",
+            "group": "reward",
+            "name": "KB Pay 연간 리워드",
+            "category": "all",
+            "type": "fixed",
+            "amount": 12000,
+            "limit": 12000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "발급월 다음 달~다음 해 동 발급월 기간 중 KB Pay 연간 결제납부 실적 300만원 이상 시 12,000 포인트리 적립 · 연 1회 · 지급 시점 카드 해지 시 미제공",
+            "keywords": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-good-day",
+    "rank": 52,
+    "name": "KB국민 굿데이카드",
+    "short": "굿데이",
+    "issuer": "KB국민카드",
+    "kind": "신용",
+    "annualFee": "5,000원(모바일단독 1,000원) · 국내외겸용 10,000원(모바일단독 6,000원)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09061&mainCC=a",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "무이자할부 이용금액",
+      "상품권·선불카드 구입·충전",
+      "할인받은 이용 건(해당 매출 전체)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "각종 세금·공과금",
+      "아파트관리비",
+      "정부지원금",
+      "대학(원)등록금",
+      "각종 수수료·이자·연체료·연회비",
+      "기업형 슈퍼마켓(SSM)·임대매장"
+    ],
+    "spendNote": "전월 결제회수실적(결제납부 기준) 30만원/60만원/120만원 구간에 따라 할인 제공 이용금액과 월 할인한도가 커져요. 최초 카드 발급 후 사용등록일로부터 90일 동안은 실적이 없어도 1구간(30만원) 서비스가 제공돼요. 주유는 리터당 60원(1일 할인제공 이용금액 10만원 한도)이라 자동계산 항목에서 빼고 note로만 안내해요. 굿데이카드는 기본 포인트리가 적립되지 않아요. 연간 100만원 이상 이용 시 차기년도 기본연회비가 면제돼요.",
+    "theme": {
+      "c1": "#FFB347",
+      "c2": "#F28500",
+      "d1": "#3A2200",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": null,
+        "label": "전월 30만원 이상"
+      },
+      {
+        "minSpend": 600000,
+        "monthlyCap": null,
+        "label": "전월 60만원 이상"
+      },
+      {
+        "minSpend": 1200000,
+        "monthlyCap": null,
+        "label": "전월 120만원 이상"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "base",
+            "label": "기본 할인",
+            "sub": "주유·통신·교통"
+          },
+          {
+            "key": "extra",
+            "label": "추가 할인",
+            "sub": "60만원·120만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "gdc-tel",
+            "group": "base",
+            "name": "통신",
+            "category": "telecom",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "전화요금·인터넷이용료·케이블TV 업종 10% · 월 3천원 한도(월 이용금액 3만원까지) · 30만원 이상",
+            "keywords": [
+              "skt",
+              "kt",
+              "lgu",
+              "유플러스",
+              "통신",
+              "인터넷"
+            ]
+          },
+          {
+            "id": "gdc-transit",
+            "group": "base",
+            "name": "교통",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "버스·지하철·택시 업종 10% · 월 5천원 한도(월 이용금액 5만원까지) · 30만원 이상 · 시외·고속버스 제외",
+            "keywords": [
+              "지하철",
+              "버스",
+              "택시",
+              "티머니"
+            ]
+          },
+          {
+            "id": "gdc-food",
+            "group": "extra",
+            "name": "외식·커피·편의점·약국",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "전월 60만원 이상 시 음식점·커피전문점·편의점·약국 업종 10% 추가 · 월 5천원 한도 · 제과·아이스크림·패스트푸드·유흥주점 제외",
+            "keywords": [
+              "식당",
+              "음식점",
+              "스타벅스",
+              "커피",
+              "편의점",
+              "gs25",
+              "cu",
+              "약국"
+            ]
+          },
+          {
+            "id": "gdc-edu",
+            "group": "extra",
+            "name": "학원·휘트니스센터",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 30000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "전월 120만원 이상 시 학원·종합스포츠센터 업종 10% 추가 · 월 3만원 한도 · PG결제·유아교육기관·학습자재·수영장·골프연습장·요가 제외",
+            "keywords": [
+              "학원",
+              "독서실",
+              "헬스",
+              "휘트니스",
+              "스포츠센터"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-chungchun-toktok",
+    "rank": 53,
+    "name": "KB국민 청춘대로 톡톡카드",
+    "short": "청춘대로 톡톡",
+    "issuer": "KB국민카드",
+    "kind": "신용",
+    "annualFee": "10,000원(K-WORLD JCB, 모바일단독 4,000원) · 국내외겸용 Master 12,000원(모바일단독 6,000원)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09174&mainCC=a",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "무이자할부 이용금액",
+      "상품권·선불카드 구입·충전",
+      "할인받은 이용 건(해당 매출 전체)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "각종 세금·공과금",
+      "아파트관리비",
+      "정부지원금",
+      "대학(원)등록금",
+      "각종 수수료·이자·연체료·연회비",
+      "무승인전표(교통요금·자판기·터널통행료·항공기 등)",
+      "취소금액"
+    ],
+    "spendNote": "전월 이용실적 30만원 이상 시 제공되며, 최초 카드 사용등록일부터 다음 달 말일까지는 실적이 없어도 서비스가 제공돼요. 간편결제(Pay) 할인은 다른 서비스와 중복 적용되고 한도는 각각 차감돼요(예: 스타벅스에서 삼성페이 1만원 결제 시 50%+10%=60% 할인). 스타벅스는 상품권 구매·임대매장 제외, 이동통신은 SKT·KT·LG U+ 자동납부만(인터넷·IPTV 결합상품·알뜰폰 제외), 대중교통은 시외·고속버스·모바일티머니(후불형) 제외.",
+    "theme": {
+      "c1": "#FF7EB3",
+      "c2": "#E0457B",
+      "d1": "#3A1024",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": null,
+        "label": "전월 30만원 이상"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "great",
+            "label": "Great 서비스",
+            "sub": "스타벅스 50%"
+          },
+          {
+            "key": "enjoy",
+            "label": "Enjoy 서비스",
+            "sub": "버거·패스트푸드 20%"
+          },
+          {
+            "key": "check",
+            "label": "Check 서비스",
+            "sub": "간편결제 10%"
+          },
+          {
+            "key": "basic",
+            "label": "Basic 서비스",
+            "sub": "대중교통·택시·통신 10%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "ctb-star",
+            "group": "great",
+            "name": "스타벅스",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "스타벅스 50% 청구할인 · 월 1만원 한도 · 상품권 구매·임대매장 제외 · 간편결제 할인 중복 시 최대 60%",
+            "keywords": [
+              "스타벅스"
+            ]
+          },
+          {
+            "id": "ctb-burger",
+            "group": "enjoy",
+            "name": "버거·패스트푸드",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "버거/패스트푸드 업종 20% 청구할인 · 월 5천원 한도 · 맥도날드·버거킹·롯데리아 등",
+            "keywords": [
+              "맥도날드",
+              "버거킹",
+              "롯데리아",
+              "패스트푸드"
+            ]
+          },
+          {
+            "id": "ctb-pay",
+            "group": "check",
+            "name": "간편결제(Pay)",
+            "category": "pay",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "간편결제(Pay) 10% 청구할인 · 월 5천원 한도 · 삼성페이·네이버페이·카카오페이·KB Pay 등(ISP·MISP 제외) · 타 서비스와 중복 적용",
+            "keywords": [
+              "삼성페이",
+              "네이버페이",
+              "카카오페이",
+              "kb pay",
+              "간편결제"
+            ]
+          },
+          {
+            "id": "ctb-transit",
+            "group": "basic",
+            "name": "대중교통·택시·이동통신요금",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "대중교통·택시·이동통신요금 10% 청구할인 · 통합 월 5천원 한도 · SKT·KT·LG U+ 자동납부 · 시외·고속버스·알뜰폰 제외",
+            "keywords": [
+              "지하철",
+              "버스",
+              "택시",
+              "skt",
+              "kt",
+              "lgu",
+              "통신"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-travelers-check",
+    "rank": 54,
+    "name": "KB국민 트래블러스 체크카드(토심이)",
+    "short": "트래블러스 체크",
+    "issuer": "KB국민카드",
+    "kind": "체크",
+    "annualFee": "없음",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09564&mainCC=a",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "후불교통요금",
+      "무승인금액(자판기·터널통행료·유료도로·기차/고속버스 취소 반환수수료 등)",
+      "정부지원금",
+      "포인트리 충전금액",
+      "대학(원)등록금",
+      "상품권·선불카드 구입·충전",
+      "연체료",
+      "지방세(지방세·상하수도·세외수입)",
+      "취소금액",
+      "각종 수수료·이자"
+    ],
+    "spendNote": "전월 이용실적 20만원 이상 시 국내 혜택과 해외 가맹점 10% 할인이 제공돼요. 전국맛집 5,000원 할인과 해외 이용 수수료 면제(해외 가맹점 국제브랜드 1%+해외서비스 0.25% / 해외 ATM 월 10회)는 실적 조건이 없어요. 혜택은 체크카드 환급할인(전표 매입 후 출금계좌로 환급) 방식이에요. '트래블러스 체크카드(토심이)'와 기본형 '트래블러스 체크카드'는 혜택이 같아요. 신규 발급 실적 유예 문구는 공식 페이지에서 확인되지 않았어요.",
+    "theme": {
+      "c1": "#5AC8FA",
+      "c2": "#1F8FE0",
+      "d1": "#0A2A4A",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 200000,
+        "monthlyCap": null,
+        "label": "전월 20만원 이상"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "global",
+            "label": "해외 혜택",
+            "sub": "수수료 면제 · 해외 10%"
+          },
+          {
+            "key": "domestic",
+            "label": "국내 혜택",
+            "sub": "전월 20만원 이상 · 전국맛집은 무실적"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "tr-overseas",
+            "group": "global",
+            "name": "해외 가맹점",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온·오프라인 해외 가맹점 10% 환급할인 · 월 1만원 한도 · 전월 20만원 이상",
+            "keywords": [
+              "해외",
+              "해외여행"
+            ]
+          },
+          {
+            "id": "tr-kbpay",
+            "group": "domestic",
+            "name": "KB Pay",
+            "category": "pay",
+            "type": "fixed",
+            "amount": 200,
+            "limit": 2000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 10,
+            "period": null,
+            "note": "KB Pay 온·오프라인 1만원 이상 결제 시 200원 추가 할인 · 월 10회(월 2천원 이내) · 타 국내 혜택과 중복",
+            "keywords": [
+              "kb pay",
+              "kb페이",
+              "kbpay"
+            ]
+          },
+          {
+            "id": "tr-coffee",
+            "group": "domestic",
+            "name": "카페",
+            "category": "cafe",
+            "type": "fixed",
+            "amount": 1000,
+            "limit": 1000,
+            "minAmount": 5000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "커피음료전문점 업종 5천원 이상 결제 시 1,000원 할인 · 월 1회 · 앱·온라인 주문 제외",
+            "keywords": [
+              "커피",
+              "카페",
+              "스타벅스"
+            ]
+          },
+          {
+            "id": "tr-bakery",
+            "group": "domestic",
+            "name": "빵집",
+            "category": "cafe",
+            "type": "fixed",
+            "amount": 2000,
+            "limit": 2000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "제과아이스크림 업종 1만원 이상 결제 시 2,000원 할인 · 월 1회 · 앱·온라인 주문 제외",
+            "keywords": [
+              "제과",
+              "베이커리",
+              "빵"
+            ]
+          },
+          {
+            "id": "tr-rail",
+            "group": "domestic",
+            "name": "철도",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 5000,
+            "limit": 5000,
+            "minAmount": 20000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "철도 업종 2만원 이상 결제 시 5,000원 할인 · 월 1회 · 코레일 앱 승차권 구매 포함",
+            "keywords": [
+              "철도",
+              "ktx",
+              "코레일",
+              "기차",
+              "srt"
+            ]
+          },
+          {
+            "id": "tr-bus",
+            "group": "domestic",
+            "name": "고속·시외버스",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 2000,
+            "limit": 2000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "고속·시외버스 업종 1만원 이상 결제 시 2,000원 할인 · 월 1회",
+            "keywords": [
+              "고속버스",
+              "시외버스"
+            ]
+          },
+          {
+            "id": "tr-parking",
+            "group": "domestic",
+            "name": "주차장",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 500,
+            "limit": 3000,
+            "minAmount": 1000,
+            "perDay": null,
+            "perMonth": 6,
+            "period": null,
+            "note": "주차장 업종 1천원 이상 결제 시 500원 할인 · 월 6회(월 3천원 이내)",
+            "keywords": [
+              "주차장",
+              "주차"
+            ]
+          },
+          {
+            "id": "tr-food",
+            "group": "domestic",
+            "name": "전국맛집",
+            "category": "food",
+            "type": "fixed",
+            "amount": 5000,
+            "limit": 5000,
+            "minAmount": 20000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "푸딘코 선정 전국맛집 2만원 이상 결제 시 5,000원 할인 · 월 1회 · 전월 실적 조건 없음",
+            "keywords": [
+              "맛집",
+              "푸딘코"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kb-nori2-check-global",
+    "rank": 55,
+    "name": "KB국민 노리2 체크카드(Global)",
+    "short": "노리2 체크 Global",
+    "issuer": "KB국민카드",
+    "kind": "체크",
+    "annualFee": "없음",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=07972&mainCC=a",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "후불교통요금",
+      "무승인금액(자판기·터널통행료·기차/고속버스 취소 반환수수료 등)",
+      "정부지원금",
+      "포인트리 충전금액",
+      "대학(원)등록금",
+      "상품권·선불카드 구입·충전",
+      "연체료",
+      "지방세(지방세·상하수도·세외수입)",
+      "취소금액",
+      "각종 수수료·이자"
+    ],
+    "spendNote": "전월 이용실적 20만원 이상 시 일상 혜택, 30만원 이상 시 해외이용 2%가 제공되고, 전월 실적 구간(20/40/60/80만원)에 따라 월간 통합할인한도가 2만/3만/4만/5만원으로 커져요. 커피(스타벅스·커피빈 10%) 할인은 실적 조건 없이 제공돼요. 공항라운지('더라운지멤버스')는 전월 30만원 이상 충족월의 다음 달부터 연말까지 연 1회(본인 한정) 제공돼요. 노리2 체크카드(KB Pay)와는 동일계열이 아니어서 실적·할인한도가 합산되지 않아요. 신규 발급 실적 유예 문구는 공식 페이지에서 확인되지 않았어요.",
+    "theme": {
+      "c1": "#7AC7FF",
+      "c2": "#2A7FDB",
+      "d1": "#0B2447",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 200000,
+        "monthlyCap": 20000,
+        "label": "전월 20만원 이상 · 통합 2만원"
+      },
+      {
+        "minSpend": 400000,
+        "monthlyCap": 30000,
+        "label": "전월 40만원 이상 · 통합 3만원"
+      },
+      {
+        "minSpend": 600000,
+        "monthlyCap": 40000,
+        "label": "전월 60만원 이상 · 통합 4만원"
+      },
+      {
+        "minSpend": 800000,
+        "monthlyCap": 50000,
+        "label": "전월 80만원 이상 · 통합 5만원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "daily",
+            "label": "일상 혜택",
+            "sub": "전월 20만원 이상 · 커피는 무실적"
+          },
+          {
+            "key": "global",
+            "label": "Global 혜택",
+            "sub": "전월 30만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "n2g-coffee",
+            "group": "daily",
+            "name": "커피",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "스타벅스·커피빈 10% 할인 · 월 3천원 한도 · 전월 실적 조건 없음 · 스타벅스 사이렌오더 포함 · 입점 매장 제외",
+            "keywords": [
+              "스타벅스",
+              "커피빈",
+              "커피"
+            ]
+          },
+          {
+            "id": "n2g-mobile",
+            "group": "daily",
+            "name": "모바일",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "구글플레이스토어·앱스토어 10% 할인 · 월 5천원 한도 · 20만원 이상",
+            "keywords": [
+              "구글플레이",
+              "앱스토어"
+            ]
+          },
+          {
+            "id": "n2g-culture",
+            "group": "daily",
+            "name": "문화",
+            "category": "culture",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "인터파크 티켓 10% 할인 · 월 7천원 한도 · 공연 티켓 예매만",
+            "keywords": [
+              "인터파크",
+              "공연",
+              "티켓"
+            ]
+          },
+          {
+            "id": "n2g-beauty",
+            "group": "daily",
+            "name": "뷰티",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "올리브영·미용실 업종 5% 할인 · 월 2천원 한도",
+            "keywords": [
+              "올리브영",
+              "미용실",
+              "뷰티"
+            ]
+          },
+          {
+            "id": "n2g-cvs",
+            "group": "daily",
+            "name": "편의점",
+            "category": "convenience",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "GS25·CU 5% 할인 · 월 2천원 한도",
+            "keywords": [
+              "gs25",
+              "cu",
+              "편의점"
+            ]
+          },
+          {
+            "id": "n2g-sub",
+            "group": "daily",
+            "name": "구독",
+            "category": "subscription",
+            "type": "fixed",
+            "amount": 1000,
+            "limit": 2000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 2,
+            "period": null,
+            "note": "넷플릭스·유튜브프리미엄 1만원 이상 시 1,000원 할인 · 월 2회(월 2천원 이내)",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "구독"
+            ]
+          },
+          {
+            "id": "n2g-delivery",
+            "group": "daily",
+            "name": "배달",
+            "category": "food",
+            "type": "fixed",
+            "amount": 1000,
+            "limit": 1000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "배달의민족·요기요 1만원 이상 시 1,000원 할인 · 월 1회",
+            "keywords": [
+              "배달의민족",
+              "배민",
+              "요기요",
+              "배달"
+            ]
+          },
+          {
+            "id": "n2g-tel",
+            "group": "daily",
+            "name": "이동통신",
+            "category": "telecom",
+            "type": "fixed",
+            "amount": 2500,
+            "limit": 2500,
+            "minAmount": 50000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "SKT·KT·LG U+·Liiv M 통신요금 5만원 이상 시 2,500원 할인 · 자동이체 · 월 1회",
+            "keywords": [
+              "skt",
+              "kt",
+              "lgu",
+              "통신"
+            ]
+          },
+          {
+            "id": "n2g-movie",
+            "group": "daily",
+            "name": "영화",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 4000,
+            "limit": 8000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 2,
+            "period": null,
+            "note": "CGV 1만원 이상 시 4,000원 할인 · 월 2회(월 8천원 이내) · 현장·공식 홈페이지·앱 결제",
+            "keywords": [
+              "cgv",
+              "영화"
+            ]
+          },
+          {
+            "id": "n2g-park",
+            "group": "daily",
+            "name": "놀이공원",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 15000,
+            "limit": 15000,
+            "minAmount": 30000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "에버랜드·롯데월드 3만원 이상 시 15,000원 할인 · 월 1회 · 티켓 결제만",
+            "keywords": [
+              "에버랜드",
+              "롯데월드",
+              "놀이공원"
+            ]
+          },
+          {
+            "id": "n2g-overseas",
+            "group": "global",
+            "name": "해외이용",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점 2% 할인 · 월 5천원 한도 · 전월 30만원 이상",
+            "keywords": [
+              "해외",
+              "해외여행"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinhan-cheoeum",
+    "rank": 56,
+    "name": "신한카드 처음(ANNIVERSE)",
+    "short": "신한카드 처음",
+    "issuer": "신한카드",
+    "kind": "신용",
+    "annualFee": "15,000원(국내전용) / 18,000원(해외겸용 Master)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "연회비",
+      "각종 수수료·이자",
+      "기프트카드·선불카드 구매·충전",
+      "상품권·선불전자지급수단",
+      "국세·지방세·수도요금·지방세외수입·환경개선부담금",
+      "4대보험",
+      "도시가스·전기요금·아파트관리비·TV수신료",
+      "유치원·초중고 납입금",
+      "대학(원)등록금",
+      "거래 취소금액",
+      "무이자할부",
+      "신한카드 할인 적용 거래"
+    ],
+    "spendNote": "전월 이용금액 30만원/50만원/100만원 구간에 따라 서비스별 월 통합 적립한도(오늘도 5%·일상 속 5%·정기결제 최대 20% 각 5천/1만/2만 포인트, 소비관리 보너스 3천/6천/1만 포인트)가 달라져요. 최초 신규 발급 회원은 사용등록월 다음 달 말까지 30~50만원 구간이 적용돼요. '오늘도 5%'는 1회 이용금액 최대 1만원까지·하루 최대 1천 포인트, '일상 속 5%'는 1회 최대 5만원까지 적용돼요. 계획소비(목표 설정 500P + 목표 ±5만원 달성 5천P)와 즉시결제(0.3%)는 다음 달 25일에 적립돼요.",
+    "theme": {
+      "c1": "#8C7BFF",
+      "c2": "#5B3FE0",
+      "d1": "#1A0F4A",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": 18000,
+        "label": "전월 30만원 이상 · 월 최대 1.8만P"
+      },
+      {
+        "minSpend": 500000,
+        "monthlyCap": 36000,
+        "label": "전월 50만원 이상 · 월 최대 3.6만P"
+      },
+      {
+        "minSpend": 1000000,
+        "monthlyCap": 70000,
+        "label": "전월 100만원 이상 · 월 최대 7만P"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "today",
+            "label": "오늘도 5% 적립",
+            "sub": "음식점·카페·편의점·온라인쇼핑"
+          },
+          {
+            "key": "daily",
+            "label": "일상 속 5% 적립",
+            "sub": "생활·여행·패션"
+          },
+          {
+            "key": "regular",
+            "label": "정기결제 최대 20% 적립",
+            "sub": "통신 10%·OTT 15%·멤버십 20%"
+          },
+          {
+            "key": "bonus",
+            "label": "소비관리 보너스",
+            "sub": "계획소비·즉시결제"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "ch-today",
+            "group": "today",
+            "name": "음식점·카페·편의점·온라인쇼핑",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "음식점·카페(스타벅스·블루보틀·투썸·빽다방 등)·편의점(CU·GS25·이마트24·세븐일레븐)·온라인쇼핑(쿠팡·컬리) 5% · 1회 1만원까지·하루 최대 1천P · 월 5천(30만)/1만(50만)/2만P(100만)",
+            "keywords": [
+              "음식점",
+              "카페",
+              "스타벅스",
+              "편의점",
+              "쿠팡",
+              "컬리"
+            ]
+          },
+          {
+            "id": "ch-daily",
+            "group": "daily",
+            "name": "생활·여행·패션",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "생활(올리브영·다이소·오늘의집)·여행(택시·KTX·해외 일시불)·패션(무신사·지그재그·W컨셉·29CM·에이블리) 5% · 1회 5만원까지 · 월 5천/1만/2만P",
+            "keywords": [
+              "올리브영",
+              "다이소",
+              "택시",
+              "ktx",
+              "무신사",
+              "지그재그",
+              "해외"
+            ]
+          },
+          {
+            "id": "ch-tel",
+            "group": "regular",
+            "name": "이동통신",
+            "category": "telecom",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "SKT·KT·LG U+ 통신요금 자동납부 10% · 월 1회·이용금액 최대 3만원까지 · 월 5천/1만/2만P",
+            "keywords": [
+              "skt",
+              "kt",
+              "lgu",
+              "통신"
+            ]
+          },
+          {
+            "id": "ch-ott",
+            "group": "regular",
+            "name": "OTT",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.15,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·유튜브 프리미엄·티빙·디즈니+·SPOTV NOW 정기결제 15% · 공식 홈페이지 결제만(인앱결제 제외) · 월 5천/1만/2만P",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "ott"
+            ]
+          },
+          {
+            "id": "ch-membership",
+            "group": "regular",
+            "name": "멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "쿠팡 와우 멤버십·네이버플러스멤버십 정기결제 20% · 월 5천/1만/2만P",
+            "keywords": [
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "ch-immediate",
+            "group": "bonus",
+            "name": "즉시결제",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.003,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "이번 달 일시불 이용금액을 이번 달 즉시결제하면 0.3% 적립 · 소비관리 보너스 월 한도(3천/6천/1만P) 내 · 다음 달 25일 적립 · 계획소비 적립(목표 설정 500P+달성 5천P)도 같은 한도",
+            "keywords": [
+              "즉시결제"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shinhan-bbig",
+    "rank": 57,
+    "name": "신한카드 B.Big(삑)",
+    "short": "B.Big",
+    "issuer": "신한카드",
+    "kind": "신용",
+    "annualFee": "10,000원(국내전용·UnionPay) / 13,000원(해외겸용 VISA)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "연회비",
+      "각종 수수료·이자",
+      "기프트카드 구매금액",
+      "선불카드 충전금액",
+      "거래취소금액",
+      "상품권 구매·온라인 매장(백화점)",
+      "무이자할부"
+    ],
+    "spendNote": "전월 이용금액 30만/50만/100만/(150만) 구간에 따라 버스·지하철 일 정액 할인(200/400/600원), 택시·KTX 할인한도(5천/8천/1만2천/1만5천원), 통합할인한도(5천/1만2천/1만5천/2만원)가 달라져요. 교통카드 이용금액은 전전월 실적 기준이에요. 신규 발급 회원은 사용등록월 다음 달 말까지 최저 구간 할인이 제공돼요. 전년도 연간 이용금액(일시불+할부) 1천만원 이상이면 전기·통신·해외이용 5% 캐시백(연 최대 5만원)이 2월 마지막 주에 지급돼요. 백화점 5%는 상품권·온라인 제외, 커피 10%는 스타벅스·커피빈·엔제리너스·카페베네만 해당해요.",
+    "theme": {
+      "c1": "#2E5BFF",
+      "c2": "#1030B0",
+      "d1": "#06123A",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": 5000,
+        "label": "전월 30만원 이상 · 통합 5천원"
+      },
+      {
+        "minSpend": 500000,
+        "monthlyCap": 12000,
+        "label": "전월 50만원 이상 · 통합 1만2천원"
+      },
+      {
+        "minSpend": 1000000,
+        "monthlyCap": 15000,
+        "label": "전월 100만원 이상 · 통합 1만5천원"
+      },
+      {
+        "minSpend": 1500000,
+        "monthlyCap": 20000,
+        "label": "전월 150만원 이상 · 통합 2만원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "transit",
+            "label": "대중교통 할인",
+            "sub": "버스·지하철 일 200~600원"
+          },
+          {
+            "key": "taxi",
+            "label": "택시·KTX 할인",
+            "sub": "10% · 월 5천~1만5천원"
+          },
+          {
+            "key": "movie",
+            "label": "영화 할인",
+            "sub": "CGV 월 1회 4천원"
+          },
+          {
+            "key": "life",
+            "label": "통합 할인",
+            "sub": "커피·편의점·백화점·통신"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "bb-subway",
+            "group": "transit",
+            "name": "버스·지하철",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 200,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "후불교통 이용일 기준 일 200원(30만)/400원(50만)/600원(100만원 이상) 정액 할인 · 월 한도 없음 · 당일 이용금액이 할인액보다 적으면 그 금액만",
+            "keywords": [
+              "버스",
+              "지하철",
+              "티머니",
+              "교통"
+            ]
+          },
+          {
+            "id": "bb-taxi",
+            "group": "taxi",
+            "name": "택시·KTX",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "택시·KTX 10% 할인 · 월 5천(30만)/8천(50만)/1만2천(100만)/1만5천원(150만) · 일 1회·건당 5만원까지",
+            "keywords": [
+              "택시",
+              "ktx",
+              "기차"
+            ]
+          },
+          {
+            "id": "bb-cgv",
+            "group": "movie",
+            "name": "CGV",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 4000,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "CGV 현장 결제 월 1회 최대 4,000원 할인 · 총 결제금액 기준 · 전월 30만원 이상",
+            "keywords": [
+              "cgv",
+              "영화"
+            ]
+          },
+          {
+            "id": "bb-onlinemovie",
+            "group": "movie",
+            "name": "CGV·메가박스 온라인 예매",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 3000,
+            "limit": 3000,
+            "minAmount": 9000,
+            "perDay": 2,
+            "perMonth": 4,
+            "period": null,
+            "note": "온라인 예매 최대 3,000원(9천원 이상 1,500원 / 1만8천원 이상 3,000원) · 일 2회·월 4회·연 12회 · 전월 30만원 이상",
+            "keywords": [
+              "cgv",
+              "메가박스",
+              "영화"
+            ]
+          },
+          {
+            "id": "bb-coffee",
+            "group": "life",
+            "name": "커피전문점",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": 8,
+            "period": null,
+            "note": "스타벅스·커피빈·엔제리너스·카페베네 10% · 일 1회·월 8회·건당 1만원까지 · 통합할인한도 내",
+            "keywords": [
+              "스타벅스",
+              "커피빈",
+              "엔제리너스",
+              "카페베네",
+              "커피"
+            ]
+          },
+          {
+            "id": "bb-cvs",
+            "group": "life",
+            "name": "편의점",
+            "category": "convenience",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": 5,
+            "period": null,
+            "note": "편의점 5% · 일 1회·월 5회·건당 1만원까지 · 통합할인한도 내",
+            "keywords": [
+              "편의점",
+              "gs25",
+              "cu"
+            ]
+          },
+          {
+            "id": "bb-dept",
+            "group": "life",
+            "name": "백화점",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": 2,
+            "period": null,
+            "note": "롯데·현대·신세계·갤러리아 5% · 일 1회·월 2회·건당 10만원까지 · 통합할인한도 내 · 상품권·온라인 제외",
+            "keywords": [
+              "백화점",
+              "롯데백화점",
+              "현대백화점",
+              "신세계"
+            ]
+          },
+          {
+            "id": "bb-tel",
+            "group": "life",
+            "name": "이동통신요금",
+            "category": "telecom",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": 2,
+            "period": null,
+            "note": "SKT·KT·LG U+ 이동통신요금 5% · 월 2건·건당 5만원까지 · 통합할인한도 내",
+            "keywords": [
+              "skt",
+              "kt",
+              "lgu",
+              "통신"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samsung-id-select-all",
+    "rank": 58,
+    "name": "삼성 iD SELECT ALL 카드",
+    "short": "iD SELECT ALL",
+    "issuer": "삼성카드",
+    "kind": "신용",
+    "annualFee": "20,000원(국내전용·해외겸용 Mastercard)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1875",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "무이자할부 이용금액",
+      "삼성카드 할인이 적용된 일시불·할부 이용금액",
+      "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+      "국세·지방세·공과금",
+      "부동산 임대료",
+      "유치원·초중고 납입금·대학 등록금",
+      "기프트·선불카드 구매·충전·상품권 구매",
+      "대중교통·택시·고속버스·고속도로 통행요금",
+      "문자알림서비스·스마트오토서비스",
+      "자체 가맹점번호로 승인되는 일부 결제(간편결제·키오스크 등)"
+    ],
+    "spendNote": "전월 이용금액 40만/80만/120만원 구간에 따라 SELECT 서비스 1·2의 통합 월 할인한도가 7천/1만/1만5천원으로 커져요. SELECT 서비스 1(아파트관리비·통신 10% / 교육 10% / 국내가맹점 0.7%)과 SELECT 서비스 2(음식점·편의점·할인점·주유 7% / 온라인쇼핑몰·의료·배달앱 7%)는 각각 1개씩 고르고 매달 바꿀 수 있으며, 바꾼 다음 달 1일부터 적용돼요. 생활 편의 5%와 디지털콘텐츠·멤버십 50%는 각각 월 5,000원 별도 한도예요. 해외 2%와 국내가맹점 0.7%는 실적·한도 조건이 없어요. 할인받은 이용금액은 전월 이용금액에서 제외돼요. 발급월+1개월까지는 40만원 구간(7천원) 혜택이 제공돼요.",
+    "theme": {
+      "c1": "#4C6FFF",
+      "c2": "#1F3DB8",
+      "d1": "#0B1236",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 400000,
+        "monthlyCap": 14000,
+        "label": "전월 40만원 이상 · SELECT 7천×2"
+      },
+      {
+        "minSpend": 800000,
+        "monthlyCap": 20000,
+        "label": "전월 80만원 이상 · SELECT 1만×2"
+      },
+      {
+        "minSpend": 1200000,
+        "monthlyCap": 30000,
+        "label": "전월 120만원 이상 · SELECT 1.5만×2"
+      }
+    ],
+    "variants": [
+      {
+        "key": "admin-life",
+        "label": "관리비·통신 + 음식점·편의점·할인점·주유",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "관리비·통신"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "음식점·편의점·할인점·주유"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-admin",
+            "group": "select1",
+            "name": "아파트관리비·통신",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "아파트 관리비·이동통신(SKT·KT·LG U+·알뜰폰)·인터넷/유선통신 정기결제 10% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만)",
+            "keywords": [
+              "아파트관리비",
+              "관리비",
+              "통신",
+              "skt",
+              "kt",
+              "lgu",
+              "인터넷"
+            ]
+          },
+          {
+            "id": "sels-life",
+            "group": "select2",
+            "name": "음식점·편의점·할인점·주유",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "음식점(한식·양식·일식·중식·뷔페·패스트푸드 등)·편의점(CU·GS25·세븐일레븐·이마트24)·할인점(이마트·트레이더스·롯데마트·하나로마트)·주유(SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 오프라인 결제만·LPG 제외",
+            "keywords": [
+              "음식점",
+              "편의점",
+              "cu",
+              "gs25",
+              "이마트",
+              "할인점",
+              "주유",
+              "주유소"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "admin-online",
+        "label": "관리비·통신 + 온라인쇼핑몰·의료·배달앱",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "관리비·통신"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "온라인쇼핑몰·의료·배달앱"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-admin",
+            "group": "select1",
+            "name": "아파트관리비·통신",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "아파트 관리비·이동통신(SKT·KT·LG U+·알뜰폰)·인터넷/유선통신 정기결제 10% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만)",
+            "keywords": [
+              "아파트관리비",
+              "관리비",
+              "통신",
+              "skt",
+              "kt",
+              "lgu",
+              "인터넷"
+            ]
+          },
+          {
+            "id": "sels-online",
+            "group": "select2",
+            "name": "온라인쇼핑몰·의료·배달앱",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온라인쇼핑몰(쿠팡·네이버플러스 스토어·SSG.COM·G마켓·옥션·11번가·컬리·삼성카드 쇼핑)·병원·약국·동물병원·배달앱(배달의민족·쿠팡이츠·요기요) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 의료는 오프라인",
+            "keywords": [
+              "쿠팡",
+              "네이버쇼핑",
+              "배달의민족",
+              "배민",
+              "요기요",
+              "병원",
+              "약국",
+              "의료"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "edu-life",
+        "label": "교육 + 음식점·편의점·할인점·주유",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "교육"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "음식점·편의점·할인점·주유"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-edu",
+            "group": "select1",
+            "name": "교육",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "입시·보습·외국어·예체능·자동차학원, 인터넷강의(이투스·메가스터디·대성마이맥·밀크T 등) 10% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 학원은 오프라인 결제만",
+            "keywords": [
+              "학원",
+              "인터넷강의",
+              "학습지",
+              "교육"
+            ]
+          },
+          {
+            "id": "sels-life",
+            "group": "select2",
+            "name": "음식점·편의점·할인점·주유",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "음식점(한식·양식·일식·중식·뷔페·패스트푸드 등)·편의점(CU·GS25·세븐일레븐·이마트24)·할인점(이마트·트레이더스·롯데마트·하나로마트)·주유(SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 오프라인 결제만·LPG 제외",
+            "keywords": [
+              "음식점",
+              "편의점",
+              "cu",
+              "gs25",
+              "이마트",
+              "할인점",
+              "주유",
+              "주유소"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "edu-online",
+        "label": "교육 + 온라인쇼핑몰·의료·배달앱",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "교육"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "온라인쇼핑몰·의료·배달앱"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-edu",
+            "group": "select1",
+            "name": "교육",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "입시·보습·외국어·예체능·자동차학원, 인터넷강의(이투스·메가스터디·대성마이맥·밀크T 등) 10% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 학원은 오프라인 결제만",
+            "keywords": [
+              "학원",
+              "인터넷강의",
+              "학습지",
+              "교육"
+            ]
+          },
+          {
+            "id": "sels-online",
+            "group": "select2",
+            "name": "온라인쇼핑몰·의료·배달앱",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온라인쇼핑몰(쿠팡·네이버플러스 스토어·SSG.COM·G마켓·옥션·11번가·컬리·삼성카드 쇼핑)·병원·약국·동물병원·배달앱(배달의민족·쿠팡이츠·요기요) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 의료는 오프라인",
+            "keywords": [
+              "쿠팡",
+              "네이버쇼핑",
+              "배달의민족",
+              "배민",
+              "요기요",
+              "병원",
+              "약국",
+              "의료"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "dom-life",
+        "label": "국내가맹점 + 음식점·편의점·할인점·주유",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "국내가맹점"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "음식점·편의점·할인점·주유"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-dom",
+            "group": "select1",
+            "name": "국내 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.007,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "전월 이용금액 관계없이, 할인한도 없이 국내 가맹점 0.7% · 4대보험·세금·공과금·임대료·학교 납입금·대중교통·택시·통행료 제외",
+            "keywords": []
+          },
+          {
+            "id": "sels-life",
+            "group": "select2",
+            "name": "음식점·편의점·할인점·주유",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "음식점(한식·양식·일식·중식·뷔페·패스트푸드 등)·편의점(CU·GS25·세븐일레븐·이마트24)·할인점(이마트·트레이더스·롯데마트·하나로마트)·주유(SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 오프라인 결제만·LPG 제외",
+            "keywords": [
+              "음식점",
+              "편의점",
+              "cu",
+              "gs25",
+              "이마트",
+              "할인점",
+              "주유",
+              "주유소"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "dom-online",
+        "label": "국내가맹점 + 온라인쇼핑몰·의료·배달앱",
+        "groups": [
+          {
+            "key": "select1",
+            "label": "SELECT 서비스 1",
+            "sub": "국내가맹점"
+          },
+          {
+            "key": "select2",
+            "label": "SELECT 서비스 2",
+            "sub": "온라인쇼핑몰·의료·배달앱"
+          },
+          {
+            "key": "basic",
+            "label": "기본 할인",
+            "sub": "생활 편의 5% · 디지털 50% · 해외 2%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "sels-dom",
+            "group": "select1",
+            "name": "국내 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.007,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "전월 이용금액 관계없이, 할인한도 없이 국내 가맹점 0.7% · 4대보험·세금·공과금·임대료·학교 납입금·대중교통·택시·통행료 제외",
+            "keywords": []
+          },
+          {
+            "id": "sels-online",
+            "group": "select2",
+            "name": "온라인쇼핑몰·의료·배달앱",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.07,
+            "limit": 7000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온라인쇼핑몰(쿠팡·네이버플러스 스토어·SSG.COM·G마켓·옥션·11번가·컬리·삼성카드 쇼핑)·병원·약국·동물병원·배달앱(배달의민족·쿠팡이츠·요기요) 7% · 통합 월 7천(40만)/1만(80만)/1만5천원(120만) · 의료는 오프라인",
+            "keywords": [
+              "쿠팡",
+              "네이버쇼핑",
+              "배달의민족",
+              "배민",
+              "요기요",
+              "병원",
+              "약국",
+              "의료"
+            ]
+          },
+          {
+            "id": "sel-base-shop",
+            "group": "basic",
+            "name": "생활 편의",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "다이소·NOL티켓·알라딘·와인앤모어 5% · 통합 월 5천원 · 전월 40만원 이상",
+            "keywords": [
+              "다이소",
+              "nol티켓",
+              "알라딘",
+              "와인앤모어"
+            ]
+          },
+          {
+            "id": "sel-base-digital",
+            "group": "basic",
+            "name": "디지털콘텐츠·멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "넷플릭스·디즈니+·유튜브 프리미엄·티빙, 쿠팡 와우 멤버십·네이버플러스 멤버십 50% · 통합 월 5천원 · 전월 40만원 이상 · 정기결제만",
+            "keywords": [
+              "넷플릭스",
+              "유튜브",
+              "티빙",
+              "디즈니",
+              "쿠팡 와우",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "sel-base-overseas",
+            "group": "basic",
+            "name": "해외",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·해외 직접구매 2% · 전월 실적 조건·할인한도 없음",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samsung-mileage-platinum",
+    "rank": 59,
+    "name": "삼성카드 & MILEAGE PLATINUM (스카이패스)",
+    "short": "& MILEAGE PLATINUM",
+    "issuer": "삼성카드",
+    "kind": "신용",
+    "annualFee": "47,000원(국내전용) / 49,000원(해외겸용 AMEX)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.samsungcard.com/home/Card/Cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1452",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "법인공용카드",
+      "무이자할부",
+      "다이어트할부",
+      "삼성카드 할인이 적용된 일시불·할부 이용금액",
+      "고용·산재보험 및 장애인 고용부담금",
+      "국세·지방세·공과금",
+      "대학 등록금",
+      "대중교통·택시·고속버스·고속도로 통행요금",
+      "선불카드 충전",
+      "휴대폰알림서비스·스마트오토서비스",
+      "이마트 이클럽",
+      "구매캐시백포인트 제공 계약 의약품·유류 구매한도 결제"
+    ],
+    "spendNote": "전월 실적 조건이 없어요. 모든 가맹점 이용금액 1,000원당 스카이패스 1마일리지 기본 적립(한도 없음)에, 선택한 옵션(해외형 또는 국내형)의 적립처에서 1,000원당 2마일리지 특별 적립이 더해져요(통합 월 2,000마일 한도, 초과 시 기본 1마일). 옵션은 매월 변경할 수 있고 다음 달 1일부터 적용돼요. 결제건당 1,000원 단위로 반올림해 적립해요. 아멕스 PLATINUM 등급 서비스로 인천공항 마티나 라운지·발렛파킹 무료, 공항 커피 무료, 국내 면세점 할인을 제공해요. 해외 이용 수수료(아멕스 1.4% + 해외이용수수료 0.2%)는 별도예요.",
+    "theme": {
+      "c1": "#1F6E5A",
+      "c2": "#0E3F33",
+      "d1": "#041712",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [],
+    "variants": [
+      {
+        "key": "global",
+        "label": "해외형",
+        "groups": [
+          {
+            "key": "base",
+            "label": "기본 적립",
+            "sub": "1,000원당 1마일"
+          },
+          {
+            "key": "extra",
+            "label": "특별 적립 · 해외형",
+            "sub": "1,000원당 2마일"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "mil-base",
+            "group": "base",
+            "name": "모든 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.001,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "모든 가맹점 이용금액 1,000원당 스카이패스 1마일리지 기본 적립 · 전월 실적·적립한도 없음 · 결제건당 1,000원 단위 반올림",
+            "keywords": []
+          },
+          {
+            "id": "mil-global",
+            "group": "extra",
+            "name": "해외 가맹점·해외 직구",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.002,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외형 옵션: 해외 가맹점·해외 직접구매 1,000원당 2마일리지 · 통합 월 2,000마일 한도(초과 시 기본 1마일) · 해외겸용카드 한정",
+            "keywords": [
+              "해외",
+              "직구"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "domestic",
+        "label": "국내형",
+        "groups": [
+          {
+            "key": "base",
+            "label": "기본 적립",
+            "sub": "1,000원당 1마일"
+          },
+          {
+            "key": "extra",
+            "label": "특별 적립 · 국내형",
+            "sub": "1,000원당 2마일"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "mil-base",
+            "group": "base",
+            "name": "모든 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.001,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "모든 가맹점 이용금액 1,000원당 스카이패스 1마일리지 기본 적립 · 전월 실적·적립한도 없음 · 결제건당 1,000원 단위 반올림",
+            "keywords": []
+          },
+          {
+            "id": "mil-domestic",
+            "group": "extra",
+            "name": "백화점·주유·커피·편의점·택시",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.002,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내형 옵션: 신세계·롯데·현대·갤러리아 등 백화점, SK에너지·GS칼텍스·현대오일뱅크·S-OIL·알뜰주유소 등 주유, 스타벅스·커피빈·할리스 등 커피, CU·GS25·세븐일레븐 편의점, 택시 1,000원당 2마일리지 · 통합 월 2,000마일 한도(초과 시 기본 1마일)",
+            "keywords": [
+              "백화점",
+              "주유",
+              "커피",
+              "편의점",
+              "택시"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samsung-id-simple",
+    "rank": 60,
+    "name": "삼성 iD SIMPLE 카드",
+    "short": "iD SIMPLE",
+    "issuer": "삼성카드",
+    "kind": "신용",
+    "annualFee": "7,000원(국내전용·해외겸용 Mastercard/VISA/UnionPay)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1767&fastIsCardYn=Y",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "무이자할부 이용금액",
+      "삼성카드 할인이 적용된 일시불·할부 이용금액",
+      "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+      "국세·지방세·공과금",
+      "부동산 임대료",
+      "유치원·초중고 납입금·대학 등록금",
+      "기프트·선불카드 구매·충전·상품권 구매",
+      "대중교통·택시·고속버스·고속도로 통행요금",
+      "문자알림서비스·스마트오토서비스",
+      "구매캐시백포인트 제공 계약 일부 의약품·유류 구매한도 결제"
+    ],
+    "spendNote": "국내외 가맹점 기본 할인(건별 10만원 미만 0.7%, 10만원 이상 1%)은 전월 실적·월 한도 없이 제공돼요. 온라인쇼핑몰 멤버십 50% 할인(쿠팡 와우 멤버십·컬리 컬리멤버스·네이버플러스 멤버십)과 영화 3,000원 할인(CGV·롯데시네마·메가박스, 건당 1만원 이상, 월 1회)은 전월 30만원 이상 시 제공되고, 발급월+1개월까지는 실적 조건 없이 제공돼요. 멤버십 할인은 통합 월 5,000원 한도예요.",
+    "theme": {
+      "c1": "#5B8DEF",
+      "c2": "#2952B3",
+      "d1": "#0A1736",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": 8000,
+        "label": "전월 30만원 이상 · 멤버십 5천원 + 영화 3천원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "base",
+            "label": "기본 할인",
+            "sub": "실적·한도 없음"
+          },
+          {
+            "key": "extra",
+            "label": "부가 혜택",
+            "sub": "전월 30만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "ids-base-low",
+            "group": "base",
+            "name": "국내외 가맹점 (건별 10만원 미만)",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.007,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 가맹점 건별 10만원 미만 0.7% 결제일 할인 · 전월 실적·한도 없음",
+            "keywords": []
+          },
+          {
+            "id": "ids-base-high",
+            "group": "base",
+            "name": "국내외 가맹점 (건별 10만원 이상)",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.01,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 가맹점 건별 10만원 이상 1% 결제일 할인 · 전월 실적·한도 없음 · 월 합계가 아닌 건별 결제금액 기준",
+            "keywords": []
+          },
+          {
+            "id": "ids-membership",
+            "group": "extra",
+            "name": "온라인쇼핑몰 멤버십",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.5,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "쿠팡 와우 멤버십·컬리 컬리멤버스·네이버플러스 멤버십 정기결제 50% · 통합 월 5천원 · 전월 30만원 이상",
+            "keywords": [
+              "쿠팡 와우",
+              "컬리",
+              "네이버플러스",
+              "멤버십"
+            ]
+          },
+          {
+            "id": "ids-movie",
+            "group": "extra",
+            "name": "영화",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 3000,
+            "limit": 3000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": 1,
+            "period": null,
+            "note": "CGV·롯데시네마·메가박스 건당 1만원 이상 시 3,000원 결제일 할인 · 월 1회 · 전월 30만원 이상",
+            "keywords": [
+              "cgv",
+              "롯데시네마",
+              "메가박스",
+              "영화"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "samsung-taptap-s",
+    "rank": 61,
+    "name": "삼성카드 taptap S",
+    "short": "taptap S",
+    "issuer": "삼성카드",
+    "kind": "신용",
+    "annualFee": "10,000원(국내전용·해외겸용 Mastercard/VISA/JCB)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1482",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "법인공용카드",
+      "무이자할부",
+      "다이어트할부",
+      "삼성카드 할인이 적용된 일시불·할부 이용금액",
+      "고용·산재보험 및 장애인 고용부담금",
+      "국세·지방세·공과금",
+      "대학 등록금",
+      "대중교통·택시·고속버스·고속도로 통행요금",
+      "모바일 티머니",
+      "선불카드 충전",
+      "이마트 이클럽",
+      "문자알림서비스·스마트오토서비스"
+    ],
+    "spendNote": "국내외 가맹점 1% 빅포인트 적립은 전월 실적·적립한도 없이 제공돼요(할인 받은 이용금액은 적립 제외). 모든 주유소·LPG충전소 2,000원 할인(건당 5만원 이상, 1일 1회·월 4회)과 모든 영화관 5,000원 할인(CGV·롯데시네마·메가박스, 건당 1만원 이상, 1일 1회·월 2회·연 12회)은 전월 이용금액 50만원 이상 시 제공되고, 발급월+1개월까지는 실적 조건 없이 제공돼요. 빅포인트 유효기간은 5년이에요.",
+    "theme": {
+      "c1": "#2F5BD9",
+      "c2": "#1428A0",
+      "d1": "#0A1440",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 500000,
+        "monthlyCap": null,
+        "label": "전월 50만원 이상"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "point",
+            "label": "포인트 적립",
+            "sub": "1% · 무실적"
+          },
+          {
+            "key": "discount",
+            "label": "할인",
+            "sub": "주유·영화 · 50만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "taps-base",
+            "group": "point",
+            "name": "국내외 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.01,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 가맹점 1% 빅포인트 적립 · 전월 실적·적립한도 없음 · 할인 적용 건 제외",
+            "keywords": []
+          },
+          {
+            "id": "taps-fuel",
+            "group": "discount",
+            "name": "주유소·LPG충전소",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 2000,
+            "limit": 2000,
+            "minAmount": 50000,
+            "perDay": 1,
+            "perMonth": 4,
+            "period": null,
+            "note": "모든 주유소·LPG충전소 5만원 이상 시 2,000원 결제일 할인 · 1일 1회·월 4회 · 전월 50만원 이상",
+            "keywords": [
+              "주유",
+              "주유소",
+              "lpg"
+            ]
+          },
+          {
+            "id": "taps-movie",
+            "group": "discount",
+            "name": "영화관",
+            "category": "culture",
+            "type": "fixed",
+            "amount": 5000,
+            "limit": 5000,
+            "minAmount": 10000,
+            "perDay": 1,
+            "perMonth": 2,
+            "period": null,
+            "note": "CGV·롯데시네마·메가박스 1만원 이상 시 5,000원 결제일 할인 · 1일 1회·월 2회·연 12회 · 전월 50만원 이상",
+            "keywords": [
+              "cgv",
+              "롯데시네마",
+              "메가박스",
+              "영화"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hyundai-amex-gold-ed2",
+    "rank": 62,
+    "name": "현대카드 American Express Gold Card Edition2",
+    "short": "Amex Gold Ed2",
+    "issuer": "현대카드",
+    "kind": "신용",
+    "annualFee": "300,000원(기본 100,000원 + 제휴 200,000원) · 가족카드 100,000원",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "장기카드대출(카드론)",
+      "단기카드대출(현금서비스)",
+      "연회비",
+      "제수수료·이자",
+      "공과금 납부액(국세·관세·지방세·지방세외수입·상하수도·벌과금·과태료 등)",
+      "전기요금·도시가스 요금·아파트 관리비",
+      "사립유치원 교육비·초중고 학교 납입금·대학(원)등록금",
+      "자동납부서비스 이용 수수료",
+      "상품권 등 현금성 유가증권 구매·선불카드 충전",
+      "건강보험·국민연금·고용보험·산재보험 및 장애인 고용 부담금",
+      "고속도로 통행요금·후불하이패스·고속버스",
+      "당사 모든 할인 서비스 및 무이자 할부 이용금액"
+    ],
+    "spendNote": "전월 이용금액 50만원 이상 시 기본 혜택(국내외 가맹점 1,000원당 1 MR, 한도 없음)과 추가 혜택(해외 가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점 1,000원당 3 MR, 영역별 월 4,500 MR 한도)이 제공돼요. 최초 신규 발급 시 발급월 기준 다음 달 이용 건까지 실적 조건이 면제돼요. 연간 이용금액(발급 확정월 포함 12개월) 250만원 이상 시 첫해 25만원 상당 바우처(트래블 20만원권 + 패션·뷰티 5만원권)가 제공되고, 2차년도부터는 전년도 2,400만원 이상 이용 시 제공돼요. MR 1점=10원 기준이며 카드 해지 시 MR 사용이 불가해요. 메탈 플레이트가 제공돼요.",
+    "theme": {
+      "c1": "#B9A16B",
+      "c2": "#7A6540",
+      "d1": "#1E1A12",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 500000,
+        "monthlyCap": null,
+        "label": "전월 50만원 이상"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "base",
+            "label": "기본 적립",
+            "sub": "1,000원당 1 MR · 한도 없음"
+          },
+          {
+            "key": "extra",
+            "label": "추가 적립",
+            "sub": "5개 영역 1,000원당 3 MR"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "axg-base",
+            "group": "base",
+            "name": "국내외 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.001,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 가맹점 1,000원당 1 멤버십 리워즈(MR) 적립 · 적립한도 없음 · 간편결제(네이버페이 등)·해외 원화결제는 기본 혜택 대상",
+            "keywords": []
+          },
+          {
+            "id": "axg-extra",
+            "group": "extra",
+            "name": "해외·특급호텔·여행·항공·골프·면세점",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.003,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점 1,000원당 3 MR · 영역별 월 4,500 MR 한도(초과 시 1,000원당 1 MR) · 추가 혜택 대상점은 기본 적립 미중복",
+            "keywords": [
+              "해외",
+              "호텔",
+              "항공",
+              "골프",
+              "면세점",
+              "여행"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hyundai-z-family-ed2",
+    "rank": 63,
+    "name": "현대카드 Z family Edition2",
+    "short": "Z family Ed2",
+    "issuer": "현대카드",
+    "kind": "신용",
+    "annualFee": "20,000원(국내전용·VISA Platinum/AMEX Platinum) · 가족카드 5,000원",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.hyundaicard.com/upload/card/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_Z%20family%20Ed2_260330.pdf",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "장기카드대출(카드론)",
+      "단기카드대출(현금서비스)",
+      "연회비",
+      "제수수료·이자",
+      "국제브랜드 수수료·해외서비스 수수료",
+      "공과금 납부액(국세·관세·지방세·지방세외수입·상하수도 등)",
+      "전기·도시가스 요금·아파트 관리비·자동납부서비스 이용 수수료",
+      "초중고 학교납입금·사립유치원 교육비·대학(원)등록금",
+      "상품권 등 현금성 유가증권 구매·선불카드 구매·충전",
+      "건강보험·국민연금·고용보험·산재보험 및 장애인 고용 부담금",
+      "고속도로 통행요금·후불하이패스·고속버스",
+      "무이자 할부 이용금액",
+      "혜택 적용된 결제 건의 전체 이용금액"
+    ],
+    "spendNote": "전월 이용금액(본인+가족 합산) 50만원 이상 시 5개 영역(온라인 쇼핑몰·병원/약국·학원·주유·생활 요금 정기결제) 10% 청구할인의 영역별 월 한도가 6천원, 100만원 이상이면 1만원으로 커져요. 신규 발급 시 카드 발급월로부터 다음 달 이용 건까지는 50만원 미만이어도 50만원 구간 혜택이 제공돼요. 영역별 1일 1회(본인+가족 합산) 할인이고, 생활 요금 정기결제는 이동통신(SKT·KT·LG U+), 아파트 관리비, 도시가스 요금만 해당해요(알뜰폰·결합상품 제외).",
+    "theme": {
+      "c1": "#E88FB5",
+      "c2": "#B84D7C",
+      "d1": "#3A0F24",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 500000,
+        "monthlyCap": 30000,
+        "label": "전월 50만원 이상 · 영역별 6천원"
+      },
+      {
+        "minSpend": 1000000,
+        "monthlyCap": 50000,
+        "label": "전월 100만원 이상 · 영역별 1만원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "family",
+            "label": "가족 소비 영역 할인",
+            "sub": "5개 영역 10% · 영역별 월 6천/1만원"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "zf-online",
+            "group": "family",
+            "name": "온라인 쇼핑몰",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "네이버쇼핑·쿠팡·G마켓·옥션·11번가·SSG.COM·컬리 10% · 월 6천원(100만원 이상 1만원) · 1일 1회 · 쿠팡이츠 제외",
+            "keywords": [
+              "네이버쇼핑",
+              "쿠팡",
+              "g마켓",
+              "옥션",
+              "11번가",
+              "ssg",
+              "컬리"
+            ]
+          },
+          {
+            "id": "zf-hospital",
+            "group": "family",
+            "name": "병원·약국",
+            "category": "medical",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "종합병원·한의원·약국 등 병원·약국 업종 10% · 월 6천원(100만원 이상 1만원) · 1일 1회 · 동물병원·의료기기·요양병원 제외",
+            "keywords": [
+              "병원",
+              "약국",
+              "한의원"
+            ]
+          },
+          {
+            "id": "zf-academy",
+            "group": "family",
+            "name": "학원",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "입시·예체능·자동차학원 등 학원 업종 10% · 월 6천원(100만원 이상 1만원) · 1일 1회",
+            "keywords": [
+              "학원"
+            ]
+          },
+          {
+            "id": "zf-fuel",
+            "group": "family",
+            "name": "주유",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": null,
+            "note": "GS칼텍스·SK에너지·HD현대오일뱅크·S-OIL 10% · 월 6천원(100만원 이상 1만원) · 1일 1회",
+            "keywords": [
+              "주유",
+              "주유소",
+              "gs칼텍스",
+              "sk에너지",
+              "s-oil"
+            ]
+          },
+          {
+            "id": "zf-bill",
+            "group": "family",
+            "name": "생활 요금 정기결제",
+            "category": "life",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "이동통신요금(SKT·KT·LG U+)·아파트 관리비·도시가스 요금 정기결제 10% · 월 6천원(100만원 이상 1만원) · 알뜰폰·결합상품 제외",
+            "keywords": [
+              "통신",
+              "아파트관리비",
+              "도시가스",
+              "관리비"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "woori-jeongseok2-shopping-plus",
+    "rank": 64,
+    "name": "우리카드 카드의정석2 SHOPPING+",
+    "short": "정석2 SHOPPING+",
+    "issuer": "우리카드",
+    "kind": "신용",
+    "annualFee": "10,000원(국내전용·UnionPay) / 12,000원(해외겸용 Mastercard·VISA)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://m.wooricard.com/ai-data/cardDetail_standardShoppingPlus.html",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "무이자할부금액",
+      "대학(대학원) 등록금",
+      "아파트 관리비(임대료)",
+      "국세",
+      "지방세",
+      "상품권·기프트카드·선불카드 구매 및 충전금액",
+      "할인 받은 매출의 50%",
+      "해외가맹점 이용금액"
+    ],
+    "spendNote": "전월 국내 가맹점 이용금액 30만/70만/120만원 구간에 따라 온라인 쇼핑 월 할인한도(4천/8천/1만6천원)와 오프라인 쇼핑 월 할인한도(6천/1만2천/2만4천원)가 달라져요. 매출 건당 5만원까지 할인돼요(예: 10만원 결제 시 5만원에 대해서만 10% 할인). 온라인 업종에서 4대 간편결제(삼성페이·네이버페이·카카오페이·PAYCO)로 결제하면 5% 추가 할인되고 온라인 통합한도 내에서 적용돼요. 주유는 4대 주유소(SK·GS칼텍스·S-OIL·HD현대오일뱅크) 주말 주유 시 리터당 60원 청구할인이라 자동계산 항목에서 빼고 note로만 안내해요. 카드 수령(사용)등록일부터 다음 달 말일까지는 최저 구간 서비스가 제공돼요.",
+    "theme": {
+      "c1": "#2F7D5B",
+      "c2": "#16543A",
+      "d1": "#0A2018",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": 10000,
+        "label": "전월 30만원 이상 · 온라인 4천 + 오프라인 6천"
+      },
+      {
+        "minSpend": 700000,
+        "monthlyCap": 20000,
+        "label": "전월 70만원 이상 · 온라인 8천 + 오프라인 1만2천"
+      },
+      {
+        "minSpend": 1200000,
+        "monthlyCap": 40000,
+        "label": "전월 120만원 이상 · 온라인 1만6천 + 오프라인 2만4천"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "online",
+            "label": "온라인 쇼핑",
+            "sub": "10% · 건당 5만원까지"
+          },
+          {
+            "key": "offline",
+            "label": "오프라인 쇼핑",
+            "sub": "10% · 건당 5만원까지"
+          },
+          {
+            "key": "pay",
+            "label": "간편결제 추가 할인",
+            "sub": "온라인 4대 PAY 5%"
+          },
+          {
+            "key": "life",
+            "label": "생활 밀착 할인",
+            "sub": "스타벅스·폴바셋 10%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "ws-online",
+            "group": "online",
+            "name": "온라인 쇼핑",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "인터넷 PG·인터넷 상거래 등 온라인 업종 10% 청구할인 · 건당 5만원까지 · 월 4천(30만)/8천(70만)/1만6천원(120만)",
+            "keywords": [
+              "온라인쇼핑",
+              "쿠팡",
+              "네이버쇼핑",
+              "11번가"
+            ]
+          },
+          {
+            "id": "ws-pay",
+            "group": "pay",
+            "name": "4대 PAY 간편결제",
+            "category": "pay",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온라인 업종에서 삼성페이·네이버페이·카카오페이·PAYCO 결제 시 5% 추가 할인 · 온라인 통합한도 내 · 건당 5만원까지",
+            "keywords": [
+              "삼성페이",
+              "네이버페이",
+              "카카오페이",
+              "페이코"
+            ]
+          },
+          {
+            "id": "ws-offline",
+            "group": "offline",
+            "name": "오프라인 쇼핑",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 6000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "백화점·대형마트·창고형 할인매장·슈퍼마켓·프리미엄 아울렛·편의점·잡화(올리브영·다이소 등) 10% · 건당 5만원까지 · 월 6천/1만2천/2만4천원",
+            "keywords": [
+              "백화점",
+              "이마트",
+              "홈플러스",
+              "롯데마트",
+              "트레이더스",
+              "다이소",
+              "올리브영",
+              "편의점"
+            ]
+          },
+          {
+            "id": "ws-coffee",
+            "group": "life",
+            "name": "스타벅스·폴바셋",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "스타벅스·폴바셋 10% 청구할인 · 건당 1천원까지·월 5천원까지 · 30만원 이상 · 백화점·대형마트 입점 매장 제외",
+            "keywords": [
+              "스타벅스",
+              "폴바셋",
+              "커피"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "woori-wibee-travel-check",
+    "rank": 65,
+    "name": "우리카드 위비트래블 체크카드",
+    "short": "위비트래블 체크",
+    "issuer": "우리카드",
+    "kind": "체크",
+    "annualFee": "없음",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "국세·지방세",
+      "공공요금(공과금: 4대보험·전기요금·우편요금·도시가스요금·상하수도요금·과태료·여권발급비용 등)",
+      "대학(대학원) 등록금",
+      "상품권·기프트카드·선불카드 구매 및 충전금액",
+      "교통카드(모바일 포함) 구매 및 충전금액",
+      "고속버스(차내 단말기·고속버스 앱 결제)",
+      "정부지원금",
+      "아파트 관리비(임대료)",
+      "각종 수수료 및 이자",
+      "매출취소금액",
+      "해외 가맹점 이용금액(실적 제외)"
+    ],
+    "spendNote": "전월 국내 가맹점 이용금액 20만/50만/70만원 구간에 따라 영역별·통합 월 캐시백 한도가 달라져요(통합 1만/2만/3만원, 건당 최대 1천원 캐시백). 해외 가맹점·해외 ATM 이용 수수료(해외서비스 수수료 건당 US$0.5, 국제브랜드 수수료 1%)는 전월 실적·한도 조건 없이 면제돼요. 카드 발급 시 우리은행 원화·외화 결제계좌(위비트래블 외화예금) 2개를 지정해야 하고, 우리 WON뱅킹 앱에서 신청해요. 카드 수령(사용)등록일부터 다음 달 말일까지는 최저 구간 서비스가 제공돼요.",
+    "theme": {
+      "c1": "#3E8ED0",
+      "c2": "#1B5A96",
+      "d1": "#08243E",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 200000,
+        "monthlyCap": 10000,
+        "label": "전월 국내 20만원 이상 · 통합 1만원"
+      },
+      {
+        "minSpend": 500000,
+        "monthlyCap": 20000,
+        "label": "전월 국내 50만원 이상 · 통합 2만원"
+      },
+      {
+        "minSpend": 700000,
+        "monthlyCap": 30000,
+        "label": "전월 국내 70만원 이상 · 통합 3만원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "overseas",
+            "label": "해외 5% 캐시백",
+            "sub": "월 2천/4천/6천원"
+          },
+          {
+            "key": "shop",
+            "label": "쇼핑 5% 캐시백",
+            "sub": "월 2천/4천/6천원"
+          },
+          {
+            "key": "food",
+            "label": "푸드 5% 캐시백",
+            "sub": "월 3천/6천/9천원"
+          },
+          {
+            "key": "daily",
+            "label": "일상 5% 캐시백",
+            "sub": "월 3천/6천/9천원"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "wt-overseas",
+            "group": "overseas",
+            "name": "해외 가맹점",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온·오프라인 해외 가맹점 5% 캐시백 · 건당 최대 1천원 · 월 2천(20만)/4천(50만)/6천원(70만) · 전월 국내 20만원 이상",
+            "keywords": [
+              "해외",
+              "해외여행"
+            ]
+          },
+          {
+            "id": "wt-pay",
+            "group": "shop",
+            "name": "우리WON페이·네이버페이",
+            "category": "pay",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "온라인 간편결제(우리WON페이·네이버페이) 5% 캐시백 · 건당 최대 1천원 · 월 2천/4천/6천원 · 오프라인 제외",
+            "keywords": [
+              "우리won페이",
+              "네이버페이"
+            ]
+          },
+          {
+            "id": "wt-shop",
+            "group": "shop",
+            "name": "쿠팡·무신사·29CM·올리브영",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "쿠팡·무신사·29CM(온라인)·올리브영(오프라인) 5% 캐시백 · 건당 최대 1천원 · 월 2천/4천/6천원 · 쿠팡 멤버십 정기결제 제외",
+            "keywords": [
+              "쿠팡",
+              "무신사",
+              "29cm",
+              "올리브영"
+            ]
+          },
+          {
+            "id": "wt-siren",
+            "group": "food",
+            "name": "스타벅스 사이렌오더",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "스타벅스 공식 앱 사이렌오더 결제 5% 캐시백 · 건당 최대 1천원 · 월 3천/6천/9천원",
+            "keywords": [
+              "스타벅스",
+              "사이렌오더"
+            ]
+          },
+          {
+            "id": "wt-delivery",
+            "group": "food",
+            "name": "배달의민족·쿠팡이츠·컬리",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "배달의민족·쿠팡이츠·컬리(공식 앱·홈페이지 온라인 결제) 5% 캐시백 · 건당 최대 1천원 · 월 3천/6천/9천원",
+            "keywords": [
+              "배달의민족",
+              "배민",
+              "쿠팡이츠",
+              "컬리"
+            ]
+          },
+          {
+            "id": "wt-transit",
+            "group": "daily",
+            "name": "시내버스·지하철",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "시내버스·지하철 5% 캐시백 · 건당 최대 1천원 · 월 3천/6천/9천원 · 고속·시외·공항버스 제외",
+            "keywords": [
+              "버스",
+              "지하철",
+              "대중교통"
+            ]
+          },
+          {
+            "id": "wt-tel",
+            "group": "daily",
+            "name": "이동통신 요금",
+            "category": "telecom",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "SKT·KT·LG U+ 휴대전화 요금 자동납부 5% 캐시백 · 건당 최대 1천원 · 월 3천/6천/9천원 · 알뜰폰·결합상품 제외",
+            "keywords": [
+              "skt",
+              "kt",
+              "lgu",
+              "통신"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hana-narasaran-check",
+    "rank": 66,
+    "name": "하나카드 하나 나라사랑카드(체크)",
+    "short": "하나 나라사랑",
+    "issuer": "하나카드",
+    "kind": "체크",
+    "annualFee": "없음",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.hanacard.co.kr/OPI41000000D.web?CD_PD_SEQ=18813",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "국세·지방세",
+      "수도/전기요금·도시가스 요금·공과금",
+      "아파트 관리비",
+      "국민연금·고용보험료·산재보험료·건강보험료",
+      "스쿨뱅킹·초중고 학교납입금·대학(원)등록금",
+      "상품권·기프트카드 구매",
+      "선불카드·선불전자지급수단(하나머니 등) 충전",
+      "부동산 임대료",
+      "국내외 ATM 이용금액"
+    ],
+    "spendNote": "Easy 서비스(군마트 PX 20~30%, 쿠팡·네이버플러스스토어 20%, CU 행사품목 10%)는 실적 조건 없이 제공돼요. Basic 서비스(대중교통 20%·스타벅스 20%·레스토랑 20%·온라인쇼핑 10%·패스트푸드 5%·어학시험 5%·서점 5%·광역교통 5%·놀이공원 50% 현장할인)는 지난달 이용실적 10만/20만/30만/50만/100만원 구간에 따라 월 통합할인한도가 5천/1만/2만/3만/5만원으로 커지고, 최초 사용등록일부터 다음 달 말일까지는 실적 없이 10만원 구간(5천원)이 적용돼요. 온라인 쇼핑(무신사·29CM·G마켓·옥션·11번가) 10%와 서점(교보문고·알라딘) 5%도 Basic 서비스(통합한도 내)인데 항목별 한도는 공식 페이지에 별도 표기가 없어요. Desire 서비스(택시·딜리버리 20%, 디지털라이프 10%, CGV 팝콘 스몰세트)는 국군재정관리단을 통한 하나은행 나라사랑통장 급여이체 시 다음 달부터 제공돼요. 해외 결제는 트래블로그 스위치(외화 하나머니) 설정 시 수수료가 면제돼요.",
+    "theme": {
+      "c1": "#00A19C",
+      "c2": "#006B68",
+      "d1": "#032B29",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 100000,
+        "monthlyCap": 5000,
+        "label": "지난달 10만원 이상 · 통합 5천원"
+      },
+      {
+        "minSpend": 200000,
+        "monthlyCap": 10000,
+        "label": "지난달 20만원 이상 · 통합 1만원"
+      },
+      {
+        "minSpend": 300000,
+        "monthlyCap": 20000,
+        "label": "지난달 30만원 이상 · 통합 2만원"
+      },
+      {
+        "minSpend": 500000,
+        "monthlyCap": 30000,
+        "label": "지난달 50만원 이상 · 통합 3만원"
+      },
+      {
+        "minSpend": 1000000,
+        "monthlyCap": 50000,
+        "label": "지난달 100만원 이상 · 통합 5만원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "easy",
+            "label": "Easy 서비스",
+            "sub": "실적 조건 없음"
+          },
+          {
+            "key": "desire",
+            "label": "Desire 서비스",
+            "sub": "군 급여이체 시"
+          },
+          {
+            "key": "basic",
+            "label": "Basic 서비스",
+            "sub": "지난달 실적 10만원 이상"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "nr-px-low",
+            "group": "easy",
+            "name": "군마트(PX) 3만원 미만",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.3,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "군마트(PX, 해군·해병대 군마트 포함) 건당 3만원 미만 30% 캐시백 · 일 5천원·월 1만원 한도",
+            "keywords": [
+              "px",
+              "군마트"
+            ]
+          },
+          {
+            "id": "nr-px-high",
+            "group": "easy",
+            "name": "군마트(PX) 3만원 이상",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 100000,
+            "minAmount": 30000,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "군마트(PX) 건당 3만원 이상 20% 캐시백 · 일 2만원·월 10만원 한도",
+            "keywords": [
+              "px",
+              "군마트"
+            ]
+          },
+          {
+            "id": "nr-coupang",
+            "group": "easy",
+            "name": "쿠팡·네이버플러스스토어",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 3000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "쿠팡·네이버플러스스토어 20% 캐시백 · 일 1천원·월 3천원 한도 · 공식 홈페이지·앱 결제만",
+            "keywords": [
+              "쿠팡",
+              "네이버플러스"
+            ]
+          },
+          {
+            "id": "nr-cu",
+            "group": "easy",
+            "name": "CU 행사품목",
+            "category": "convenience",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 50000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "CU 행사품목 10% 현장할인 · 월 5만원 한도 · 국군의날·현충일은 30% 할인(일 5만원)",
+            "keywords": [
+              "cu",
+              "씨유",
+              "편의점"
+            ]
+          },
+          {
+            "id": "nr-taxi",
+            "group": "desire",
+            "name": "택시",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "택시 업종·카카오T(택시) 20% 캐시백 · 월 5천원 · 군 급여이체 시",
+            "keywords": [
+              "택시",
+              "카카오t"
+            ]
+          },
+          {
+            "id": "nr-delivery",
+            "group": "desire",
+            "name": "딜리버리",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "배달의민족·쿠팡이츠·요기요 20% 캐시백 · 월 5천원 · 군 급여이체 시",
+            "keywords": [
+              "배달의민족",
+              "배민",
+              "쿠팡이츠",
+              "요기요"
+            ]
+          },
+          {
+            "id": "nr-digital",
+            "group": "desire",
+            "name": "디지털라이프",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "애플 App Store·구글플레이·유튜브프리미엄·넷플릭스·네이버플러스 멤버십·쿠팡와우 멤버십·네이버웹툰 10% 캐시백 · 월 2천원",
+            "keywords": [
+              "구글플레이",
+              "앱스토어",
+              "유튜브",
+              "넷플릭스"
+            ]
+          },
+          {
+            "id": "nr-transit",
+            "group": "basic",
+            "name": "대중교통",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "버스·지하철 20% 캐시백 · 월 1만원 · 시외·고속버스·철도(KTX·SRT·ITX) 제외",
+            "keywords": [
+              "버스",
+              "지하철",
+              "대중교통"
+            ]
+          },
+          {
+            "id": "nr-conde",
+            "group": "basic",
+            "name": "국군 콘도",
+            "category": "culture",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국군복지단 직영 호텔·콘도 20% 캐시백 · 월 1만원",
+            "keywords": [
+              "국군 콘도",
+              "콘도"
+            ]
+          },
+          {
+            "id": "nr-starbucks",
+            "group": "basic",
+            "name": "스타벅스",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 4000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "스타벅스 20% 캐시백 · 건당 1만원 이상·건당 최대 4천원 · 입점 매장 제외",
+            "keywords": [
+              "스타벅스"
+            ]
+          },
+          {
+            "id": "nr-restaurant",
+            "group": "basic",
+            "name": "레스토랑",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.2,
+            "limit": 20000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "아웃백스테이크하우스·VIPS 20% 캐시백 · 건당 1만원 이상·월 2만원",
+            "keywords": [
+              "아웃백",
+              "vips"
+            ]
+          },
+          {
+            "id": "nr-fastfood",
+            "group": "basic",
+            "name": "패스트푸드",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 10000,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "롯데리아·맥도날드·버거킹·맘스터치·KFC·써브웨이 5% 캐시백 · 건당 1만원 이상·월 2천원",
+            "keywords": [
+              "롯데리아",
+              "맥도날드",
+              "버거킹",
+              "맘스터치",
+              "kfc",
+              "써브웨이"
+            ]
+          },
+          {
+            "id": "nr-exam",
+            "group": "basic",
+            "name": "어학시험",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 5000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "TOEIC·OPIc·TEPS·JPT·HSK 응시료 5% 캐시백 · 공식 사이트 결제만 · 월 5천원",
+            "keywords": [
+              "토익",
+              "toeic",
+              "opic"
+            ]
+          },
+          {
+            "id": "nr-regional",
+            "group": "basic",
+            "name": "광역교통",
+            "category": "transit",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 2000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "기차(KTX·SRT·ITX)·고속·시외버스 5% 캐시백 · 월 2천원 · 공식 홈페이지·앱·오프라인 결제만",
+            "keywords": [
+              "ktx",
+              "srt",
+              "고속버스",
+              "시외버스"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naverpay-money-card",
+    "rank": 67,
+    "name": "네이버페이 머니카드",
+    "short": "Npay 머니카드",
+    "issuer": "네이버파이낸셜",
+    "kind": "체크",
+    "annualFee": "없음(선불충전형 · 재발급 수수료 3,000원)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://card.pay.naver.com/prepaid/intro/nf-card-02",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "각종 수수료 및 이자",
+      "상품권·선불전자지급수단·기프티콘·선불카드 충전 등 유가증권 구매·충전",
+      "정부지원금",
+      "사회보험료",
+      "국세·지방세",
+      "범칙금·벌과금·과태료",
+      "4대보험",
+      "아파트관리비",
+      "도시가스·전기·상하수도 요금",
+      "교통카드요금",
+      "대학(원)등록금",
+      "결제 취소 금액",
+      "현금인출금액",
+      "연체료",
+      "해외이용수수료·국제브랜드수수료",
+      "재발급수수료",
+      "국내·해외 ATM 출금"
+    ],
+    "spendNote": "전월 실적·연회비·적립한도가 없는 선불충전형 카드예요(네이버페이 머니·포인트를 충전해 결제, 부족하면 연결계좌에서 1만원 단위 자동충전). 해외 온·오프라인 결제 2% 적립(해외직구 포함, Visa 해외 가맹점에서 외화로 승인된 거래), 네이버 스마트/브랜드스토어 카드 간편결제 1.5%, 그 외 국내 온·오프라인 0.3% 적립. 2026-01-01~2027-12-31 해외 결제 수수료(국제브랜드 1.1% + 건당 $0.5) 포인트백 이벤트가 진행돼요. 최초 발급 시 N트래블클럽 스마트 등급이 90일간 제공되고, 네이버 멤버십 스튜던트 월이용료 정기결제 시 10%가 적립돼요. 적립은 매월 15일.",
+    "theme": {
+      "c1": "#03C75A",
+      "c2": "#00A64A",
+      "d1": "#00381A",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "overseas",
+            "label": "해외 적립",
+            "sub": "2% · 한도 없음"
+          },
+          {
+            "key": "domestic",
+            "label": "국내 적립",
+            "sub": "네이버 쇼핑 1.5% · 그 외 0.3%"
+          },
+          {
+            "key": "membership",
+            "label": "멤버십 적립",
+            "sub": "네이버 멤버십 스튜던트 10%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "np-overseas",
+            "group": "overseas",
+            "name": "해외 온·오프라인 결제",
+            "category": "travel",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "해외 온·오프라인 결제 2% 적립(해외직구 포함) · 한도 없음 · Visa 해외 가맹점 외화 승인 건, 원화 금액 기준 · 국내 PG·간편결제 원화 결제 제외",
+            "keywords": [
+              "해외",
+              "해외여행",
+              "직구"
+            ]
+          },
+          {
+            "id": "np-naver",
+            "group": "domestic",
+            "name": "네이버 스마트·브랜드스토어",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.015,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "네이버 스마트스토어·브랜드스토어에서 카드 간편결제 이용 시 1.5% 적립 · 한도 없음",
+            "keywords": [
+              "네이버쇼핑",
+              "스마트스토어",
+              "브랜드스토어"
+            ]
+          },
+          {
+            "id": "np-domestic",
+            "group": "domestic",
+            "name": "국내 온·오프라인 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.003,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "그 외 국내 온·오프라인 가맹점 0.3% 적립 · 한도 없음",
+            "keywords": []
+          },
+          {
+            "id": "np-student",
+            "group": "membership",
+            "name": "네이버 멤버십 스튜던트",
+            "category": "subscription",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "네이버 멤버십 스튜던트 월이용료 전체금액을 정기결제한 경우 10% 적립 · 연간이용료·분할결제 제외",
+            "keywords": [
+              "네이버 멤버십",
+              "멤버십 스튜던트"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naverpay-money-hana-check",
+    "rank": 68,
+    "name": "네이버페이 머니 하나 체크카드",
+    "short": "Npay 머니 하나 체크",
+    "issuer": "하나카드",
+    "kind": "체크",
+    "annualFee": "없음(체크 · 발급수수료 2,000원, 카드수령 다음 달 말일까지 1만원 이상 이용 시 환급)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.hanacard.co.kr/OPI42000000D.web?CD_PD_SEQ=17593",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "국세·지방세",
+      "공과금(인터넷·모바일 앱 공과금 포함)·수도/전기요금·도시가스 요금",
+      "아파트 관리비",
+      "국민연금·고용보험료·산재보험료·건강보험료",
+      "스쿨뱅킹·초중고 학교 납입금·대학(원)등록금",
+      "상품권·기프트카드 구매",
+      "선불카드·선불전자지급수단(하나머니 등) 충전",
+      "부동산 임대료",
+      "국내외 ATM 이용금액"
+    ],
+    "spendNote": "국내외 모든 가맹점 1.2% 네이버페이 포인트 적립(지난달 이용실적 25만원 이상, 월 1만 포인트 한도). 최초 카드 사용등록일부터 다음 달 말일까지는 실적 없이 적립돼요. '네이버페이 머니 하나 통장' 연결이 필수이고, 하나은행 이외 계좌로 변경하면 적립률이 0.6%로 내려가요. 해외 가맹점 이용 수수료 면제, 적립은 매월 15일.",
+    "theme": {
+      "c1": "#00C2A8",
+      "c2": "#008F7A",
+      "d1": "#04332C",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 250000,
+        "monthlyCap": 10000,
+        "label": "지난달 25만원 이상 · 월 1만 포인트"
+      }
+    ],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "point",
+            "label": "네이버페이 포인트 적립",
+            "sub": "1.2% · 월 1만 포인트"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "nph-base",
+            "group": "point",
+            "name": "국내외 모든 가맹점",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.012,
+            "limit": 10000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "국내외 모든 가맹점 1.2% 네이버페이 포인트 적립 · 월 1만 포인트 · 지난달 25만원 이상 · 하나은행 외 계좌 연결 시 0.6%",
+            "keywords": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakao-the-check",
+    "rank": 69,
+    "name": "카카오뱅크 더(The) 체크카드 with 모두의카드",
+    "short": "The 체크카드",
+    "issuer": "카카오뱅크",
+    "kind": "체크",
+    "annualFee": "없음(체크 · 발급수수료 2,000원, 분실·훼손 재발급 시에만)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.kakaobank.com/products/thecheckcard",
+    "gracePeriodFirstMonth": true,
+    "exclusions": [
+      "대학(대학원) 등록금",
+      "각종 수수료 및 이자",
+      "상품권·기프티콘·선불카드·선불전자지급수단 등 유가증권 구매·충전",
+      "선물하기(상품권업종)",
+      "정부지원금",
+      "사회보험료",
+      "제세공과금(국세·지방세·아파트관리비·도시가스·전기·상하수도 요금 등)",
+      "교통카드/RF유통기관 이용금액",
+      "연체료",
+      "결제취소금액"
+    ],
+    "spendNote": "혜택팩(어디서나 0.5% / 알뜰하게 5% / 연말정산 5%)은 전월 실적 없이 결제 즉시 캐시백되고, 하루에 한 번 바꿀 수 있어요. 혜택팩 캐시백은 통합 일 1,000원·월 2만원 한도예요. 프로모션 기간은 2026-09-21~2027-06-30이에요. 전월 이용실적 30만원 이상이고 이번 달 버스·지하철 후불교통 이용금액이 5만원 이상이면 다음 달 10일에 4,000원 추가 캐시백(혜택팩 한도와 별도)이 제공돼요. 최초 발급 후 사용등록일부터 다음 달 말일까지는 실적 없이 추가 혜택이 제공돼요. 모두의카드(K-패스) 등록이 가능하고, 해외겸용(Mastercard)만 발급돼요.",
+    "theme": {
+      "c1": "#FFE600",
+      "c2": "#F5C400",
+      "d1": "#2B2B00",
+      "ink": "#191713",
+      "sub": "rgba(25,23,19,.62)",
+      "wire": "rgba(20,20,20,.09)"
+    },
+    "spendTiers": [
+      {
+        "minSpend": 300000,
+        "monthlyCap": null,
+        "label": "전월 30만원 이상 · 교통 추가 캐시백 4천원"
+      }
+    ],
+    "variants": [
+      {
+        "key": "anywhere",
+        "label": "어디서나",
+        "groups": [
+          {
+            "key": "pack",
+            "label": "혜택팩 · 어디서나",
+            "sub": "0.5% · 통합 일 1천원·월 2만원"
+          },
+          {
+            "key": "extra",
+            "label": "추가 혜택",
+            "sub": "전월 30만원 이상 · 교통 4천원"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "kt-anywhere",
+            "group": "pack",
+            "name": "국내 어디서나",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.005,
+            "limit": 20000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "국내 어디서나 0.5% 캐시백 · 세금·보험·상품권 포함 · 혜택팩 통합 일 1천원·월 2만원 한도 · 전월 실적 무관 · 결제 즉시 캐시백",
+            "keywords": [
+              "어디서나"
+            ]
+          },
+          {
+            "id": "kt-transit",
+            "group": "extra",
+            "name": "후불교통 추가 캐시백",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 4000,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": 1,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "전월 이용실적 30만원 이상 + 이번 달 버스·지하철 후불교통 이용금액 5만원 이상 시 4,000원 추가 캐시백 · 다음 달 10일 입금 · 혜택팩 캐시백 한도와 별도",
+            "keywords": [
+              "버스",
+              "지하철",
+              "교통"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "steal",
+        "label": "알뜰하게",
+        "groups": [
+          {
+            "key": "pack",
+            "label": "혜택팩 · 알뜰하게",
+            "sub": "가성비 브랜드 5% · 통합 일 1천원·월 2만원"
+          },
+          {
+            "key": "extra",
+            "label": "추가 혜택",
+            "sub": "전월 30만원 이상 · 교통 4천원"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "kt-steal",
+            "group": "pack",
+            "name": "가성비 브랜드",
+            "category": "convenience",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 20000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "가성비 브랜드(편의점·다이소·올리브영·저가커피·알뜰폰 등) 5% 캐시백 · 혜택팩 통합 일 1천원·월 2만원 한도 · 전월 실적 무관 · 결제 즉시 캐시백",
+            "keywords": [
+              "편의점",
+              "다이소",
+              "올리브영",
+              "커피",
+              "알뜰폰"
+            ]
+          },
+          {
+            "id": "kt-transit",
+            "group": "extra",
+            "name": "후불교통 추가 캐시백",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 4000,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": 1,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "전월 이용실적 30만원 이상 + 이번 달 버스·지하철 후불교통 이용금액 5만원 이상 시 4,000원 추가 캐시백 · 다음 달 10일 입금 · 혜택팩 캐시백 한도와 별도",
+            "keywords": [
+              "버스",
+              "지하철",
+              "교통"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "tax",
+        "label": "연말정산",
+        "groups": [
+          {
+            "key": "pack",
+            "label": "혜택팩 · 연말정산",
+            "sub": "소득·세액공제 업종 5% · 통합 일 1천원·월 2만원"
+          },
+          {
+            "key": "extra",
+            "label": "추가 혜택",
+            "sub": "전월 30만원 이상 · 교통 4천원"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "kt-tax",
+            "group": "pack",
+            "name": "소득·세액공제 업종",
+            "category": "education",
+            "type": "rate",
+            "rate": 0.05,
+            "limit": 20000,
+            "minAmount": 0,
+            "perDay": 1,
+            "perMonth": null,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "소득·세액공제 업종(학원·병원·약국·전통시장·헬스장·안경점 등) 5% 캐시백 · 혜택팩 통합 일 1천원·월 2만원 한도 · 전월 실적 무관 · 결제 즉시 캐시백",
+            "keywords": [
+              "학원",
+              "병원",
+              "약국",
+              "전통시장",
+              "헬스장",
+              "안경점"
+            ]
+          },
+          {
+            "id": "kt-transit",
+            "group": "extra",
+            "name": "후불교통 추가 캐시백",
+            "category": "transit",
+            "type": "fixed",
+            "amount": 4000,
+            "limit": 4000,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": 1,
+            "period": {
+              "end": "2027-06-30"
+            },
+            "note": "전월 이용실적 30만원 이상 + 이번 달 버스·지하철 후불교통 이용금액 5만원 이상 시 4,000원 추가 캐시백 · 다음 달 10일 입금 · 혜택팩 캐시백 한도와 별도",
+            "keywords": [
+              "버스",
+              "지하철",
+              "교통"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mobil-card",
+    "rank": 70,
+    "name": "모빌카드",
+    "short": "모빌카드",
+    "issuer": "KG파이낸셜",
+    "kind": "체크",
+    "annualFee": "없음(선불충전형 · 발급수수료 없음)",
+    "verifiedAt": "2026-12-25",
+    "sourceUrl": "https://www.mobilcard.co.kr/marketing/web/2/202607240001",
+    "gracePeriodFirstMonth": false,
+    "exclusions": [
+      "무상 제공받은 모빌포인트 결제 금액",
+      "결제 취소 금액",
+      "일부 KFC·할리스 특수 매장",
+      "KFC·할리스 키오스크 일반 결제(지정 결제수단만 즉시할인)"
+    ],
+    "spendNote": "전월 실적·연회비·가입비가 없는 선불충전형 카드(BC 가맹점 이용, 만 14세 이상 발급)예요. 계좌연결 충전 후 결제 시 온라인 1%·오프라인 0.5% 무제한 적립, 모빌마켓·모빌쿠폰샵 결제 시 2% 적립, 앱 내 바코드 결제 시 제휴 가맹점별 최대 8.5%(매머드커피 +7.5%, 컴포즈커피 +5.5%, 롯데리아 +4.5% 등) 적립. KFC·할리스 매장에서 실물카드 결제 시 10% 즉시할인(한도·횟수 제한 없음). 적립은 모빌포인트(유효기간 1년)로 지급돼요. 최대 100만원까지 즉시 사용(후불)할 수 있고 신용등급에 영향이 없어요.",
+    "theme": {
+      "c1": "#7C4DFF",
+      "c2": "#4A1FCB",
+      "d1": "#180A3D",
+      "ink": "#FFFFFF",
+      "sub": "rgba(255,255,255,.72)",
+      "wire": "rgba(255,255,255,.10)"
+    },
+    "spendTiers": [],
+    "variants": [
+      {
+        "key": "default",
+        "label": "기본",
+        "groups": [
+          {
+            "key": "point",
+            "label": "결제 적립",
+            "sub": "온라인 1% · 오프라인 0.5% · 한도 없음"
+          },
+          {
+            "key": "barcode",
+            "label": "바코드 결제 적립",
+            "sub": "최대 8.5%"
+          },
+          {
+            "key": "discount",
+            "label": "즉시 할인",
+            "sub": "KFC·할리스 10%"
+          }
+        ],
+        "benefits": [
+          {
+            "id": "mb-online",
+            "group": "point",
+            "name": "온라인 결제",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.01,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "계좌연결 충전 후 온라인 결제 1% 적립 · 전월 실적·한도 없음 · 모빌포인트 지급(유효기간 1년)",
+            "keywords": [
+              "온라인"
+            ]
+          },
+          {
+            "id": "mb-offline",
+            "group": "point",
+            "name": "오프라인 결제",
+            "category": "all",
+            "type": "rate",
+            "rate": 0.005,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "계좌연결 충전 후 오프라인 결제 0.5% 적립 · 전월 실적·한도 없음",
+            "keywords": [
+              "오프라인"
+            ]
+          },
+          {
+            "id": "mb-market",
+            "group": "point",
+            "name": "모빌마켓·모빌쿠폰샵",
+            "category": "shopping",
+            "type": "rate",
+            "rate": 0.02,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "모빌마켓·모빌쿠폰샵에서 모빌카드 잔액 결제 시 2% 적립(무상 제공 모빌포인트 결제액 제외)",
+            "keywords": [
+              "모빌마켓",
+              "모빌쿠폰샵"
+            ]
+          },
+          {
+            "id": "mb-barcode",
+            "group": "barcode",
+            "name": "앱 바코드 결제",
+            "category": "pay",
+            "type": "rate",
+            "rate": 0.085,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "모빌카드 앱 내 바코드 결제 시 제휴 가맹점별 최대 8.5% 적립 · GS25·이마트·다이소·홈플러스·롯데리아·컴포즈커피 등 · 브랜드별 적립률 상이",
+            "keywords": [
+              "바코드",
+              "gs25",
+              "이마트",
+              "다이소",
+              "컴포즈커피"
+            ]
+          },
+          {
+            "id": "mb-kfc",
+            "group": "discount",
+            "name": "KFC",
+            "category": "food",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "KFC 매장에서 실물카드 결제 시 10% 즉시할인 · 한도·횟수 제한 없음 · 키오스크는 '신용카드' 선택 시 할인",
+            "keywords": [
+              "kfc"
+            ]
+          },
+          {
+            "id": "mb-hollys",
+            "group": "discount",
+            "name": "할리스",
+            "category": "cafe",
+            "type": "rate",
+            "rate": 0.1,
+            "limit": null,
+            "minAmount": 0,
+            "perDay": null,
+            "perMonth": null,
+            "period": null,
+            "note": "할리스 매장에서 실물카드 결제 시 10% 즉시할인 · 한도·횟수 제한 없음",
+            "keywords": [
+              "할리스",
+              "할리스커피"
             ]
           }
         ]

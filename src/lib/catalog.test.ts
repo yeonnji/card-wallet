@@ -6,9 +6,9 @@ import { fromCatalog, type CatalogCard } from './catalog';
 const list = fromCatalog(raw as unknown as CatalogCard[]);
 
 describe('카드 카탈로그', () => {
-  it('50종을 모드별 65개로 펼치고 id가 겹치지 않는다', () => {
-    expect(list).toHaveLength(65);
-    expect(new Set(list.map((c) => c.id)).size).toBe(65);
+  it('70종을 모드별 93개로 펼치고 id가 겹치지 않는다', () => {
+    expect(list).toHaveLength(93);
+    expect(new Set(list.map((c) => c.id)).size).toBe(93);
   });
   it('한도 없는 혜택은 소진 처리하지 않는다', () => {
     const card = list.find((c) => c.benefits.some((b) => b.limit === null))!;
