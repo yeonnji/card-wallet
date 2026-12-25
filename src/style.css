@@ -245,7 +245,7 @@
   .lr-top b { font-weight: 700; }
   .lr-top .mono { font-size: 11px; color: var(--ink2); }
   .lr-rem { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--ink2); }
-  .note-line { margin-top: 9px; font-size: 11.5px; color: var(--warn); display: flex; gap: 6px; align-items: flex-start; }
+  .note-line { margin-top: 9px; font-size: 11.5px; color: var(--ink2); display: flex; gap: 6px; align-items: flex-start; }
 
   /* ---------- 결제 ---------- */
   .paysum {
@@ -631,3 +631,29 @@
   .btn.danger.solid { background: var(--danger); color: #fff; border-color: transparent; }
 
   .wallet-pay { margin-top: 12px; }
+
+/* 옵션 선택 · 영역별 요약 */
+.bp-name.stack{flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left}
+.bp-name.stack small{font-weight:500;font-size:11px;color:var(--ink3);line-height:1.45}
+.bp-name.stack em{margin-left:5px}
+.bp-name.stack em.warn{color:var(--warn);background:var(--warn-soft)}
+.benpick.variants{max-height:360px}
+.benpick.variants .bp-row:disabled:not(.on){opacity:.5}
+.opt-head{margin:10px 0 8px;font-weight:700}
+.cat-row{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.cat-row+.cat-row{border-top:1px solid var(--line)}
+.cat-sub{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.xchip.cat.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.applied{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-radius:12px;background:var(--surface2);font-size:13px}
+.seg.kind{margin-bottom:12px}
+.detail-info{margin-top:22px}
+.ben > summary{cursor:pointer;list-style:none;align-items:center}
+.ben > summary::-webkit-details-marker{display:none}
+.ben > summary .ben-title{flex:1}
+.ben-state{order:-1;margin-left:auto;font-size:11px;color:var(--ink2);white-space:nowrap}
+.ben > summary .ben-title{order:-2}
+.ben > summary::after{content:'▾';font-size:10px;color:var(--ink3)}
+.ben[open] > summary::after{content:'▴'}
+.ben[open] .ben-state{display:none}
+.ben-more{margin-top:8px}
+.ben-actions{display:flex;gap:6px;flex:0 0 auto}

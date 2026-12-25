@@ -1,22 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import catalogJson from './data/cards.json';
-import { fromCatalog, type CatalogCard } from './lib/catalog';
+import { type CatalogCard } from './lib/catalog';
 import {
-  cappedUsed, condLabel, dayLabel, expectedBenefit, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
+  cappedUsed, condLabel, dayLabel, expectedBenefit, refundBenefit, signed, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
   monthDays, payTotal, pickLabel, rateLabel, shiftMonth, spendDefault, spendOf, swipeTo, usageOf, won,
 } from './lib/calc';
 import { emptyState, exportJSON, load, merge, sanitize, save, uid, type State } from './lib/store';
-import type { BenefitRule, Card, Transaction } from './lib/types';
+import type { BenefitRule, Card, Category, Transaction } from './lib/types';
 import { SWATCHES, themeOf } from './lib/theme';
 import IssuerThumb from './IssuerThumb';
 import Sheet from './Sheet';
-import { BenefitSheet, DeleteModal, EditCardSheet, ManageSheet } from './CardSheets';
+import { BenefitSheet, CategorySelect, DeleteModal, EditCardSheet, ManageSheet } from './CardSheets';
+import { CatalogSheet, OptionSheet } from './OptionSheets';
+import { benefitIndex, byCategory, CATEGORY_LABEL, categoryOfBenefit, guessCategory, PAY_CATEGORIES } from './lib/category';
+import { refOf, switchVariant, uniqueId } from './lib/options';
+import { benefitToSave, initialOverride } from './lib/txSave';
 
-const CATALOG = fromCatalog(catalogJson as unknown as CatalogCard[]);
+const CATALOG = catalogJson as unknown as CatalogCard[];
+const BENEFITS = benefitIndex(CATALOG);
 type Tab = 'wallet' | 'calendar' | 'tx' | 'backup';
 const TABS: [Tab, string][] = [['wallet', '지갑'], ['calendar', '달력'], ['tx', '결제'], ['backup', '백업']];
 type PayInit = { tx?: Transaction; cardId?: string; benefitId?: string; benefitOnly?: boolean; date?: string };
-type SheetKind = 'catalog' | 'custom' | 'manage';
+type SheetKind = 'catalog' | 'custom' | 'manage' | 'option';
 type Pending = { card: Card; from: 'manage' | 'edit' | 'detail' };
 
 const sumBen = (txs: Transaction[]) => txs.reduce((s, t) => s + (Number(t.benefitAmount) || 0), 0);
@@ -49,7 +54,7 @@ export default function App() {
   const benCard = cards.find((c) => c.id === benId) ?? null;
 
   const addCard = (c: Card) => {
-    setState((s) => (s.cards.some((x) => x.id === c.id) ? s : { ...s, cards: [...s.cards, { ...c, order: s.cards.length + 1 }] }));
+    setState((s) => ({ ...s, cards: [...s.cards, { ...c, id: uniqueId(c.id, s.cards), order: s.cards.length + 1 }] }));
     setSheet(null);
     setToast(`${c.short} 카드를 추가했어요`);
   };
@@ -76,6 +81,21 @@ export default function App() {
     setState((s) => ({ ...s, cards: s.cards.map((c) => (c.id === next.id ? next : c)) }));
     setEditId(null);
     setToast('카드 정보를 저장했어요');
+  };
+  const changeOption = (key: string) => {
+    const ref = cur && refOf(cur, CATALOG);
+    if (!cur || !ref) return;
+    const next = switchVariant(cur, ref.entry, key);
+    setState((s) => ({ ...s, cards: s.cards.map((c) => (c.id === next.id ? next : c)) }));
+    setSheet(null);
+    setToast(`${next.tag} 옵션으로 바꿨어요`);
+  };
+  const toggleDone = (benefitId: string) => {
+    if (!cur) return;
+    const { [benefitId]: was, ...rest } = cur.done ?? {};
+    const next = { ...cur, done: was === month ? rest : { ...rest, [benefitId]: month } };
+    setState((s) => ({ ...s, cards: s.cards.map((c) => (c.id === next.id ? next : c)) }));
+    setToast(was === month ? '완료를 취소했어요' : '완료 처리하고 아래로 내렸어요');
   };
   const addBenefits = (list: BenefitRule[]) => {
     const id = benId;
@@ -135,7 +155,8 @@ export default function App() {
       <main aria-live="polite" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {cur ? (
           <Detail card={cur} cards={cards} txs={state.txs} today={today} month={month}
-            onPay={openPay} onEditTx={(tx) => setPay({ tx })}
+            onPay={openPay} onToggleDone={toggleDone} onEditTx={(tx) => setPay({ tx })}
+            onOption={(refOf(cur, CATALOG)?.entry.variants.length ?? 0) > 1 ? () => setSheet('option') : undefined}
             onAllTx={() => { setFilter(cur.id); go('tx'); }} onEdit={() => setEditId(cur.id)} onAddBenefit={() => setBenId(cur.id)} />
         ) : tab === 'wallet' ? (
           <Wallet cards={cards} txs={state.txs} today={today} month={month} onOpen={openCard} onPay={() => openPay({})} onAdd={() => setSheet('catalog')} onManage={() => setSheet('manage')} />
@@ -154,13 +175,14 @@ export default function App() {
         ))}
       </nav>
 
-      {sheet === 'catalog' && <CatalogSheet owned={state.cards} onPick={addCard} onCustom={() => setSheet('custom')} onClose={() => setSheet(null)} />}
+      {sheet === 'catalog' && <CatalogSheet catalog={CATALOG} owned={state.cards} onPick={addCard} onCustom={() => setSheet('custom')} onClose={() => setSheet(null)} />}
+      {sheet === 'option' && cur && <OptionSheet card={cur} catalog={CATALOG} owned={state.cards} onPick={changeOption} onClose={() => setSheet(null)} />}
       {sheet === 'manage' && (
         <ManageSheet cards={cards} counts={counts} onClose={() => setSheet(null)} onReorder={reorder}
           onDelete={(id) => askDelete(id, 'manage')} onAdd={() => setSheet('catalog')} />
       )}
       {editCard && (
-        <EditCardSheet key={editCard.id} card={editCard} original={CATALOG.find((x) => x.id === editCard.id)?.theme}
+        <EditCardSheet key={editCard.id} card={editCard} original={refOf(editCard, CATALOG)?.entry.theme}
           onSave={saveCard} onDelete={() => askDelete(editCard.id, 'edit')} onClose={() => setEditId(null)} />
       )}
       {benCard && <BenefitSheet card={benCard} onSave={addBenefits} onClose={() => setBenId(null)} />}
@@ -187,7 +209,7 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
   const totalBenefit = sumBen(all);
   const totalLimit = cards.reduce((s, c) => s + limitOf(c), 0);
   const totalCapped = cards.reduce((s, c) => s + cappedUsed(c, month, txs), 0);
-  const usedPct = totalLimit ? Math.min(100, (totalCapped / totalLimit) * 100) : 0;
+  const usedPct = totalLimit ? Math.max(0, Math.min(100, (totalCapped / totalLimit) * 100)) : 0;
   const spendCards = cards.filter((c) => c.target > 0);
   const met = spendCards.filter((c) => spendOf(c, month, txs) >= c.target).length;
   const CIRC = 2 * Math.PI * 26;
@@ -196,8 +218,8 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
   cards.forEach((c) => c.benefits.forEach((b) => {
     if (!b.limit) return;
     const u = usageOf(c, b.id, month, txs).used;
-    if (u >= b.limit) near.push(`${c.short} ${b.name} 소진`);
-    else if (u / b.limit >= 0.8) near.push(`${c.short} ${b.name} ${Math.round((u / b.limit) * 100)}%`);
+    if (u >= b.limit) near.push(`${c.short} · ${b.name} 혜택 완료`);
+    else if (c.done?.[b.id] !== month && u / b.limit >= 0.8) near.push(`${c.short} · ${b.name} 혜택 얼마 안 남음`);
   }));
 
   return (
@@ -208,11 +230,11 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
           <div className="amt"><b className="mono">{fmt(totalBenefit)}</b><span>원</span></div>
           <div className="sub">
             {!cards.length ? '카드를 추가하면 이번 달 혜택이 여기에 쌓여요'
-              : totalLimit ? `한도 ${fmt(totalLimit)}원 중 ${Math.round(usedPct)}% 사용 · ${fmt(Math.max(0, totalLimit - totalCapped))}원 남았어요` : '한도 없는 혜택만 있어요'}
+              : totalLimit ? `혜택 한도 ${fmt(totalLimit)}원 중 ${Math.round(usedPct)}% 사용 · ${fmt(Math.max(0, totalLimit - totalCapped))}원 남았어요` : '한도 없는 혜택만 있어요'}
           </div>
           <div className="tags">
             <span className="htag">{spendCards.length ? `실적 충족 ${met}/${spendCards.length}` : '실적 조건 없음'}</span>
-            <span className="htag">결제 {all.filter((t) => t.kind !== 'benefit').length}건</span>
+            <span className="htag">결제 {all.filter((t) => t.kind !== 'benefit' && t.amount > 0).length}건</span>
             <span className="htag">피킹률 {pickLabel(all)}</span>
           </div>
         </div>
@@ -222,7 +244,7 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
             <circle className="ringfg" cx="32" cy="32" r="26" transform="rotate(-90 32 32)"
               style={{ strokeDasharray: CIRC.toFixed(1), strokeDashoffset: (CIRC * (1 - usedPct / 100)).toFixed(1) }} />
           </svg>
-          <div className="ringtxt"><b className="mono">{Math.round(usedPct)}%</b><span>한도 사용</span></div>
+          <div className="ringtxt"><b className="mono">{Math.round(usedPct)}%</b><span>혜택 받음</span></div>
         </div>
       </section>
       <button type="button" className="btn primary wide wallet-pay" onClick={onPay}>＋ 결제 입력</button>
@@ -245,7 +267,7 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
           const spend = spendOf(c, month, txs);
           const ben = sumBen(ct);
           const rem = Math.max(0, limitOf(c) - cappedUsed(c, month, txs));
-          const spendPct = c.target ? Math.min(100, (spend / c.target) * 100) : 0;
+          const spendPct = c.target ? Math.max(0, Math.min(100, (spend / c.target) * 100)) : 0;
           const d = promoDays(c.promoEnd, today);
           return (
             <article key={c.id} className="card-block" role="button" tabIndex={0}
@@ -265,7 +287,7 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
                     <>
                       <div className="mline"><span>실적 <b className="mono">{fmt(spend)}</b>/{fmt(c.target)}원</span><span>혜택 <b className="money mono">{fmt(ben)}원</b></span></div>
                       <div className={`bar spendbar${spend >= c.target ? ' done' : ''}`}><i style={{ width: `${spendPct}%` }} /></div>
-                      <div className="mline tiny"><span>{spend >= c.target ? '실적 충족 ✓' : `${fmt(c.target - spend)}원 남음`} · {limitOf(c) ? `한도 ${fmt(rem)}원` : '한도 없음'} · 피킹률 {pickLabel(ct)}</span></div>
+                      <div className="mline tiny"><span>{spend >= c.target ? '실적 충족 ✓' : `${fmt(c.target - spend)}원 남음`} · {limitOf(c) ? `혜택 ${fmt(rem)}원 더 가능` : '혜택 한도 없음'} · 피킹률 {pickLabel(ct)}</span></div>
                     </>
                   ) : (
                     <>
@@ -299,7 +321,7 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
               );
             })}
           </div>
-          {near.length > 0 && <div className="note-line">⚠️ 한도 임박 — {near.slice(0, 3).join(' · ')}</div>}
+          {near.length > 0 && <div className="note-line"><span aria-hidden="true">🎁</span><div><b>이번 달 혜택 현황</b>{near.slice(0, 3).map((x) => <div key={x}>{x}</div>)}</div></div>}
         </>
       )}
     </>
@@ -311,9 +333,12 @@ function TxRow({ t, cards, onClick }: { t: Transaction; cards: Card[]; onClick: 
   const c = cards.find((x) => x.id === t.cardId);
   const b = c?.benefits.find((x) => x.id === t.benefitId);
   const isBen = t.kind === 'benefit';
+  const previous = !b && c && t.benefitId ? BENEFITS[t.benefitId]?.name ?? '' : null;
   const title = isBen ? (b ? `${b.name} 혜택 기록` : '혜택 기록') : t.merchant || '가맹점 미입력';
   const sub: string[] = [];
+  if (t.amount < 0) sub.push('취소·환불');
   if (b) sub.push(b.name);
+  if (previous !== null) sub.push(`이전 옵션 혜택${previous ? ` (${previous})` : ''}`);
   if (!isBen) sub.push(c?.target ? (t.countsSpend ? '실적 포함' : '실적 제외') : '실적 무관');
   return (
     <div className={`tx${isBen ? ' is-ben' : ''}`} onClick={onClick} role="button" tabIndex={0}
@@ -322,7 +347,7 @@ function TxRow({ t, cards, onClick }: { t: Transaction; cards: Card[]; onClick: 
       <div className="tx-main"><b>{title}</b><span>{`${c?.short ?? '삭제된 카드'} · ${sub.join(' · ')}`}</span></div>
       <div className="tx-amt">
         {isBen ? <span className="dash">—</span> : <b className="mono">{fmt(t.amount)}</b>}
-        {t.benefitAmount ? <em className="money mono">+{fmt(t.benefitAmount)}</em> : null}
+        {t.benefitAmount ? <em className="money mono">{signed(t.benefitAmount)}</em> : null}
       </div>
     </div>
   );
@@ -365,7 +390,7 @@ function TxView({ cards, txs, month, filter, setFilter, onNew, onEdit }: {
         return (
           <div className="txgroup" key={d}>
             <div className="day"><span>{dayLabel(d)}</span>
-              <span className="mono">{dPay ? `${fmt(dPay)}원` : ''}{dBen ? <em className="money"> +{fmt(dBen)}</em> : null}</span></div>
+              <span className="mono">{dPay ? `${fmt(dPay)}원` : ''}{dBen ? <em className="money"> {signed(dBen)}</em> : null}</span></div>
             {rows.map((t) => <TxRow key={t.id} t={t} cards={cards} onClick={() => onEdit(t)} />)}
           </div>
         );
@@ -375,7 +400,7 @@ function TxView({ cards, txs, month, filter, setFilter, onNew, onEdit }: {
 }
 
 /* ---------- 달력 ---------- */
-const short = (n: number) => (n >= 10000 ? `${Number((n / 10000).toFixed(1))}만` : fmt(n));
+const short = (n: number) => (Math.abs(n) >= 10000 ? `${Number((n / 10000).toFixed(1))}만` : fmt(n));
 
 function CalendarView({ cards, txs, today, onNew, onEdit }: {
   cards: Card[]; txs: Transaction[]; today: string; onNew: (date: string) => void; onEdit: (t: Transaction) => void;
@@ -384,6 +409,7 @@ function CalendarView({ cards, txs, today, onNew, onEdit }: {
   const [day, setDay] = useState(today);
   const inMonth = txs.filter((t) => monthOf(t.date) === month);
   const rows = txs.filter((t) => t.date === day).sort(byRecent);
+  const [view, setView] = useState<'days' | 'summary'>('days');
   const move = (step: number) => {
     const next = shiftMonth(month, step);
     setMonth(next);
@@ -397,6 +423,11 @@ function CalendarView({ cards, txs, today, onNew, onEdit }: {
         <button type="button" aria-label="다음 달" onClick={() => move(1)}>›</button>
       </div>
       <div className="cal-sum"><span>결제 <b className="mono">{fmt(payTotal(inMonth))}원</b></span><span>혜택 <b className="mono money">{fmt(sumBen(inMonth))}원</b></span><span>피킹률 <b className="mono">{pickLabel(inMonth)}</b></span></div>
+      <div className="chips">
+        <button type="button" className={`chipbtn${view === 'days' ? ' on' : ''}`} aria-pressed={view === 'days'} onClick={() => setView('days')}>달력</button>
+        <button type="button" className={`chipbtn${view === 'summary' ? ' on' : ''}`} aria-pressed={view === 'summary'} onClick={() => setView('summary')}>영역별 요약</button>
+      </div>
+      {view === 'summary' ? <CategorySummary cards={cards} txs={inMonth} /> : (<>
       <div className="cal">
         {['일', '월', '화', '수', '목', '금', '토'].map((w) => <span key={w} className="cal-wk">{w}</span>)}
         {monthDays(month).map((d, i) => {
@@ -407,8 +438,8 @@ function CalendarView({ cards, txs, today, onNew, onEdit }: {
           return (
             <button type="button" key={d} className={`cal-day${d === day ? ' on' : ''}${d === today ? ' today' : ''}`} aria-pressed={d === day} onClick={() => setDay(d)}>
               <span>{Number(d.slice(8))}</span>
-              {paid > 0 && <i className="mono">{short(paid)}</i>}
-              {got > 0 && <i className="mono money">+{short(got)}</i>}
+              {paid !== 0 && <i className="mono">{short(paid)}</i>}
+              {got !== 0 && <i className="mono money">{got > 0 ? '+' : ''}{short(got)}</i>}
             </button>
           );
         })}
@@ -417,27 +448,51 @@ function CalendarView({ cards, txs, today, onNew, onEdit }: {
       {rows.length
         ? <div className="last-tx">{rows.map((t) => <TxRow key={t.id} t={t} cards={cards} onClick={() => onEdit(t)} />)}</div>
         : <div className="note">이 날은 기록이 없어요.</div>}
+      </>)}
     </>
   );
 }
 
+function CategorySummary({ cards, txs }: { cards: Card[]; txs: Transaction[] }) {
+  const rows = byCategory(txs, cards, BENEFITS);
+  const total = payTotal(txs);
+  if (!rows.length) return <div className="note">이 달은 기록이 없어요.</div>;
+  return (
+    <div className="panel-list">
+      {rows.map((r) => (
+        <div className="cat-row" key={r.category}>
+          <div className="lr-top"><b>{CATEGORY_LABEL[r.category]}</b><span className="mono">{fmt(r.spend)}원</span></div>
+          <div className="bar"><i style={{ width: `${total > 0 ? Math.max(0, Math.min(100, (r.spend / total) * 100)) : 0}%` }} /></div>
+          <div className="cat-sub"><span>혜택 <b className="mono money">{fmt(r.benefit)}원</b></span><span>피킹률 <b className="mono">{pickLabel(r.txs)}</b></span></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ---------- 카드 상세 ---------- */
-function Detail({ card: c, cards, txs, today, month, onPay, onEditTx, onAllTx, onEdit, onAddBenefit }: {
+function Detail({ card: c, cards, txs, today, month, onPay, onEditTx, onAllTx, onEdit, onAddBenefit, onOption, onToggleDone }: {
   card: Card; cards: Card[]; txs: Transaction[]; today: string; month: string;
-  onPay: (i: PayInit) => void; onEditTx: (t: Transaction) => void; onAllTx: () => void; onEdit: () => void; onAddBenefit: () => void;
+  onPay: (i: PayInit) => void; onEditTx: (t: Transaction) => void; onAllTx: () => void; onEdit: () => void; onAddBenefit: () => void; onOption?: () => void; onToggleDone: (benefitId: string) => void;
 }) {
   const ct = monthTxs(c.id, month, txs);
   const spend = spendOf(c, month, txs);
   const ben = sumBen(ct);
   const rem = Math.max(0, limitOf(c) - cappedUsed(c, month, txs));
-  const spendPct = c.target ? Math.min(100, (spend / c.target) * 100) : 0;
+  const spendPct = c.target ? Math.max(0, Math.min(100, (spend / c.target) * 100)) : 0;
   const recent = txs.filter((t) => t.cardId === c.id).sort(byRecent).slice(0, 3);
   const groups = c.groups.length ? c.groups : [{ key: 'base', label: '혜택' }];
   const pd = promoDays(c.promoEnd, today);
+  // 이번 달에 더 받을 게 없는 혜택은 맨 밑으로
+  const usedUp = (b: BenefitRule) => {
+    const u = usageOf(c, b.id, month, txs);
+    return c.done?.[b.id] === month || u.remaining <= 0 || (!!b.perMonth && u.count >= b.perMonth) || (!!b.period?.end && today > b.period.end);
+  };
+  const [allOf, setAllOf] = useState<Record<string, boolean>>({}); // 혜택을 모두 펼친 묶음
 
   return (
     <>
-      <div className="detail-top"><span /><button type="button" className="detail-edit-btn" onClick={onEdit}>카드 정보 수정</button></div>
+      <div className="detail-top">{onOption ? <button type="button" className="detail-edit-btn" onClick={onOption}>옵션 변경</button> : <span />}<button type="button" className="detail-edit-btn" onClick={onEdit}>카드 정보 수정</button></div>
       <section className="detail-hero">
         <div className="detail-hero-head">
           <IssuerThumb card={c} />
@@ -465,24 +520,23 @@ function Detail({ card: c, cards, txs, today, month, onPay, onEditTx, onAllTx, o
           </div>
         )}
       </section>
-      {c.spendNote && <div className="note"><b>실적 기준</b> · {c.spendNote}</div>}
-      {c.note && <div className="note">{c.note}</div>}
-      {c.unverified && <div className="note"><b>확인 전 정보</b> · 공식 상품설명서로 확인하기 전의 혜택이에요. 결제 전에 카드사 안내를 꼭 확인해 주세요.</div>}
-      {(c.verifiedAt || c.sourceUrl) && (
-        <div className="note">{c.verifiedAt && <>확인일 {c.verifiedAt} </>}{c.sourceUrl && <a href={c.sourceUrl} target="_blank" rel="noreferrer">카드사 공식 안내</a>}</div>
-      )}
       <div className="actions">
         <button type="button" className="btn primary" onClick={() => onPay({ cardId: c.id })}>＋ 결제 입력</button>
         <button type="button" className="btn ghost" onClick={() => onPay({ cardId: c.id, benefitOnly: true })}>혜택만 기록</button>
       </div>
 
       {groups.map((g) => {
-        const items = c.benefits.filter((b) => (b.group || 'base') === g.key);
+        const items = c.benefits.filter((b) => (b.group || 'base') === g.key).sort((x, y) => Number(usedUp(x)) - Number(usedUp(y)));
         if (!items.length) return null;
         return (
           <section key={g.key}>
             <div className="sec-head"><h2>{g.label}</h2>{g.sub && <span className="hint mono">{g.sub}</span>}</div>
-            {items.map((b) => <BenRow key={b.id} card={c} b={b} month={month} today={today} txs={txs} onQuick={() => onPay({ cardId: c.id, benefitId: b.id })} />)}
+            {(allOf[g.key] ? items : items.slice(0, SHOWN)).map((b) => <BenRow key={b.id} card={c} b={b} month={month} today={today} txs={txs} onQuick={() => onPay({ cardId: c.id, benefitId: b.id })} onDone={() => onToggleDone(b.id)} />)}
+            {items.length > SHOWN && (
+              <button type="button" className="btn ghost wide ben-more" aria-expanded={!!allOf[g.key]} onClick={() => setAllOf({ ...allOf, [g.key]: !allOf[g.key] })}>
+                {allOf[g.key] ? '접기 ▴' : `혜택 ${items.length - SHOWN}개 더 보기 ▾`}
+              </button>
+            )}
           </section>
         );
       })}
@@ -498,11 +552,22 @@ function Detail({ card: c, cards, txs, today, month, onPay, onEditTx, onAllTx, o
         <div className="empty"><span className="em">🧾</span><b>아직 결제 기록이 없어요</b><p>결제를 기록하면 실적과 한도가 자동으로 계산돼요.</p></div>
       )}
 
+      <div className="detail-info">
+        {c.spendNote && <div className="note"><b>실적 기준</b> · {c.spendNote}</div>}
+        {c.note && <div className="note">{c.note}</div>}
+        {c.unverified && <div className="note"><b>확인 전 정보</b> · 공식 상품설명서로 확인하기 전의 혜택이에요. 결제 전에 카드사 안내를 꼭 확인해 주세요.</div>}
+        {(c.verifiedAt || c.sourceUrl) && (
+          <div className="note">{c.verifiedAt && <>확인일 {c.verifiedAt} </>}{c.sourceUrl && <a href={c.sourceUrl} target="_blank" rel="noreferrer">카드사 공식 안내</a>}</div>
+        )}
+      </div>
     </>
   );
 }
 
-function BenRow({ card, b, month, today, txs, onQuick }: { card: Card; b: BenefitRule; month: string; today: string; txs: Transaction[]; onQuick: () => void }) {
+const SHOWN = 3; // 묶음마다 처음에 보여줄 혜택 수
+
+function BenRow({ card, b, month, today, txs, onQuick, onDone }: { card: Card; b: BenefitRule; month: string; today: string; txs: Transaction[]; onQuick: () => void; onDone: () => void }) {
+  const done = card.done?.[b.id] === month;
   const u = usageOf(card, b.id, month, txs);
   const unlimited = b.limit === null;
   const lim = Number(b.limit) || 0;
@@ -512,53 +577,26 @@ function BenRow({ card, b, month, today, txs, onQuick }: { card: Card; b: Benefi
   const todayCount = monthTxs(card.id, month, txs).filter((t) => t.benefitId === b.id && t.date === today && t.benefitAmount > 0).length;
   const cnt = b.perMonth ? `${u.count}/${b.perMonth}회` : b.perDay ? `${todayCount}/${b.perDay}회` : '';
   return (
-    <div className={`ben${full ? ' is-full' : ''}`}>
-      <div className="ben-top">
+    <details className={`ben${full || done ? ' is-full' : ''}`}>
+      <summary className="ben-top">
         <div className="ben-title"><b>{b.name}</b>{b.group === 'promo' && <span className="tag pro">프로모션</span>}</div>
         <div className="ben-right">{cnt && <span className="cnt mono">{cnt}</span>}<span className="rate mono">{rateLabel(b)}</span></div>
-      </div>
+        <span className="ben-state">{ended ? '종료' : done ? '이번 달 완료' : unlimited ? '한도 없음' : full ? '혜택 다 받음' : `${fmt(rem)}원 남음`}</span>
+      </summary>
       {b.note && <div className="ben-note">{b.note}</div>}
-      {!unlimited && <div className="bar benbar"><i style={{ width: `${lim ? Math.min(100, (u.used / lim) * 100) : 0}%` }} /></div>}
+      {!unlimited && <div className="bar benbar"><i style={{ width: `${lim ? Math.max(0, Math.min(100, (u.used / lim) * 100)) : 0}%` }} /></div>}
       <div className="ben-bot">
         <span className="mono">{unlimited ? `${fmt(u.used)}원 받음` : `${fmt(lim)}원 중 ${fmt(u.used)}원 사용`}</span>
-        <span className={`rem${full ? ' full' : ''}`}>{unlimited ? '한도 없음' : full ? '한도 소진' : `${fmt(rem)}원 남음`}</span>
+        <span className={`rem${full ? ' full' : ''}`}>{unlimited ? '한도 없음' : full ? '혜택 다 받음' : `${fmt(rem)}원 남음`}</span>
       </div>
       <div className="ben-foot">
         <span className="cond">{condLabel(b)}</span>
+        <span className="ben-actions">
+          {!ended && !full && <button type="button" className="mini" aria-pressed={done} onClick={onDone}>{done ? '완료 취소' : '✓ 이번 달 완료'}</button>}
         <button type="button" className="mini" disabled={ended} onClick={onQuick}>{ended ? '종료' : '＋ 결제 기록'}</button>
+        </span>
       </div>
-    </div>
-  );
-}
-
-function CatalogSheet({ owned, onPick, onCustom, onClose }: { owned: Card[]; onPick: (c: Card) => void; onCustom: () => void; onClose: () => void }) {
-  const [q, setQ] = useState('');
-  const key = q.toLowerCase().replace(/\s+/g, '');
-  const hits = CATALOG.filter((c) => !key || (c.name + c.short + c.issuer + (c.tag ?? '')).toLowerCase().replace(/\s+/g, '').includes(key));
-  return (
-    <Sheet title="카드 추가" onClose={onClose}>
-      {CATALOG.length > 0 && <div className="field"><label htmlFor="cq">카드 검색</label>
-        <input id="cq" type="text" placeholder="카드 이름이나 카드사" value={q} onChange={(e) => setQ(e.target.value)} autoFocus autoComplete="off" /></div>}
-      <div className="benpick" style={{ maxHeight: 340 }}>
-        {hits.length === 0 && <div className="bp-empty">{CATALOG.length === 0 ? "아래에서 카드를 직접 만들어 주세요." : "검색 결과가 없어요. 아래에서 직접 카드를 만들 수 있어요."}</div>}
-        {hits.map((c) => {
-          const has = owned.some((o) => o.id === c.id);
-          return (
-            <button type="button" key={c.id} className="bp-row" disabled={has} style={has ? { opacity: 0.5 } : undefined}
-              onClick={() => onPick(JSON.parse(JSON.stringify(c)))}>
-              <span className="bp-name" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: 1 }}>
-                <span>{c.name}{c.unverified && <em style={{ marginLeft: 5, color: 'var(--warn)', background: 'var(--warn-soft)' }}>확인 전</em>}</span>
-                <span style={{ fontWeight: 500, fontSize: 11, color: 'var(--ink3)' }}>{c.issuer} · {c.kind}{c.tag ? ` · ${c.tag}` : ''} · 혜택 {c.benefits.length}개</span>
-              </span>
-              <span className="bp-meta">{has ? '추가됨' : c.target ? `실적 ${fmt(c.target)}원` : '실적 없음'}</span>
-            </button>
-          );
-        })}
-      </div>
-      <details className="custom" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) onCustom(); }}>
-        <summary>목록에 없는 카드는 직접 만들기</summary>
-      </details>
-    </Sheet>
+    </details>
   );
 }
 
@@ -568,6 +606,7 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
   const [target, setTarget] = useState('');
   const [sw, setSw] = useState(0);
   const [bName, setBName] = useState('');
+  const [bCat, setBCat] = useState<Category | ''>('');
   const [rate, setRate] = useState('');
   const [limit, setLimit] = useState('');
   const [kw, setKw] = useState('');
@@ -579,7 +618,7 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
       const r = Number(rate) / 100;
       if (!(r > 0) || !(Number(limit) > 0)) return setErr('혜택 할인율과 월 한도를 입력해 주세요');
       benefits.push({
-        id: uid('b'), group: 'main', name: bName.trim(), type: 'rate', rate: r, limit: Number(limit), note: '직접 입력',
+        id: uid('b'), group: 'main', category: bCat || guessCategory(bName), name: bName.trim(), type: 'rate', rate: r, limit: Number(limit), note: '직접 입력',
         keywords: kw.split(',').map((s) => s.trim()).filter(Boolean),
       });
     }
@@ -605,6 +644,7 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
       <div className="field"><label>첫 혜택 (선택)</label>
         <div className="cgrid">
           <input className="full" type="text" placeholder="혜택 이름 (예: 카페)" aria-label="혜택 이름" value={bName} onChange={(e) => setBName(e.target.value)} />
+          <CategorySelect value={bCat} onChange={setBCat} />
           <input type="number" inputMode="decimal" placeholder="할인율 %" aria-label="할인율" value={rate} onChange={(e) => setRate(e.target.value)} />
           <input type="number" inputMode="numeric" placeholder="월 한도 원" aria-label="월 한도" value={limit} onChange={(e) => setLimit(e.target.value)} />
           <input className="full" type="text" placeholder="가맹점 키워드 (쉼표로 구분)" aria-label="가맹점 키워드" value={kw} onChange={(e) => setKw(e.target.value)} />
@@ -623,34 +663,49 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
   const benefitOnly = t0 ? t0.kind === 'benefit' : !!init.benefitOnly;
   const [cardId, setCardId] = useState(t0?.cardId ?? init.cardId ?? activeCard ?? cards[0].id);
   const [date, setDate] = useState(t0?.date ?? init.date ?? today);
-  const [amount, setAmount] = useState(t0 && !benefitOnly ? String(t0.amount) : '');
+  const [amount, setAmount] = useState(t0 && !benefitOnly ? String(Math.abs(t0.amount)) : '');
+  const [refund, setRefund] = useState(!!t0 && t0.amount < 0);
   const [merchant, setMerchant] = useState(t0?.merchant ?? '');
   const [benefitId, setBenefitId] = useState<string | null>(t0 ? t0.benefitId : init.benefitId ?? null);
   const [autoPick, setAutoPick] = useState(!t0 && !init.benefitId);
-  const [override, setOverride] = useState(t0 && t0.benefitAmount !== t0.autoAmount ? String(t0.benefitAmount) : '');
+  const [override, setOverride] = useState(initialOverride(t0));
+  const [category, setCategory] = useState<Category>(t0?.categoryOverride ?? 'general');
   const [counts, setCounts] = useState(t0 ? t0.countsSpend !== false : true);
   const [exclusion, setExclusion] = useState<string | null>(t0?.exclusion ?? null);
   const [err, setErr] = useState('');
+  const [changing, setChanging] = useState(false); // 이전 옵션 혜택을 바꾸는 중
 
   const card = cards.find((c) => c.id === cardId) ?? cards[0];
   const ben = card.benefits.find((b) => b.id === benefitId) ?? null;
   const match = matchBenefit(card, merchant);
-  const amt = benefitOnly ? 0 : Number(amount) || 0;
-  const auto = ben && !benefitOnly && amt > 0
-    ? expectedBenefit(card, ben, amt, date, txs, t0?.id)
+  const amt = benefitOnly ? 0 : (refund ? -1 : 1) * Math.abs(Number(amount) || 0) || 0;
+  const auto = ben && !benefitOnly && amt !== 0
+    ? (amt < 0 ? refundBenefit : expectedBenefit)(card, ben, amt, date, txs, t0?.id)
     : { amount: 0, raw: 0, reasons: [] as string[], limit: 0, remaining: 0 };
   const manual = override !== '';
-  const eff = manual ? Math.max(0, Number(override) || 0) : auto.amount;
+  // 옵션을 바꾸기 전에 고른 혜택: 지금 카드에는 규칙이 없다
+  const previousId = t0?.benefitId && card.id === t0.cardId && !card.benefits.some((b) => b.id === t0.benefitId) ? t0.benefitId : null;
+  const isPrevious = !!previousId && benefitId === previousId;
+  const previousName = previousId ? BENEFITS[previousId]?.name : undefined;
+  const saved = benefitToSave({ t0, cardId: card.id, date, amount: amt, benefitId, override, auto: auto.amount, hasBenefit: !!ben });
+  const eff = saved.benefitAmount;
   const cardMonth = monthTxs(card.id, monthOf(date), txs.filter((t) => t.id !== t0?.id));
 
   const pickCard = (id: string) => {
-    setCardId(id); setBenefitId(null); setAutoPick(true); setOverride(''); setExclusion(null);
     const c = cards.find((x) => x.id === id);
-    setCounts(c ? spendDefault(c, null) : false);
+    const restore = !!t0?.benefitId && id === t0.cardId && !c?.benefits.some((b) => b.id === t0.benefitId);
+    setChanging(false); setCardId(id); setBenefitId(restore ? t0!.benefitId : null); setAutoPick(!restore);
+    setOverride(restore ? initialOverride(t0) : ''); setExclusion(restore ? t0!.exclusion : null);
+    setCounts(restore ? t0!.countsSpend : c ? spendDefault(c, null) : false);
   };
   const onMerchant = (v: string) => {
     setMerchant(v);
     if (autoPick) setBenefitId(matchBenefit(card, v)?.id ?? null);
+  };
+  const switchRefund = (next: boolean) => { if (next === refund) return; setRefund(next); setOverride(''); };
+  const onAmount = (v: string) => {
+    if (v.startsWith('-')) switchRefund(true);
+    setAmount(v.replace('-', ''));
   };
   const toggleExcl = (x: string) => {
     const next = exclusion === x ? null : x;
@@ -663,17 +718,18 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
     if (benefitOnly) {
       if (!benefitId) return setErr('혜택 영역을 골라 주세요');
       if (!(eff > 0)) return setErr('받은 혜택 금액을 입력해 주세요');
-    } else if (!(amt > 0)) return setErr('결제 금액을 입력해 주세요');
+    } else if (!amt) return setErr(refund ? '취소된 금액을 입력해 주세요' : '결제 금액을 입력해 주세요');
     onSave({
       id: t0?.id ?? uid('tx'), cardId: card.id, kind: benefitOnly ? 'benefit' : 'spend', date, amount: amt,
-      merchant: merchant.trim(), benefitId, benefitAmount: benefitId ? eff : 0, autoAmount: auto.amount,
+      merchant: merchant.trim(), benefitId, benefitAmount: eff, autoAmount: saved.autoAmount,
+      categoryOverride: !benefitId && category !== 'general' ? category : undefined,
       countsSpend: benefitOnly ? false : card.target ? counts : false, exclusion: benefitOnly ? null : exclusion,
       note: t0?.note, createdAt: t0?.createdAt ?? Date.now(),
     }, !t0);
   };
 
   return (
-    <Sheet title={t0 ? (benefitOnly ? '혜택 기록 수정' : '결제 수정') : benefitOnly ? '혜택만 기록' : '결제 입력'} onClose={onClose}
+    <Sheet title={benefitOnly ? (t0 ? '혜택 기록 수정' : '혜택만 기록') : `${refund ? '취소·환불' : '결제'} ${t0 ? '수정' : '입력'}`} onClose={onClose}
       foot={<>
         <button type="button" className="btn primary wide" onClick={submit}>{t0 ? '수정 저장' : '저장'}</button>
         {t0 && <button type="button" className="btn danger" onClick={() => onDelete(t0.id)}>삭제</button>}
@@ -682,10 +738,16 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
         <div className="cbtns">{cards.map((x) => (
           <button type="button" key={x.id} className={`cbtn${x.id === card.id ? ' on' : ''}`} style={{ '--c': x.theme.c1 } as React.CSSProperties} onClick={() => pickCard(x.id)}><i />{x.short}</button>
         ))}</div></div>
+      {!benefitOnly && (
+        <div className="seg kind" role="group" aria-label="기록 종류">
+          <button type="button" className={refund ? '' : 'on'} aria-pressed={!refund} onClick={() => switchRefund(false)}>결제</button>
+          <button type="button" className={refund ? 'on' : ''} aria-pressed={refund} onClick={() => switchRefund(true)}>취소·환불 (−)</button>
+        </div>
+      )}
       <div className="row2">
-        <div className="field"><label htmlFor="pd">{benefitOnly ? '받은 날' : '결제일'}</label><input id="pd" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
-        {!benefitOnly && <div className="field"><label htmlFor="pa">결제 금액</label>
-          <input id="pa" autoFocus={!t0 && !!init.benefitId} type="number" inputMode="numeric" min={0} step={100} placeholder="0" value={amount} onChange={(e) => setAmount(e.target.value)} /></div>}
+        <div className="field"><label htmlFor="pd">{benefitOnly ? '받은 날' : refund ? '취소일' : '결제일'}</label><input id="pd" type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} /></div>
+        {!benefitOnly && <div className="field"><label htmlFor="pa">{refund ? '취소 금액 (−)' : '결제 금액'}</label>
+          <input id="pa" autoFocus={!t0 && !!init.benefitId} type="number" inputMode="numeric" min={0} step={100} placeholder="0" value={amount} onChange={(e) => onAmount(e.target.value)} /></div>}
       </div>
       {!benefitOnly && (
         <>
@@ -696,6 +758,11 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
             <input id="pm" type="text" placeholder="예: 스타벅스 강남점" autoComplete="off" value={merchant} onChange={(e) => onMerchant(e.target.value)} /></div>
         </>
       )}
+      {isPrevious && !changing ? (
+        <div className="field"><label>적용된 혜택</label>
+          <div className="applied"><b>이전 옵션 혜택{previousName ? ` · ${previousName}` : ''}</b><span className="mono">{fmt(refund ? -Math.abs(t0!.benefitAmount) : Math.abs(t0!.benefitAmount))}원</span></div>
+          <button type="button" className="linkbtn" onClick={() => setChanging(true)}>다른 혜택으로 바꾸기</button></div>
+      ) : (
       <div className="field"><label>혜택 영역 {match && <span className="lab-hint">가맹점으로 ‘{match.name}’ 잡았어요</span>}</label>
         <div className="benpick">
           {!benefitOnly && (
@@ -707,31 +774,43 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
             return (
               <button type="button" key={b.id} className={`bp-row${benefitId === b.id ? ' on' : ''}`} onClick={() => { setBenefitId(b.id); setAutoPick(false); setOverride(''); }}>
                 <span className="bp-name">{b.name}{match?.id === b.id && <em>추천</em>}</span>
-                <span className="bp-meta"><span className="mono">{rateLabel(b)}</span>{!!b.minAmount && <span>{fmt(b.minAmount)}원+</span>}<span>{rem === Infinity ? '한도 없음' : rem ? `${fmt(rem)}원 남음` : '소진'}</span></span>
+                <span className="bp-meta"><span className="mono">{rateLabel(b)}</span>{!!b.minAmount && <span>{fmt(b.minAmount)}원+</span>}<span>{rem === Infinity ? '한도 없음' : rem ? `${fmt(rem)}원 남음` : '다 받음'}</span></span>
               </button>
             );
           })}
           {card.benefits.length === 0 && <div className="bp-empty">등록된 혜택이 없어요. 실적만 기록할 수 있어요.</div>}
-        </div></div>
+        </div>
+        {previousId && (
+          <button type="button" className="linkbtn" onClick={() => { setBenefitId(previousId); setOverride(initialOverride(t0)); setChanging(false); }}>원래 혜택으로 되돌리기</button>
+        )}</div>
+      )}
+
+      {!benefitOnly && !benefitId && (
+        <div className="field"><label>지출 분류</label>
+          <div className="xchips">{PAY_CATEGORIES.map((c) => (
+            <button type="button" key={c} className={`xchip cat${category === c ? ' on' : ''}`} aria-pressed={category === c} onClick={() => setCategory(c)}>{CATEGORY_LABEL[c]}</button>
+          ))}</div></div>
+      )}
 
       <div className="preview">
-        {benefitOnly ? <div className="pv-empty">카드사에서 이미 받은 혜택 금액만 기록해요. 실적에는 반영되지 않아요.</div>
-          : !amt ? <div className="pv-empty">결제 금액을 입력하면 예상 혜택을 계산해요</div>
+        {isPrevious ? <div className="pv-empty">옵션을 바꾸기 전에 적용된 혜택이에요. 그대로 저장하면 기록이 유지돼요.</div>
+          : benefitOnly ? <div className="pv-empty">카드사에서 이미 받은 혜택 금액만 기록해요. 실적에는 반영되지 않아요.</div>
+          : !amt ? <div className="pv-empty">{refund ? '취소 금액을 입력하면 빠지는 혜택을 계산해요' : '결제 금액을 입력하면 예상 혜택을 계산해요'}</div>
           : !ben ? <div className="pv-empty">혜택 영역을 고르면 예상 혜택을 계산해요</div>
           : (
             <>
-              <div className="pv-top"><span>예상 혜택<em>{manual ? '직접 입력' : '자동 계산'}</em></span><b className="mono">{fmt(eff)}원</b></div>
-              {auto.reasons.length
+              <div className="pv-top"><span>{refund ? '빠지는 혜택' : '예상 혜택'}<em>{manual ? '직접 입력' : saved.kept ? '저장된 금액' : '자동 계산'}</em></span><b className="mono">{fmt(eff)}원</b></div>
+              {saved.kept ? null : auto.reasons.length
                 ? <ul className="pv-why">{auto.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
-                : <div className="pv-why ok">{ben.name} {rateLabel(ben)} 적용</div>}
-              {manual && <div className="pv-why ok">자동 계산은 {fmt(auto.amount)}원이에요</div>}
+                : <div className="pv-why ok">{ben.name} {rateLabel(ben)} {refund ? '만큼 빼요' : '적용'}</div>}
+              {manual && !saved.kept && <div className="pv-why ok">자동 계산은 {fmt(auto.amount)}원이에요</div>}
             </>
           )}
-        {ben && (
-          <div className="ovr"><label htmlFor="po">{benefitOnly ? '받은 금액' : '실제 받은 금액'}</label>
+        {(ben || isPrevious) && (
+          <div className="ovr"><label htmlFor="po">{benefitOnly ? '받은 금액' : refund ? '빠진 혜택 금액' : '실제 받은 금액'}</label>
             <div className="ovr-in">
-              <input id="po" type="number" inputMode="numeric" min={0} step={10} placeholder={benefitOnly ? '0' : '자동'} value={override} onChange={(e) => setOverride(e.target.value)} />
-              {!benefitOnly && <button type="button" className="linkbtn" onClick={() => setOverride('')}>자동으로</button>}
+              <input id="po" type="number" inputMode="numeric" min={0} step={10} placeholder={isPrevious ? String(Math.abs(t0!.benefitAmount)) : benefitOnly ? '0' : '자동'} value={override} onChange={(e) => setOverride(e.target.value)} />
+              {!benefitOnly && !isPrevious && <button type="button" className="linkbtn" onClick={() => setOverride('')}>자동으로</button>}
             </div></div>
         )}
         {!benefitOnly && (

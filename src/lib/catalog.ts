@@ -37,6 +37,8 @@ export function fromCatalog(list: CatalogCard[]): Card[] {
       issuer: c.issuer,
       kind: c.kind,
       tag: multi ? v.label : undefined,
+      catalogId: c.id,
+      variantKey: v.key,
       target: c.spendTiers[0]?.minSpend ?? 0,
       promoEnd: ends[0],
       exclusions: c.exclusions,

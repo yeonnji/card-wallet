@@ -31,7 +31,8 @@ export function usageOf(card: Card, benefitId: string, month: string, txs: Trans
   const got = list.filter((t) => num(t.benefitAmount) > 0);
   const ben = card.benefits.find((b) => b.id === benefitId);
   const used = sum(list, 'benefitAmount');
-  return { used, count: got.length, remaining: Math.max(0, capOf(ben) - used), list, got };
+  // 환불만 있는 달은 used 가 음수가 될 수 있다. 남은 한도가 월 한도를 넘지 않게 한다
+  return { used: Math.max(0, used), count: got.length, remaining: Math.max(0, capOf(ben) - Math.max(0, used)), list, got };
 }
 
 /** 카드의 실적 제외 항목이면 false. 실적 없는 카드(target 0)는 항상 false */
@@ -56,7 +57,7 @@ export function expectedBenefit(
   const used = sum(mL, 'benefitAmount');
   const got = mL.filter((t) => num(t.benefitAmount) > 0);
   const limit = capOf(ben);
-  const rem = Math.max(0, limit - used);
+  const rem = Math.max(0, limit - Math.max(0, used));
   const out: Expected = { amount: 0, raw: 0, reasons: [], limit, remaining: rem };
 
   if (ben.period?.end && date > ben.period.end) { out.reasons.push('프로모션 종료'); return out; }
@@ -83,6 +84,28 @@ export function expectedBenefit(
   return out;
 }
 
+/**
+ * 환불·부분 취소 때 빠질 혜택(0 이하). 비율 혜택만 어림하고, 그달에 받은 금액보다 많이 빼지 않는다.
+ * 정액 혜택은 남은 결제가 조건을 채우는지 알 수 없어 직접 입력한다.
+ */
+export function refundBenefit(card: Card, ben: BenefitRule, amount: number, date: string, allTxs: Transaction[], excludeTxId?: string): Expected {
+  const list = monthTxs(card.id, monthOf(date), allTxs).filter((t) => t.benefitId === ben.id && t.id !== excludeTxId);
+  const used = Math.max(0, sum(list, 'benefitAmount'));
+  // 혜택 계산에 들어간 결제 금액. 한도를 넘게 쓴 달은 일부를 취소해도 혜택이 그대로일 수 있다
+  const eligible = sum(list.filter((t) => t.amount < 0 || num(t.benefitAmount) > 0 || t.amount >= num(ben.minAmount)), 'amount');
+  const limit = capOf(ben);
+  const out: Expected = { amount: 0, raw: 0, reasons: [], limit, remaining: Math.max(0, limit - used) };
+  if (ben.type !== 'rate') { out.reasons.push('정액 혜택이 취소됐다면 금액을 직접 입력해 주세요'); return out; }
+  const raw = Math.floor(Math.abs(amount) * num(ben.rate));
+  const after = Math.min(limit, Math.floor(Math.max(0, eligible - Math.abs(amount)) * num(ben.rate)));
+  const back = Math.min(raw, Math.max(0, used - after));
+  out.raw = -raw || 0;
+  out.amount = -back || 0;
+  if (!used) out.reasons.push('이 달에 이 혜택으로 받은 금액이 없어요');
+  else if (back < raw) out.reasons.push(back === used ? `이 달에 받은 ${used.toLocaleString('ko-KR')}원까지만 빼요` : '월 한도를 넘게 쓴 금액은 빼지 않아요');
+  return out;
+}
+
 /** 소문자·공백 제거 후 2글자 이상 부분 일치 중 가장 긴 키워드의 혜택 */
 export function matchBenefit(card: Card, merchant: string): BenefitRule | null {
   const q = String(merchant || '').toLowerCase().replace(/\s+/g, '');
@@ -100,6 +123,8 @@ export function matchBenefit(card: Card, merchant: string): BenefitRule | null {
 
 export const fmt = (n: number) => Math.round(num(n)).toLocaleString('ko-KR');
 export const won = (n: number) => `${fmt(n)}원`;
+/** 혜택처럼 더해지는 금액 표시: +500, -500 */
+export const signed = (n: number) => (n > 0 ? '+' : '') + fmt(n);
 
 export function rateLabel(b: BenefitRule): string {
   if (b.type === 'rate') return `${Number((num(b.rate) * 100).toFixed(2))}%`;

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { rateLabel, fmt } from './lib/calc';
 import { SWATCHES, themeOf } from './lib/theme';
 import { uid } from './lib/store';
-import type { BenefitRule, Card } from './lib/types';
+import { CATEGORY_LABEL, CATEGORIES, guessCategory } from './lib/category';
+import type { BenefitRule, Card, Category } from './lib/types';
 import ReorderList from './ReorderList';
 import Sheet from './Sheet';
 
@@ -47,20 +48,21 @@ export function ManageSheet({ cards, counts, onClose, onReorder, onDelete, onAdd
 
 /* ---------- 혜택 추가 도우미 ---------- */
 const PRESETS: Omit<BenefitRule, 'id' | 'group' | 'note'>[] = [
-  { name: '대중교통', type: 'rate', rate: 0.2, limit: 2000, keywords: ['지하철', '버스'] },
-  { name: '편의점', type: 'rate', rate: 0.1, limit: 2000, keywords: ['gs25', 'cu', '편의점'] },
-  { name: '카페', type: 'rate', rate: 0.2, limit: 3000, minAmount: 5000, keywords: ['스타벅스', '카페', '커피'] },
-  { name: '온라인쇼핑', type: 'rate', rate: 0.1, limit: 5000, keywords: ['쿠팡', '네이버쇼핑'] },
-  { name: '배달', type: 'rate', rate: 0.1, limit: 3000, keywords: ['배민', '쿠팡이츠'] },
-  { name: '통신요금', type: 'rate', rate: 0.1, limit: 5000, keywords: ['통신', 'skt', 'kt'] },
-  { name: '주유', type: 'rate', rate: 0.05, limit: 5000, keywords: ['주유', 'gs칼텍스', 'sk에너지'] },
-  { name: '영화', type: 'fixed', amount: 4000, limit: 4000, minAmount: 10000, perMonth: 1, keywords: ['cgv', '메가박스', '롯데시네마'] },
-  { name: '간편결제', type: 'rate', rate: 0.2, limit: 5000, minAmount: 10000, keywords: ['네이버페이', '카카오페이', '페이코'] },
+  { name: '대중교통', category: 'transit', type: 'rate', rate: 0.2, limit: 2000, keywords: ['지하철', '버스'] },
+  { name: '편의점', category: 'convenience', type: 'rate', rate: 0.1, limit: 2000, keywords: ['gs25', 'cu', '편의점'] },
+  { name: '카페', category: 'cafe', type: 'rate', rate: 0.2, limit: 3000, minAmount: 5000, keywords: ['스타벅스', '카페', '커피'] },
+  { name: '온라인쇼핑', category: 'shopping', type: 'rate', rate: 0.1, limit: 5000, keywords: ['쿠팡', '네이버쇼핑'] },
+  { name: '배달', category: 'food', type: 'rate', rate: 0.1, limit: 3000, keywords: ['배민', '쿠팡이츠'] },
+  { name: '통신요금', category: 'telecom', type: 'rate', rate: 0.1, limit: 5000, keywords: ['통신', 'skt', 'kt'] },
+  { name: '주유', category: 'transit', type: 'rate', rate: 0.05, limit: 5000, keywords: ['주유', 'gs칼텍스', 'sk에너지'] },
+  { name: '영화', category: 'culture', type: 'fixed', amount: 4000, limit: 4000, minAmount: 10000, perMonth: 1, keywords: ['cgv', '메가박스', '롯데시네마'] },
+  { name: '간편결제', category: 'pay', type: 'rate', rate: 0.2, limit: 5000, minAmount: 10000, keywords: ['네이버페이', '카카오페이', '페이코'] },
 ];
 
 export function Composer({ added, setAdded, existing }: { added: BenefitRule[]; setAdded: (l: BenefitRule[]) => void; existing?: BenefitRule[] }) {
   const [search, setSearch] = useState('');
   const [name, setName] = useState('');
+  const [cat, setCat] = useState<Category | ''>('');
   const [type, setType] = useState<'rate' | 'fixed' | 'tier'>('rate');
   const [val, setVal] = useState('');
   const [limit, setLimit] = useState('');
@@ -79,13 +81,13 @@ export function Composer({ added, setAdded, existing }: { added: BenefitRule[]; 
     if (!(v > 0)) return setErr('혜택 값을 입력해 주세요');
     if (!(l > 0)) return setErr('월 한도를 입력해 주세요');
     const b: BenefitRule = {
-      id: uid('b'), group: 'base', name: name.trim(), type, limit: l, minAmount: Number(min) || 0, perMonth: Number(cnt) || 0, keywords: [], note: '',
+      id: uid('b'), group: 'base', category: cat || guessCategory(name), name: name.trim(), type, limit: l, minAmount: Number(min) || 0, perMonth: Number(cnt) || 0, keywords: [], note: '',
     };
     if (type === 'rate') b.rate = Math.min(1, v / 100);
     else b.amount = v;
     if (type === 'tier') b.tiers = [{ min: 0, amount: v }];
     setAdded([...added, b]);
-    setName(''); setVal(''); setLimit(''); setMin(''); setCnt(''); setErr('');
+    setName(''); setCat(''); setVal(''); setLimit(''); setMin(''); setCnt(''); setErr('');
   };
   const label = (b: BenefitRule) => `${rateLabel(b)} · 한도 ${b.limit === null ? '없음' : `${fmt(b.limit)}원`}`;
 
@@ -116,6 +118,7 @@ export function Composer({ added, setAdded, existing }: { added: BenefitRule[]; 
       <details className="custom"><summary>직접 입력해서 추가</summary>
         <div className="cgrid">
           <input className="full" placeholder="혜택 이름 (예: 영화)" aria-label="혜택 이름" value={name} onChange={(e) => setName(e.target.value)} />
+          <CategorySelect value={cat} onChange={setCat} />
           <select aria-label="혜택 종류" value={type} onChange={(e) => setType(e.target.value as typeof type)}>
             <option value="rate">비율 캐시백 (%)</option><option value="fixed">정액 (원)</option><option value="tier">건당 정액 (원)</option>
           </select>
@@ -128,6 +131,15 @@ export function Composer({ added, setAdded, existing }: { added: BenefitRule[]; 
         <button type="button" className="btn ghost" onClick={addCustom}>혜택 추가</button>
       </details>
     </div>
+  );
+}
+
+export function CategorySelect({ value, onChange }: { value: Category | ''; onChange: (c: Category | '') => void }) {
+  return (
+    <select className="full" aria-label="지출 분류" value={value} onChange={(e) => onChange(e.target.value as Category | '')}>
+      <option value="">지출 분류: 이름으로 자동</option>
+      {CATEGORIES.map((c) => <option key={c} value={c}>지출 분류: {CATEGORY_LABEL[c]}</option>)}
+    </select>
   );
 }
 

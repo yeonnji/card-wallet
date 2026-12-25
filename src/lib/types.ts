@@ -1,8 +1,13 @@
 export type Theme = { c1: string; c2: string; d1: string; ink: string; sub: string; wire: string };
 
+export type Category =
+  | 'cafe' | 'convenience' | 'food' | 'transit' | 'telecom' | 'subscription' | 'shopping' | 'life'
+  | 'medical' | 'culture' | 'education' | 'travel' | 'pay' | 'all' | 'general';
+
 export type BenefitRule = {
   id: string;
-  group: string;
+  group: string;          // 카드 안의 묶음 (팩·프로모션)
+  category?: Category;    // 지출 통계용 분류
   name: string;
   type: 'rate' | 'fixed' | 'tier';
   rate?: number;
@@ -35,6 +40,10 @@ export type Card = {
   themeCustom?: boolean;
   groups: { key: string; label: string; sub?: string }[];
   benefits: BenefitRule[];
+  /** 직접 '완료' 처리한 혜택: 혜택 id → 그 달(YYYY-MM). 다음 달에는 저절로 풀린다 */
+  done?: Record<string, string>;
+  catalogId?: string;
+  variantKey?: string;         // 선택형 카드의 현재 옵션
   unverified?: boolean;        // true: 공식 상품설명서로 아직 확인 전
   verifiedAt?: string;
   sourceUrl?: string;
@@ -53,6 +62,7 @@ export type Transaction = {
   countsSpend: boolean;
   exclusion: string | null;
   note?: string;
+  categoryOverride?: Category; // 혜택 없는 결제에서 직접 고른 분류
   createdAt: number;
 };
 
