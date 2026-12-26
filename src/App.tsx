@@ -12,6 +12,8 @@ import IssuerThumb from './IssuerThumb';
 import Sheet from './Sheet';
 import { BenefitSheet, CategorySelect, DeleteModal, EditCardSheet, ManageSheet } from './CardSheets';
 import { CatalogSheet, OptionSheet } from './OptionSheets';
+import RecommendSheet from './RecommendSheet';
+import { localCard } from './lib/local';
 import { benefitIndex, byCategory, CATEGORY_LABEL, categoryOfBenefit, guessCategory, PAY_CATEGORIES } from './lib/category';
 import { refOf, switchVariant, uniqueId } from './lib/options';
 import { benefitToSave, initialOverride } from './lib/txSave';
@@ -20,8 +22,8 @@ const CATALOG = catalogJson as unknown as CatalogCard[];
 const BENEFITS = benefitIndex(CATALOG);
 type Tab = 'wallet' | 'calendar' | 'tx' | 'backup';
 const TABS: [Tab, string][] = [['wallet', '지갑'], ['calendar', '달력'], ['tx', '결제'], ['backup', '백업']];
-type PayInit = { tx?: Transaction; cardId?: string; benefitId?: string; benefitOnly?: boolean; date?: string };
-type SheetKind = 'catalog' | 'custom' | 'manage' | 'option';
+type PayInit = { tx?: Transaction; amount?: number; merchant?: string; cardId?: string; benefitId?: string; benefitOnly?: boolean; date?: string };
+type SheetKind = 'recommend' | 'catalog' | 'custom' | 'manage' | 'option';
 type Pending = { card: Card; from: 'manage' | 'edit' | 'detail' };
 
 const sumBen = (txs: Transaction[]) => txs.reduce((s, t) => s + (Number(t.benefitAmount) || 0), 0);
@@ -159,7 +161,7 @@ export default function App() {
             onOption={(refOf(cur, CATALOG)?.entry.variants.length ?? 0) > 1 ? () => setSheet('option') : undefined}
             onAllTx={() => { setFilter(cur.id); go('tx'); }} onEdit={() => setEditId(cur.id)} onAddBenefit={() => setBenId(cur.id)} />
         ) : tab === 'wallet' ? (
-          <Wallet cards={cards} txs={state.txs} today={today} month={month} onOpen={openCard} onPay={() => openPay({})} onAdd={() => setSheet('catalog')} onManage={() => setSheet('manage')} />
+          <Wallet cards={cards} txs={state.txs} today={today} month={month} onOpen={openCard} onRecommend={() => setSheet('recommend')} onPay={() => openPay({})} onAdd={() => setSheet('catalog')} onManage={() => setSheet('manage')} />
         ) : tab === 'calendar' ? (
           <CalendarView cards={cards} txs={state.txs} today={today} onNew={(date) => openPay({ date })} onEdit={(tx) => setPay({ tx })} />
         ) : tab === 'tx' ? (
@@ -175,6 +177,10 @@ export default function App() {
         ))}
       </nav>
 
+      {sheet === 'recommend' && (
+        <RecommendSheet cards={cards} txs={state.txs} today={today} onClose={() => setSheet(null)}
+          onRecord={(init) => { setSheet(null); setPay(init); }} />
+      )}
       {sheet === 'catalog' && <CatalogSheet catalog={CATALOG} owned={state.cards} onPick={addCard} onCustom={() => setSheet('custom')} onClose={() => setSheet(null)} />}
       {sheet === 'option' && cur && <OptionSheet card={cur} catalog={CATALOG} owned={state.cards} onPick={changeOption} onClose={() => setSheet(null)} />}
       {sheet === 'manage' && (
@@ -201,9 +207,9 @@ export default function App() {
 }
 
 /* ---------- 지갑 ---------- */
-function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
+function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage, onRecommend }: {
   cards: Card[]; txs: Transaction[]; today: string; month: string; onOpen: (id: string) => void; onPay: () => void; onAdd: () => void;
-  onManage: () => void;
+  onManage: () => void; onRecommend: () => void;
 }) {
   const all = txs.filter((t) => monthOf(t.date) === month && cards.some((c) => c.id === t.cardId));
   const totalBenefit = sumBen(all);
@@ -247,6 +253,9 @@ function Wallet({ cards, txs, today, month, onOpen, onPay, onAdd, onManage }: {
           <div className="ringtxt"><b className="mono">{Math.round(usedPct)}%</b><span>혜택 받음</span></div>
         </div>
       </section>
+      {cards.length > 0 && (
+        <button type="button" className="recbar" onClick={onRecommend}><b>결제 카드 추천</b><span>혜택 큰 카드 찾기 ›</span></button>
+      )}
       <button type="button" className="btn primary wide wallet-pay" onClick={onPay}>＋ 결제 입력</button>
 
       <div className="sec-head"><h2>내 카드</h2>
@@ -611,8 +620,15 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
   const [limit, setLimit] = useState('');
   const [kw, setKw] = useState('');
   const [err, setErr] = useState('');
+  const [local, setLocal] = useState(false);
+  const [charge, setCharge] = useState('');
   const submit = () => {
-    if (!name.trim()) return setErr('카드 이름을 입력해 주세요');
+    if (!name.trim()) return setErr(local ? '지역화폐 이름을 입력해 주세요' : '카드 이름을 입력해 주세요');
+    if (local) {
+      const r = Number(rate) / 100;
+      if (!(r > 0 && r <= 1) || !(Number(charge) > 0)) return setErr('인센티브율과 월 충전 한도를 입력해 주세요');
+      return onSave(localCard(name.trim(), r, Number(charge), themeOf(SWATCHES[sw])));
+    }
     const benefits: BenefitRule[] = [];
     if (bName.trim()) {
       const r = Number(rate) / 100;
@@ -632,23 +648,34 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
   return (
     <Sheet title="직접 카드 만들기" onClose={onClose}
       foot={<button type="button" className="btn primary wide" onClick={submit}>카드 추가</button>}>
-      <div className="field"><label htmlFor="cn">카드 이름</label><input id="cn" type="text" value={name} onChange={(e) => setName(e.target.value)} /></div>
+      <div className="seg kind" role="group" aria-label="종류">
+        <button type="button" className={local ? '' : 'on'} aria-pressed={!local} onClick={() => setLocal(false)}>카드</button>
+        <button type="button" className={local ? 'on' : ''} aria-pressed={local} onClick={() => setLocal(true)}>지역화폐</button>
+      </div>
+      <div className="field"><label htmlFor="cn">{local ? '지역화폐 이름' : '카드 이름'}</label><input id="cn" type="text" value={name} onChange={(e) => setName(e.target.value)} /></div>
+      {local ? (
+        <div className="row2">
+          <div className="field"><label htmlFor="lr">인센티브율(%)</label><input id="lr" type="number" inputMode="decimal" placeholder="예: 7" value={rate} onChange={(e) => setRate(e.target.value)} /></div>
+          <div className="field"><label htmlFor="lc">월 충전 한도(원)</label><input id="lc" type="number" inputMode="numeric" placeholder="예: 500000" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
+        </div>
+      ) : (
       <div className="row2">
         <div className="field"><label htmlFor="ci">카드사</label><input id="ci" type="text" value={issuer} onChange={(e) => setIssuer(e.target.value)} /></div>
         <div className="field"><label htmlFor="ct">전월 실적(원)</label><input id="ct" type="number" inputMode="numeric" placeholder="없으면 0" value={target} onChange={(e) => setTarget(e.target.value)} /></div>
       </div>
+      )}
       <div className="field"><label>카드 색</label>
         <div className="swatches">{SWATCHES.map((s, i) => (
           <button type="button" key={i} aria-label={`색 ${i + 1}`} className={`swatch${sw === i ? ' on' : ''}`} style={{ background: `linear-gradient(135deg, ${s[0]}, ${s[1]})` }} onClick={() => setSw(i)} />
         ))}</div></div>
-      <div className="field"><label>첫 혜택 (선택)</label>
+      {!local && <div className="field"><label>첫 혜택 (선택)</label>
         <div className="cgrid">
           <input className="full" type="text" placeholder="혜택 이름 (예: 카페)" aria-label="혜택 이름" value={bName} onChange={(e) => setBName(e.target.value)} />
           <CategorySelect value={bCat} onChange={setBCat} />
           <input type="number" inputMode="decimal" placeholder="할인율 %" aria-label="할인율" value={rate} onChange={(e) => setRate(e.target.value)} />
           <input type="number" inputMode="numeric" placeholder="월 한도 원" aria-label="월 한도" value={limit} onChange={(e) => setLimit(e.target.value)} />
           <input className="full" type="text" placeholder="가맹점 키워드 (쉼표로 구분)" aria-label="가맹점 키워드" value={kw} onChange={(e) => setKw(e.target.value)} />
-        </div></div>
+        </div></div>}
       {err && <div className="formerr">{err}</div>}
     </Sheet>
   );
@@ -663,9 +690,9 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
   const benefitOnly = t0 ? t0.kind === 'benefit' : !!init.benefitOnly;
   const [cardId, setCardId] = useState(t0?.cardId ?? init.cardId ?? activeCard ?? cards[0].id);
   const [date, setDate] = useState(t0?.date ?? init.date ?? today);
-  const [amount, setAmount] = useState(t0 && !benefitOnly ? String(Math.abs(t0.amount)) : '');
+  const [amount, setAmount] = useState(t0 && !benefitOnly ? String(Math.abs(t0.amount)) : init.amount ? String(init.amount) : '');
   const [refund, setRefund] = useState(!!t0 && t0.amount < 0);
-  const [merchant, setMerchant] = useState(t0?.merchant ?? '');
+  const [merchant, setMerchant] = useState(t0?.merchant ?? init.merchant ?? '');
   const [benefitId, setBenefitId] = useState<string | null>(t0 ? t0.benefitId : init.benefitId ?? null);
   const [autoPick, setAutoPick] = useState(!t0 && !init.benefitId);
   const [override, setOverride] = useState(initialOverride(t0));

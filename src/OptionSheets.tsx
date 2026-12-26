@@ -74,7 +74,7 @@ export function CatalogSheet({ catalog, owned, onPick, onCustom, onClose }: {
         })}
       </div>
       <details className="custom" onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) onCustom(); }}>
-        <summary>목록에 없는 카드는 직접 만들기</summary>
+        <summary>목록에 없는 카드·지역화폐 직접 만들기</summary>
       </details>
     </Sheet>
   );

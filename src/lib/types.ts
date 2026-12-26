@@ -28,7 +28,9 @@ export type Card = {
   name: string;
   short: string;
   issuer: string;
-  kind: '체크' | '신용';
+  kind: '체크' | '신용' | '지역화폐';
+  /** 지역화폐: 한 달 충전 한도(원). 혜택 한도는 여기에 인센티브율을 곱한 값 */
+  chargeLimit?: number;
   tag?: string;
   target: number;
   promoEnd?: string;

@@ -1,3 +1,4 @@
+import { dayLeft, perTxMax, poolLeft } from './limits';
 import type { BenefitRule, Card, Expected, Transaction } from './types';
 
 export const monthOf = (iso: string) => String(iso || '').slice(0, 7);
@@ -32,7 +33,8 @@ export function usageOf(card: Card, benefitId: string, month: string, txs: Trans
   const ben = card.benefits.find((b) => b.id === benefitId);
   const used = sum(list, 'benefitAmount');
   // 환불만 있는 달은 used 가 음수가 될 수 있다. 남은 한도가 월 한도를 넘지 않게 한다
-  return { used: Math.max(0, used), count: got.length, remaining: Math.max(0, capOf(ben) - Math.max(0, used)), list, got };
+  const remaining = Math.min(Math.max(0, capOf(ben) - Math.max(0, used)), poolLeft(card, benefitId, month, txs));
+  return { used: Math.max(0, used), count: got.length, remaining, list, got };
 }
 
 /** 카드의 실적 제외 항목이면 false. 실적 없는 카드(target 0)는 항상 false */
@@ -57,12 +59,13 @@ export function expectedBenefit(
   const used = sum(mL, 'benefitAmount');
   const got = mL.filter((t) => num(t.benefitAmount) > 0);
   const limit = capOf(ben);
-  const rem = Math.max(0, limit - Math.max(0, used));
+  const monthRem = Math.min(Math.max(0, limit - Math.max(0, used)), poolLeft(card, ben.id, m, allTxs, excludeTxId));
+  const rem = Math.min(monthRem, dayLeft(card, ben.id, date, allTxs, excludeTxId));
   const out: Expected = { amount: 0, raw: 0, reasons: [], limit, remaining: rem };
 
   if (ben.period?.end && date > ben.period.end) { out.reasons.push('프로모션 종료'); return out; }
   if (ben.minAmount && amount < ben.minAmount) { out.reasons.push(`${ben.minAmount.toLocaleString('ko-KR')}원 이상 결제해야 적용돼요`); return out; }
-  if (rem <= 0) { out.reasons.push('월 한도 소진'); return out; }
+  if (rem <= 0) { out.reasons.push(monthRem <= 0 ? '월 한도 소진' : '하루 한도 소진'); return out; }
   if (ben.perMonth && got.length >= ben.perMonth) { out.reasons.push('월 횟수 소진'); return out; }
   if (ben.perDay && got.filter((t) => t.date === date).length >= ben.perDay) {
     out.reasons.push('1일 횟수 소진');
@@ -78,6 +81,8 @@ export function expectedBenefit(
   }
   if (raw <= 0) { out.reasons.push('이 결제엔 혜택이 없어요'); return out; }
 
+  const max = perTxMax(card, ben.id);
+  if (raw > max) { raw = max; out.reasons.push(`건당 최대 ${max.toLocaleString('ko-KR')}원`); }
   out.raw = raw;
   out.amount = Math.min(raw, rem);
   if (out.amount < raw) out.reasons.push(`한도 잔여분만 적용 (${rem.toLocaleString('ko-KR')}원)`);

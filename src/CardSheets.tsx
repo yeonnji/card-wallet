@@ -3,6 +3,7 @@ import { rateLabel, fmt } from './lib/calc';
 import { SWATCHES, themeOf } from './lib/theme';
 import { uid } from './lib/store';
 import { CATEGORY_LABEL, CATEGORIES, guessCategory } from './lib/category';
+import { updateLocal } from './lib/local';
 import type { BenefitRule, Card, Category } from './lib/types';
 import ReorderList from './ReorderList';
 import Sheet from './Sheet';
@@ -164,18 +165,23 @@ export function EditCardSheet({ card, original, onSave, onDelete, onClose }: {
   const [name, setName] = useState(card.name);
   const [issuer, setIssuer] = useState(card.issuer);
   const [target, setTarget] = useState(String(card.target || ''));
+  const local = card.kind === '지역화폐';
+  const [rate, setRate] = useState(String(Number(((card.benefits[0]?.rate ?? 0) * 100).toFixed(2))));
+  const [charge, setCharge] = useState(String(card.chargeLimit ?? ''));
   const [theme, setTheme] = useState(card.theme);
   const [custom, setCustom] = useState(!!card.themeCustom);
   const [added, setAdded] = useState<BenefitRule[]>([]);
   const [err, setErr] = useState('');
   const submit = () => {
     if (!name.trim()) return setErr('카드 이름을 넣어 주세요.');
+    if (local && !(Number(rate) > 0 && Number(rate) <= 100 && Number(charge) > 0)) return setErr('인센티브율과 월 충전 한도를 입력해 주세요.');
+    const base = local ? updateLocal(card, Number(rate) / 100, Number(charge)) : card;
     const key = card.groups[0]?.key ?? 'base';
     const groups = card.groups.length ? card.groups : [{ key, label: '혜택' }];
     const short = name.trim() === card.name ? card.short : name.trim().replace(/\s*(체크|신용)\s*카드$/, '').replace(/\s*카드$/, '').slice(0, 14) || name.trim();
     onSave({
-      ...card, name: name.trim(), short, issuer: issuer.trim() || '내 카드', target: Math.max(0, Number(target) || 0),
-      theme, themeCustom: custom, groups, benefits: [...card.benefits, ...added.map((b) => ({ ...b, group: key }))],
+      ...base, name: name.trim(), short, issuer: issuer.trim() || '내 카드', target: Math.max(0, Number(target) || 0),
+      theme, themeCustom: custom, groups, benefits: [...base.benefits, ...added.map((b) => ({ ...b, group: key }))],
     });
   };
   return (
@@ -187,9 +193,15 @@ export function EditCardSheet({ card, original, onSave, onDelete, onClose }: {
       <div className="field"><label htmlFor="cardName">카드 이름</label><input id="cardName" type="text" value={name} onChange={(e) => setName(e.target.value)} /></div>
       <div className="row2">
         <div className="field"><label htmlFor="cardIssuer">발급사</label><input id="cardIssuer" type="text" value={issuer} onChange={(e) => setIssuer(e.target.value)} /></div>
-        <div className="field"><label htmlFor="cardTarget">전월 실적 (원)</label>
-          <input id="cardTarget" type="number" inputMode="numeric" min={0} step={10000} placeholder="없으면 0" value={target} onChange={(e) => setTarget(e.target.value)} /></div>
+        {!local && <div className="field"><label htmlFor="cardTarget">전월 실적 (원)</label>
+          <input id="cardTarget" type="number" inputMode="numeric" min={0} step={10000} placeholder="없으면 0" value={target} onChange={(e) => setTarget(e.target.value)} /></div>}
       </div>
+      {local && (
+        <div className="row2">
+          <div className="field"><label htmlFor="localRate">인센티브율 (%)</label><input id="localRate" type="number" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} /></div>
+          <div className="field"><label htmlFor="localCharge">월 충전 한도 (원)</label><input id="localCharge" type="number" inputMode="numeric" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
+        </div>
+      )}
       <div className="field"><label>카드 색</label>
         <div className="swatches">{SWATCHES.map((sw, i) => (
           <button type="button" key={sw[0]} aria-label={`색 ${i + 1}`} className={`swatch${custom && theme.c1 === sw[0] ? ' on' : ''}`}
@@ -197,7 +209,7 @@ export function EditCardSheet({ card, original, onSave, onDelete, onClose }: {
         ))}</div>
         {custom && <div style={{ marginTop: 8 }}><button type="button" className="linkbtn" onClick={() => { if (original) setTheme(original); setCustom(false); }}>기본 디자인으로</button></div>}
       </div>
-      <Composer added={added} setAdded={setAdded} existing={card.benefits} />
+      {!local && <Composer added={added} setAdded={setAdded} existing={card.benefits} />}
       {err && <div className="formerr">{err}</div>}
     </Sheet>
   );

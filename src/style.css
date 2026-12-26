@@ -657,3 +657,23 @@
 .ben[open] .ben-state{display:none}
 .ben-more{margin-top:8px}
 .ben-actions{display:flex;gap:6px;flex:0 0 auto}
+.recbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.recbar span{font-size:12px;color:var(--ink2)}
+.rec-chips{margin:-4px 0 14px}
+.quick button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rec{margin-top:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.rec.top{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink) inset}
+.rec.off{background:var(--surface2);color:var(--ink2)}
+.rec-head{display:flex;align-items:flex-start;gap:9px}
+.rec-rank{flex:0 0 22px;height:22px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface3);color:var(--ink)}
+.rec.top .rec-rank{background:var(--ink);color:var(--bg)}
+.rec-card{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:14px}
+.rec-amt{text-align:right;flex:0 0 auto}
+.rec-amt b{display:block;font-size:17px;line-height:1.3}
+.rec-amt small{font-size:11px;color:var(--ink2)}
+.rec-ben{margin-top:7px;font-size:12.5px;color:var(--ink2)}
+.rec-why{margin:7px 0 0;padding-left:16px;font-size:11.5px;line-height:1.55;color:var(--ink2)}
+.rec-why .hot{color:var(--warn);font-weight:700}
+.rec .btn{margin-top:11px}
+.rec-spend{margin-top:3px;font-size:12.5px;color:var(--ink2)}
+.rec-spend.met{color:var(--money)}
