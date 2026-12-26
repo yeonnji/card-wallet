@@ -626,7 +626,7 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
     if (!name.trim()) return setErr(local ? '지역화폐 이름을 입력해 주세요' : '카드 이름을 입력해 주세요');
     if (local) {
       const r = Number(rate) / 100;
-      if (!(r > 0 && r <= 1) || !(Number(charge) > 0)) return setErr('인센티브율과 월 충전 한도를 입력해 주세요');
+      if (!(r > 0 && r <= 1) || !(Number(charge) > 0)) return setErr('인센티브율과 한도를 입력해 주세요');
       return onSave(localCard(name.trim(), r, Number(charge), themeOf(SWATCHES[sw])));
     }
     const benefits: BenefitRule[] = [];
@@ -656,7 +656,7 @@ function CustomSheet({ onSave, onClose }: { onSave: (c: Card) => void; onClose: 
       {local ? (
         <div className="row2">
           <div className="field"><label htmlFor="lr">인센티브율(%)</label><input id="lr" type="number" inputMode="decimal" placeholder="예: 7" value={rate} onChange={(e) => setRate(e.target.value)} /></div>
-          <div className="field"><label htmlFor="lc">월 충전 한도(원)</label><input id="lc" type="number" inputMode="numeric" placeholder="예: 500000" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
+          <div className="field"><label htmlFor="lc">인센티브 적용 한도 (월, 원)</label><input id="lc" type="number" inputMode="numeric" placeholder="예: 500000" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
         </div>
       ) : (
       <div className="row2">

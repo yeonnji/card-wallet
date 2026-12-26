@@ -174,7 +174,7 @@ export function EditCardSheet({ card, original, onSave, onDelete, onClose }: {
   const [err, setErr] = useState('');
   const submit = () => {
     if (!name.trim()) return setErr('카드 이름을 넣어 주세요.');
-    if (local && !(Number(rate) > 0 && Number(rate) <= 100 && Number(charge) > 0)) return setErr('인센티브율과 월 충전 한도를 입력해 주세요.');
+    if (local && !(Number(rate) > 0 && Number(rate) <= 100 && Number(charge) > 0)) return setErr('인센티브율과 한도를 입력해 주세요.');
     const base = local ? updateLocal(card, Number(rate) / 100, Number(charge)) : card;
     const key = card.groups[0]?.key ?? 'base';
     const groups = card.groups.length ? card.groups : [{ key, label: '혜택' }];
@@ -199,7 +199,7 @@ export function EditCardSheet({ card, original, onSave, onDelete, onClose }: {
       {local && (
         <div className="row2">
           <div className="field"><label htmlFor="localRate">인센티브율 (%)</label><input id="localRate" type="number" inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} /></div>
-          <div className="field"><label htmlFor="localCharge">월 충전 한도 (원)</label><input id="localCharge" type="number" inputMode="numeric" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
+          <div className="field"><label htmlFor="localCharge">인센티브 적용 한도 (월, 원)</label><input id="localCharge" type="number" inputMode="numeric" value={charge} onChange={(e) => setCharge(e.target.value)} /></div>
         </div>
       )}
       <div className="field"><label>카드 색</label>
