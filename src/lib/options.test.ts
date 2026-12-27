@@ -98,7 +98,8 @@ describe('지출 분류', () => {
   });
   it('혜택이 있으면 혜택 분류, 없으면 고른 분류', () => {
     const card = legacy('kb-youth-club-A');
-    expect(categoryOf(tx({ benefitId: 'kb-coffee', categoryOverride: 'food' }), card, index)).toBe('cafe');
+    expect(categoryOf(tx({ benefitId: 'kb-coffee' }), card, index)).toBe('cafe');
+    expect(categoryOf(tx({ benefitId: 'kb-coffee', categoryOverride: 'food' }), card, index)).toBe('food'); // 직접 고르면 그 분류
     expect(categoryOf(tx({ categoryOverride: 'food' }), card, index)).toBe('food');
     expect(categoryOf(tx({}), card, index)).toBe('general');
   });

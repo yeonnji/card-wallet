@@ -1,4 +1,5 @@
 import { monthOf } from './calc';
+import { shareOf } from './share';
 import type { Card, Transaction } from './types';
 
 /**
@@ -72,21 +73,22 @@ export const RULES: Record<string, Rule> = {
   },
 };
 
-function ruleOf(card: Card): Rule | undefined {
-  if (card.catalogId) return RULES[card.catalogId];
+/** 카드별 규칙 표에서 이 카드의 이름을 찾는다 */
+export function catalogKey(card: Card, table: Record<string, unknown>): string {
+  if (card.catalogId) return card.catalogId;
   // 카탈로그 정보를 저장하기 전에 추가한 카드. 위 카드 중 옵션이 있는 것은 id 뒤에 옵션이 붙는다
-  const key = Object.keys(RULES).filter((k) => card.id === k || card.id.startsWith(`${k}-`)).sort((a, b) => b.length - a.length)[0];
-  return RULES[key];
+  return Object.keys(table).filter((k) => card.id === k || card.id.startsWith(`${k}-`)).sort((a, b) => b.length - a.length)[0] ?? '';
 }
+const ruleOf = (card: Card): Rule | undefined => RULES[catalogKey(card, RULES)];
 
-const got = (txs: Transaction[]) => Math.max(0, txs.reduce((s, t) => s + (Number(t.benefitAmount) || 0), 0));
+const got = (txs: Transaction[], ids: string[]) => Math.max(0, txs.reduce((s, t) => s + ids.reduce((n, id) => n + shareOf(t, id), 0), 0));
 
 /** 같이 쓰는 한도에서 남은 금액. 해당 없으면 Infinity */
 export function poolLeft(card: Card, benefitId: string, month: string, txs: Transaction[], excludeTxId?: string): number {
   const pool = ruleOf(card)?.pools?.find((p) => p.ids.includes(benefitId));
   if (!pool) return Infinity;
   return Math.max(0, pool.limit - got(txs.filter((t) =>
-    t.cardId === card.id && t.id !== excludeTxId && monthOf(t.date) === month && !!t.benefitId && pool.ids.includes(t.benefitId))));
+    t.cardId === card.id && t.id !== excludeTxId && monthOf(t.date) === month), pool.ids));
 }
 
 export const perTxMax = (card: Card, benefitId: string): number => ruleOf(card)?.perTx?.[benefitId] ?? Infinity;
@@ -97,5 +99,5 @@ export function dayLeft(card: Card, benefitId: string, date: string, txs: Transa
   const max = rule?.perDayMax?.[benefitId];
   if (max === undefined) return Infinity;
   const ids = rule?.pools?.find((p) => p.ids.includes(benefitId))?.ids ?? [benefitId];
-  return Math.max(0, max - got(txs.filter((t) => t.cardId === card.id && t.id !== excludeTxId && t.date === date && !!t.benefitId && ids.includes(t.benefitId))));
+  return Math.max(0, max - got(txs.filter((t) => t.cardId === card.id && t.id !== excludeTxId && t.date === date), ids));
 }

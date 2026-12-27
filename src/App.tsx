@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import catalogJson from './data/cards.json';
 import { type CatalogCard } from './lib/catalog';
 import {
-  cappedUsed, condLabel, dayLabel, expectedBenefit, refundBenefit, signed, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
+  cappedUsed, condLabel, dayLabel, signed, fmt, isoOf, limitOf, matchBenefit, monthOf, monthTxs, promoDays,
   monthDays, payTotal, pickLabel, rateLabel, shiftMonth, spendDefault, spendOf, swipeTo, usageOf, won,
 } from './lib/calc';
 import { emptyState, exportJSON, load, merge, sanitize, save, uid, type State } from './lib/store';
@@ -14,7 +14,10 @@ import { BenefitSheet, CategorySelect, DeleteModal, EditCardSheet, ManageSheet }
 import { CatalogSheet, OptionSheet } from './OptionSheets';
 import RecommendSheet from './RecommendSheet';
 import { localCard } from './lib/local';
-import { benefitIndex, byCategory, CATEGORY_LABEL, categoryOfBenefit, guessCategory, PAY_CATEGORIES } from './lib/category';
+import { storesOf } from './lib/recommend';
+import { usesBenefit } from './lib/share';
+import { autoExtras, splitExtras, stackable, stackBenefit, toggleExtra } from './lib/stack';
+import { benefitIndex, byCategory, CATEGORY_LABEL, categoryOf, categoryOfBenefit, guessCategory, PAY_CATEGORIES } from './lib/category';
 import { refOf, switchVariant, uniqueId } from './lib/options';
 import { benefitToSave, initialOverride } from './lib/txSave';
 
@@ -22,7 +25,7 @@ const CATALOG = catalogJson as unknown as CatalogCard[];
 const BENEFITS = benefitIndex(CATALOG);
 type Tab = 'wallet' | 'calendar' | 'tx' | 'backup';
 const TABS: [Tab, string][] = [['wallet', '지갑'], ['calendar', '달력'], ['tx', '결제'], ['backup', '백업']];
-type PayInit = { tx?: Transaction; amount?: number; merchant?: string; cardId?: string; benefitId?: string; benefitOnly?: boolean; date?: string };
+type PayInit = { tx?: Transaction; amount?: number; merchant?: string; cardId?: string; benefitId?: string; extraIds?: string[]; benefitOnly?: boolean; date?: string };
 type SheetKind = 'recommend' | 'catalog' | 'custom' | 'manage' | 'option';
 type Pending = { card: Card; from: 'manage' | 'edit' | 'detail' };
 
@@ -346,7 +349,7 @@ function TxRow({ t, cards, onClick }: { t: Transaction; cards: Card[]; onClick: 
   const title = isBen ? (b ? `${b.name} 혜택 기록` : '혜택 기록') : t.merchant || '가맹점 미입력';
   const sub: string[] = [];
   if (t.amount < 0) sub.push('취소·환불');
-  if (b) sub.push(b.name);
+  if (b) sub.push([b.name, ...(t.extras ?? []).map((x) => c?.benefits.find((y) => y.id === x.benefitId)?.name).filter(Boolean)].join(' + '));
   if (previous !== null) sub.push(`이전 옵션 혜택${previous ? ` (${previous})` : ''}`);
   if (!isBen) sub.push(c?.target ? (t.countsSpend ? '실적 포함' : '실적 제외') : '실적 무관');
   return (
@@ -583,7 +586,7 @@ function BenRow({ card, b, month, today, txs, onQuick, onDone }: { card: Card; b
   const rem = u.remaining;
   const ended = !!(b.period?.end && today > b.period.end);
   const full = rem <= 0;
-  const todayCount = monthTxs(card.id, month, txs).filter((t) => t.benefitId === b.id && t.date === today && t.benefitAmount > 0).length;
+  const todayCount = monthTxs(card.id, month, txs).filter((t) => usesBenefit(t, b.id) && t.date === today && t.benefitAmount > 0).length;
   const cnt = b.perMonth ? `${u.count}/${b.perMonth}회` : b.perDay ? `${todayCount}/${b.perDay}회` : '';
   return (
     <details className={`ben${full || done ? ' is-full' : ''}`}>
@@ -694,9 +697,10 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
   const [refund, setRefund] = useState(!!t0 && t0.amount < 0);
   const [merchant, setMerchant] = useState(t0?.merchant ?? init.merchant ?? '');
   const [benefitId, setBenefitId] = useState<string | null>(t0 ? t0.benefitId : init.benefitId ?? null);
+  const [picked, setPicked] = useState<string[] | null>(t0 ? (t0.extras ?? []).map((x) => x.benefitId) : init.extraIds ?? null); // 함께 받는 혜택. null: 자동
   const [autoPick, setAutoPick] = useState(!t0 && !init.benefitId);
   const [override, setOverride] = useState(initialOverride(t0));
-  const [category, setCategory] = useState<Category>(t0?.categoryOverride ?? 'general');
+  const [category, setCategory] = useState<Category | null>(t0?.categoryOverride ?? null); // null: 혜택에 맞춰 자동
   const [counts, setCounts] = useState(t0 ? t0.countsSpend !== false : true);
   const [exclusion, setExclusion] = useState<string | null>(t0?.exclusion ?? null);
   const [err, setErr] = useState('');
@@ -704,30 +708,44 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
 
   const card = cards.find((c) => c.id === cardId) ?? cards[0];
   const ben = card.benefits.find((b) => b.id === benefitId) ?? null;
+  const autoCategory = categoryOf({ benefitId } as Transaction, card, BENEFITS);
   const match = matchBenefit(card, merchant);
   const amt = benefitOnly ? 0 : (refund ? -1 : 1) * Math.abs(Number(amount) || 0) || 0;
-  const auto = ben && !benefitOnly && amt !== 0
-    ? (amt < 0 ? refundBenefit : expectedBenefit)(card, ben, amt, date, txs, t0?.id)
-    : { amount: 0, raw: 0, reasons: [] as string[], limit: 0, remaining: 0 };
+  const partners = benefitOnly ? [] : stackable(card, benefitId);
+  const extraIds = (picked ?? autoExtras(card, benefitId, merchant)).filter((id) => partners.some((b) => b.id === id));
+  const stack = ben && !benefitOnly && amt !== 0 ? stackBenefit(card, ben, extraIds, amt, date, txs, t0?.id) : null;
+  const auto = stack?.total ?? 0;
+  const parts = stack && ben ? [{ benefit: ben, e: stack.main }, ...stack.extras] : [];
   const manual = override !== '';
   // 옵션을 바꾸기 전에 고른 혜택: 지금 카드에는 규칙이 없다
   const previousId = t0?.benefitId && card.id === t0.cardId && !card.benefits.some((b) => b.id === t0.benefitId) ? t0.benefitId : null;
   const isPrevious = !!previousId && benefitId === previousId;
   const previousName = previousId ? BENEFITS[previousId]?.name : undefined;
-  const saved = benefitToSave({ t0, cardId: card.id, date, amount: amt, benefitId, override, auto: auto.amount, hasBenefit: !!ben });
+  const oldExtras = (t0?.extras ?? []).map((x) => x.benefitId);
+  const sameExtras = isPrevious || (oldExtras.length === extraIds.length && oldExtras.every((id) => extraIds.includes(id)));
+  const saved = benefitToSave({ t0, cardId: card.id, date, amount: amt, benefitId, override, auto, hasBenefit: !!ben, sameExtras });
   const eff = saved.benefitAmount;
+  // 금액이 그대로인 기록은 나눠 둔 몫도 그대로 둔다
+  const extras = saved.kept || (t0 && sameExtras && t0.benefitId === benefitId && t0.cardId === card.id && t0.amount === amt && t0.date === date && t0.benefitAmount === eff) ? t0?.extras : stack ? splitExtras(stack, eff) : undefined;
   const cardMonth = monthTxs(card.id, monthOf(date), txs.filter((t) => t.id !== t0?.id));
 
   const pickCard = (id: string) => {
+    if (id === card.id) return; // 같은 카드를 다시 눌러도 고른 혜택을 지킨다
     const c = cards.find((x) => x.id === id);
-    const restore = !!t0?.benefitId && id === t0.cardId && !c?.benefits.some((b) => b.id === t0.benefitId);
-    setChanging(false); setCardId(id); setBenefitId(restore ? t0!.benefitId : null); setAutoPick(!restore);
+    const restore = !!t0 && id === t0.cardId; // 원래 카드로 돌아오면 저장된 선택으로
+    setChanging(false); setCardId(id); setAutoPick(!restore); setPicked(restore ? (t0!.extras ?? []).map((x) => x.benefitId) : null);
+    setBenefitId(restore ? t0!.benefitId : (c && matchBenefit(c, merchant)?.id) ?? null);
     setOverride(restore ? initialOverride(t0) : ''); setExclusion(restore ? t0!.exclusion : null);
-    setCounts(restore ? t0!.countsSpend : c ? spendDefault(c, null) : false);
+    setCounts(restore ? t0!.countsSpend !== false : c ? spendDefault(c, null) : false);
+  };
+  /** 다른 혜택을 고르면 함께 받는 혜택도 그에 맞춰 다시 정한다 */
+  const pickBenefit = (id: string | null) => {
+    if (id === benefitId) return;
+    setBenefitId(id); setPicked(null);
   };
   const onMerchant = (v: string) => {
     setMerchant(v);
-    if (autoPick) setBenefitId(matchBenefit(card, v)?.id ?? null);
+    if (autoPick) pickBenefit(matchBenefit(card, v)?.id ?? null);
   };
   const switchRefund = (next: boolean) => { if (next === refund) return; setRefund(next); setOverride(''); };
   const onAmount = (v: string) => {
@@ -740,6 +758,17 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
     setCounts(spendDefault(card, next));
   };
 
+  const benefitRow = (b: BenefitRule) => {
+    const rem = usageOf(card, b.id, monthOf(date), cardMonth).remaining;
+    const stores = storesOf(b);
+    return (
+      <button type="button" key={b.id} className={`bp-row${benefitId === b.id ? ' on' : ''}`} onClick={() => { pickBenefit(b.id); setAutoPick(false); setOverride(''); }}>
+        <span className="bp-name with-stores"><span>{b.name}</span>{match?.id === b.id && <em>추천</em>}{stores && <small>{stores}</small>}</span>
+        <span className="bp-meta"><span className="mono">{rateLabel(b)}</span>{!!b.minAmount && <span>{fmt(b.minAmount)}원+</span>}<span>{rem === Infinity ? '한도 없음' : rem ? `${fmt(rem)}원 남음` : '다 받음'}</span></span>
+      </button>
+    );
+  };
+
   const submit = () => {
     if (!date) return setErr('날짜를 입력해 주세요');
     if (benefitOnly) {
@@ -748,8 +777,8 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
     } else if (!amt) return setErr(refund ? '취소된 금액을 입력해 주세요' : '결제 금액을 입력해 주세요');
     onSave({
       id: t0?.id ?? uid('tx'), cardId: card.id, kind: benefitOnly ? 'benefit' : 'spend', date, amount: amt,
-      merchant: merchant.trim(), benefitId, benefitAmount: eff, autoAmount: saved.autoAmount,
-      categoryOverride: !benefitId && category !== 'general' ? category : undefined,
+      merchant: merchant.trim(), benefitId, benefitAmount: eff, autoAmount: saved.autoAmount, extras: extras?.length ? extras : undefined,
+      categoryOverride: !benefitOnly && category && category !== autoCategory ? category : undefined,
       countsSpend: benefitOnly ? false : card.target ? counts : false, exclusion: benefitOnly ? null : exclusion,
       note: t0?.note, createdAt: t0?.createdAt ?? Date.now(),
     }, !t0);
@@ -791,31 +820,33 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
           <button type="button" className="linkbtn" onClick={() => setChanging(true)}>다른 혜택으로 바꾸기</button></div>
       ) : (
       <div className="field"><label>혜택 영역 {match && <span className="lab-hint">가맹점으로 ‘{match.name}’ 잡았어요</span>}</label>
-        <div className="benpick">
+        {/* 추천 혜택을 맨 위에 둔다. key 가 바뀌면 목록 스크롤도 처음으로 돌아간다 */}
+        <div className="benpick" key={match?.id ?? 'none'}>
+          {match && benefitRow(match)}
           {!benefitOnly && (
-            <button type="button" className={`bp-row${!benefitId ? ' on' : ''}`} onClick={() => { setBenefitId(null); setAutoPick(false); setOverride(''); }}>
+            <button type="button" className={`bp-row${!benefitId ? ' on' : ''}`} onClick={() => { pickBenefit(null); setAutoPick(false); setOverride(''); }}>
               <span className="bp-name">혜택 없음</span><span className="bp-meta">실적만 기록</span></button>
           )}
-          {card.benefits.map((b) => {
-            const rem = usageOf(card, b.id, monthOf(date), cardMonth).remaining;
-            return (
-              <button type="button" key={b.id} className={`bp-row${benefitId === b.id ? ' on' : ''}`} onClick={() => { setBenefitId(b.id); setAutoPick(false); setOverride(''); }}>
-                <span className="bp-name">{b.name}{match?.id === b.id && <em>추천</em>}</span>
-                <span className="bp-meta"><span className="mono">{rateLabel(b)}</span>{!!b.minAmount && <span>{fmt(b.minAmount)}원+</span>}<span>{rem === Infinity ? '한도 없음' : rem ? `${fmt(rem)}원 남음` : '다 받음'}</span></span>
-              </button>
-            );
-          })}
+          {card.benefits.filter((b) => b.id !== match?.id).map(benefitRow)}
           {card.benefits.length === 0 && <div className="bp-empty">등록된 혜택이 없어요. 실적만 기록할 수 있어요.</div>}
         </div>
         {previousId && (
-          <button type="button" className="linkbtn" onClick={() => { setBenefitId(previousId); setOverride(initialOverride(t0)); setChanging(false); }}>원래 혜택으로 되돌리기</button>
+          <button type="button" className="linkbtn" onClick={() => { setBenefitId(previousId); setPicked(oldExtras); setOverride(initialOverride(t0)); setChanging(false); }}>원래 혜택으로 되돌리기</button>
         )}</div>
       )}
 
-      {!benefitOnly && !benefitId && (
+      {partners.length > 0 && (
+        <div className="field"><label>함께 받는 혜택 <span className="lab-hint">해당하면 눌러 주세요</span></label>
+          <div className="xchips">{partners.map((b) => (
+            <button type="button" key={b.id} className={`xchip cat${extraIds.includes(b.id) ? ' on' : ''}`} aria-pressed={extraIds.includes(b.id)}
+              onClick={() => { setPicked(toggleExtra(card, extraIds, b.id)); setOverride(''); }}>{b.name} {rateLabel(b)}</button>
+          ))}</div></div>
+      )}
+
+      {!benefitOnly && (
         <div className="field"><label>지출 분류</label>
-          <div className="xchips">{PAY_CATEGORIES.map((c) => (
-            <button type="button" key={c} className={`xchip cat${category === c ? ' on' : ''}`} aria-pressed={category === c} onClick={() => setCategory(c)}>{CATEGORY_LABEL[c]}</button>
+          <div className="xchips">{(autoCategory === 'all' ? ['all' as const, ...PAY_CATEGORIES] : PAY_CATEGORIES).map((c) => (
+            <button type="button" key={c} className={`xchip cat${(category ?? autoCategory) === c ? ' on' : ''}`} aria-pressed={(category ?? autoCategory) === c} onClick={() => setCategory(c === autoCategory ? null : c)}>{CATEGORY_LABEL[c]}</button>
           ))}</div></div>
       )}
 
@@ -827,10 +858,10 @@ function PaySheet({ init, cards, txs, today, activeCard, onSave, onDelete, onClo
           : (
             <>
               <div className="pv-top"><span>{refund ? '빠지는 혜택' : '예상 혜택'}<em>{manual ? '직접 입력' : saved.kept ? '저장된 금액' : '자동 계산'}</em></span><b className="mono">{fmt(eff)}원</b></div>
-              {saved.kept ? null : auto.reasons.length
-                ? <ul className="pv-why">{auto.reasons.map((r) => <li key={r}>{r}</li>)}</ul>
-                : <div className="pv-why ok">{ben.name} {rateLabel(ben)} {refund ? '만큼 빼요' : '적용'}</div>}
-              {manual && !saved.kept && <div className="pv-why ok">자동 계산은 {fmt(auto.amount)}원이에요</div>}
+              {!saved.kept && parts.map(({ benefit: b, e }) => (e.reasons.length
+                ? <ul className="pv-why" key={b.id}>{e.reasons.map((r) => <li key={r}>{parts.length > 1 ? `${b.name}: ${r}` : r}</li>)}</ul>
+                : <div className="pv-why ok" key={b.id}>{b.name} {rateLabel(b)} {refund ? '만큼 빼요' : '적용'}{parts.length > 1 && ` · ${signed(e.amount)}원`}</div>))}
+              {manual && !saved.kept && <div className="pv-why ok">자동 계산은 {fmt(auto)}원이에요</div>}
             </>
           )}
         {(ben || isPrevious) && (

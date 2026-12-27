@@ -51,6 +51,9 @@ export type Card = {
   sourceUrl?: string;
 };
 
+/** 한 결제에서 함께 받은 혜택의 몫 */
+export type ExtraBenefit = { benefitId: string; amount: number };
+
 export type Transaction = {
   id: string;
   cardId: string;
@@ -59,12 +62,13 @@ export type Transaction = {
   amount: number;
   merchant: string;
   benefitId: string | null;
-  benefitAmount: number;
+  benefitAmount: number;       // 함께 받은 혜택까지 더한 금액
+  extras?: ExtraBenefit[];     // benefitId 와 함께 받은 혜택
   autoAmount: number;
   countsSpend: boolean;
   exclusion: string | null;
   note?: string;
-  categoryOverride?: Category; // 혜택 없는 결제에서 직접 고른 분류
+  categoryOverride?: Category; // 직접 고른 지출 분류. 없으면 혜택의 분류를 따른다
   createdAt: number;
 };
 

@@ -34,9 +34,10 @@ export const guessCategory = (name: string): Category => BY_NAME.find(([re]) => 
 export const categoryOfBenefit = (b: BenefitRule, index: BenefitIndex): Category =>
   b.category ?? index[b.id]?.category ?? guessCategory(b.name);
 
-/** 혜택이 있는 결제는 혜택의 분류를 따르고, 일반 결제만 직접 고른 분류를 쓴다 */
+/** 직접 고른 분류가 먼저고, 없으면 혜택의 분류를 따른다 */
 export function categoryOf(t: Transaction, card: Card | undefined, index: BenefitIndex): Category {
-  if (!t.benefitId) return t.categoryOverride ?? 'general';
+  if (t.categoryOverride) return t.categoryOverride;
+  if (!t.benefitId) return 'general';
   const b = card?.benefits.find((x) => x.id === t.benefitId);
   return b ? categoryOfBenefit(b, index) : index[t.benefitId]?.category ?? 'general';
 }

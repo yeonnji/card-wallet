@@ -1,4 +1,5 @@
 import { dayLeft, perTxMax, poolLeft } from './limits';
+import { sharesOf } from './share';
 import type { BenefitRule, Card, Expected, Transaction } from './types';
 
 export const monthOf = (iso: string) => String(iso || '').slice(0, 7);
@@ -28,7 +29,7 @@ const capOf = (b?: BenefitRule) => (b?.limit === null ? Infinity : num(b?.limit)
 
 /** 혜택 사용량: benefitAmount 기준 (autoAmount 아님) */
 export function usageOf(card: Card, benefitId: string, month: string, txs: Transaction[]) {
-  const list = monthTxs(card.id, month, txs).filter((t) => t.benefitId === benefitId);
+  const list = sharesOf(monthTxs(card.id, month, txs), benefitId);
   const got = list.filter((t) => num(t.benefitAmount) > 0);
   const ben = card.benefits.find((b) => b.id === benefitId);
   const used = sum(list, 'benefitAmount');
@@ -53,9 +54,7 @@ export function expectedBenefit(
   excludeTxId?: string,
 ): Expected {
   const m = monthOf(date);
-  const mL = allTxs.filter(
-    (t) => t.cardId === card.id && t.benefitId === ben.id && t.id !== excludeTxId && monthOf(t.date) === m,
-  );
+  const mL = sharesOf(monthTxs(card.id, m, allTxs).filter((t) => t.id !== excludeTxId), ben.id);
   const used = sum(mL, 'benefitAmount');
   const got = mL.filter((t) => num(t.benefitAmount) > 0);
   const limit = capOf(ben);
@@ -94,7 +93,7 @@ export function expectedBenefit(
  * 정액 혜택은 남은 결제가 조건을 채우는지 알 수 없어 직접 입력한다.
  */
 export function refundBenefit(card: Card, ben: BenefitRule, amount: number, date: string, allTxs: Transaction[], excludeTxId?: string): Expected {
-  const list = monthTxs(card.id, monthOf(date), allTxs).filter((t) => t.benefitId === ben.id && t.id !== excludeTxId);
+  const list = sharesOf(monthTxs(card.id, monthOf(date), allTxs).filter((t) => t.id !== excludeTxId), ben.id);
   const used = Math.max(0, sum(list, 'benefitAmount'));
   // 혜택 계산에 들어간 결제 금액. 한도를 넘게 쓴 달은 일부를 취소해도 혜택이 그대로일 수 있다
   const eligible = sum(list.filter((t) => t.amount < 0 || num(t.benefitAmount) > 0 || t.amount >= num(ben.minAmount)), 'amount');

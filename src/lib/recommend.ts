@@ -1,4 +1,5 @@
 import { expectedBenefit, monthOf, shiftMonth, spendOf, usageOf } from './calc';
+import { recommendExtras, stackBenefit } from './stack';
 import type { BenefitRule, Card, Transaction } from './types';
 
 /* ---------- 검색어 ---------- */
@@ -136,6 +137,10 @@ export type Pick = {
   /** 계산에 쓴 결제 금액. 금액을 안 적었으면 기준 금액 */
   base: number;
   amount: number;
+  /** 함께 받는 혜택. amount 에 이미 더해져 있다 */
+  extras: { benefit: BenefitRule; amount: number }[];
+  /** 이 결제 수단을 써야 extras 를 모두 받는다 */
+  payWith?: string;
   partial: boolean;
   remaining: number;
   /** 이번 달 실적까지 남은 금액. 0이면 충족, 실적 조건이 없으면 null */
@@ -172,7 +177,7 @@ export function recommend({ cards, txs, query, amount, date }: {
       const wrongDay = (WEEKEND.has(b.id) && !weekend) ? '주말·공휴일에만 적용돼요' : (WEEKDAY.has(b.id) && weekend) ? '평일에만 적용돼요' : '';
       const ok = e.amount > 0 && !wrongDay;
       picks.push({
-        card, benefit: b, score, base, amount: ok ? e.amount : 0, partial: ok && e.amount < e.raw,
+        card, benefit: b, score, base, amount: ok ? e.amount : 0, extras: [], partial: ok && e.amount < e.raw,
         remaining: usageOf(card, b.id, month, txs).remaining, spendLeft,
         cautions: ok ? e.reasons : [], blocked: ok ? [] : [wrongDay || e.reasons[0] || '이 결제엔 혜택이 없어요'],
       });
@@ -181,6 +186,15 @@ export function recommend({ cards, txs, query, amount, date }: {
     const byScore = [...picks].sort((a, b) => b.score - a.score || b.amount / b.base - a.amount / a.base);
     const best = byScore.find((p) => !p.blocked.length);
     if (!best) { out.blocked.push(byScore[0]); return; }
+
+    const online = parsed.online || /배달|온라인|모바일|앱|공연/.test(best.benefit.name);
+    const more = recommendExtras(card, best.benefit, query, online);
+    const usable = more.ids.filter((id) => card.done?.[id] !== month);
+    const stacked = stackBenefit(card, best.benefit, usable, best.base, date, txs);
+    best.extras = stacked.extras.filter((x) => x.e.amount > 0).map((x) => ({ benefit: x.benefit, amount: x.e.amount }));
+    best.amount = stacked.total;
+    // 결제 수단이 필요한 혜택은 목록의 마지막에 있다
+    if (more.payWith && best.extras.some((x) => x.benefit.id === more.ids[more.ids.length - 1])) best.payWith = more.payWith;
 
     // 더 잘 맞는 혜택이 막혀서 다른 혜택을 추천하는 경우 이유를 알려 준다
     const missed = byScore[0] !== best && byScore[0].score > best.score ? byScore[0] : null;

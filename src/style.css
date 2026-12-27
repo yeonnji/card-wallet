@@ -401,19 +401,25 @@
   /* ---------- 시트 ---------- */
   .scrim { position: fixed; inset: 0; z-index: 60; background: rgba(8, 9, 11, .5); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
   .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 61;
-    max-height: 92vh; display: flex; flex-direction: column;
+    position: fixed; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 61;
+    max-height: calc(var(--vh, 100vh) * .92); display: flex; flex-direction: column;
     background: var(--surface); border-radius: 22px 22px 0 0;
     box-shadow: 0 -12px 44px rgba(0, 0, 0, .32);
     animation: sheetUp .24s cubic-bezier(.2, .85, .2, 1);
   }
   @keyframes sheetUp { from { transform: translateY(18px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
   @media (min-width: 620px) {
-    .sheet { left: 50%; right: auto; width: 560px; transform: translateX(-50%); bottom: 24px; border-radius: 22px; }
+    .sheet { left: 50%; right: auto; width: 560px; transform: translateX(-50%); bottom: calc(24px + var(--kb, 0px)); border-radius: 22px; }
     @keyframes sheetUp { from { transform: translate(-50%, 18px); opacity: .6; } to { transform: translate(-50%, 0); opacity: 1; } }
   }
   .grab { width: 38px; height: 4px; border-radius: 99px; background: var(--surface3); margin: 8px auto 2px; flex: 0 0 auto; }
   .sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 17px calc(18px + env(safe-area-inset-bottom)); }
+  /* 검색 창: 결과 수가 달라져도 높이와 입력란 위치를 지킨다 */
+  .sheet.tall { height: calc(var(--vh, 100vh) * .92); }
+  .sheet.tall .sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .sheet.tall .sheet-body > * { flex: none; }
+  .sheet.tall .benpick { flex: 1 0 120px; height: 0; max-height: none; }
+  .sheet.tall .bp-row { flex: none; }
   .shead { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0 12px; position: sticky; top: 0; background: var(--surface); z-index: 2; }
   .shead h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
   .shead .x { border: 0; background: var(--surface2); color: var(--ink2); width: 30px; height: 30px; border-radius: 99px; font-size: 13px; cursor: pointer; }
@@ -677,3 +683,9 @@
 .rec .btn{margin-top:11px}
 .rec-spend{margin-top:3px;font-size:12.5px;color:var(--ink2)}
 .rec-spend.met{color:var(--money)}
+/* 혜택 이름 옆 가맹점: 한 줄로 줄이고, 고른 혜택은 전부 보여 준다 */
+.bp-name.with-stores{flex:1 1 0;flex-wrap:wrap;row-gap:2px}
+.bp-name.with-stores>em{flex:none}
+.bp-name small{flex:1 1 80px;min-width:0;font-weight:500;font-size:10.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-name.stack small{flex:none;overflow:visible;white-space:normal}
+.bp-row.on .bp-name.with-stores small{flex:0 1 auto;white-space:normal;line-height:1.4}

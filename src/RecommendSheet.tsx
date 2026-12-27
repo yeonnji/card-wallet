@@ -6,6 +6,12 @@ import Sheet from './Sheet';
 
 const AMOUNTS: [number, string][] = [[5000, '5천'], [10000, '1만'], [30000, '3만'], [50000, '5만']];
 
+/** 함께 받는 혜택이 모두 비율이면 더해서 보여 준다 */
+const totalRate = (p: Pick) => {
+  const all = [p.benefit, ...p.extras.map((x) => x.benefit)];
+  return all.every((b) => b.type === 'rate') ? rateLabel({ ...p.benefit, rate: all.reduce((s, b) => s + (b.rate ?? 0), 0) }) : rateLabel(p.benefit);
+};
+
 function CardName({ p }: { p: Pick }) {
   return (
     <span className="rec-card">
@@ -18,14 +24,14 @@ function CardName({ p }: { p: Pick }) {
 
 export default function RecommendSheet({ cards, txs, today, onRecord, onClose }: {
   cards: Card[]; txs: Transaction[]; today: string; onClose: () => void;
-  onRecord: (init: { cardId: string; benefitId: string; amount: number; merchant: string }) => void;
+  onRecord: (init: { cardId: string; benefitId: string; extraIds: string[]; amount: number; merchant: string }) => void;
 }) {
   const [q, setQ] = useState('');
   const [amount, setAmount] = useState('');
   const amt = Math.max(0, Number(amount) || 0);
   const chips = useMemo(() => quickChips(cards, monthOf(today)), [cards, today]);
   const result = useMemo(() => recommend({ cards, txs, query: q, amount: amt, date: today }), [cards, txs, q, amt, today]);
-  const record = (p: Pick) => onRecord({ cardId: p.card.id, benefitId: p.benefit.id, amount: amt, merchant: q.trim() });
+  const record = (p: Pick) => onRecord({ cardId: p.card.id, benefitId: p.benefit.id, extraIds: p.extras.map((x) => x.benefit.id), amount: amt, merchant: q.trim() });
 
   return (
     <Sheet title="결제 카드 추천" onClose={onClose}>
@@ -51,12 +57,14 @@ export default function RecommendSheet({ cards, txs, today, onRecord, onClose }:
                 <span className="rec-rank">{i + 1}</span>
                 <CardName p={p} />
                 <span className="rec-amt">
-                  <b className="mono money">{amt ? `+${fmt(p.amount)}원` : rateLabel(p.benefit)}</b>
+                  <b className="mono money">{amt ? `+${fmt(p.amount)}원` : totalRate(p)}</b>
                   {!amt && <small>{fmt(p.base)}원 결제 시 +{fmt(p.amount)}원</small>}
                 </span>
               </div>
               <div className="rec-ben"><b>{p.benefit.name}</b>{!!amt && ` ${rateLabel(p.benefit)}`} · {p.remaining === Infinity ? '한도 없음' : `남은 한도 ${fmt(p.remaining)}원`}</div>
               {storesOf(p.benefit) && <div className="rec-ben">{storesOf(p.benefit)}</div>}
+              {p.extras.map((x) => <div className="rec-ben" key={x.benefit.id}>＋ <b>{x.benefit.name}</b> {rateLabel(x.benefit)} 함께 받음</div>)}
+              {p.payWith && <div className="rec-spend">{p.payWith}로 결제할 때 금액이에요</div>}
               {p.spendLeft !== null && <div className={`rec-spend${p.spendLeft ? '' : ' met'}`}>{p.spendLeft ? `이번 달 실적까지 ${fmt(p.spendLeft)}원 남음` : '이번 달 실적 충족 ✓'}</div>}
               {p.cautions.length > 0 && <ul className="rec-why">{p.cautions.map((x) => <li key={x} className={p.partial && x.startsWith('한도 잔여분') ? 'hot' : ''}>{x}</li>)}</ul>}
               <button type="button" className={`btn wide ${i === 0 ? 'primary' : 'ghost'}`} onClick={() => record(p)}>이 카드로 기록</button>

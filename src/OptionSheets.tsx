@@ -107,16 +107,16 @@ export function CatalogSheet({ catalog, owned, onPick, onCustom, onClose }: {
   }
 
   return (
-    <Sheet title="카드 추가" onClose={onClose}>
+    <Sheet title="카드 추가" onClose={onClose} tall>
+      <div className="field"><label htmlFor="cq">검색</label>
+        <input id="cq" type="text" placeholder={local ? '지역 또는 지역화폐 이름' : '카드 이름, 카드사, 지역화폐'} value={q} onChange={(e) => setQ(e.target.value)} autoFocus autoComplete="off" /></div>
       {!q.trim() && (
         <div className="seg kind" role="group" aria-label="종류">
           <button type="button" className={local ? '' : 'on'} aria-pressed={!local} onClick={() => setLocal(false)}>카드</button>
           <button type="button" className={local ? 'on' : ''} aria-pressed={local} onClick={() => setLocal(true)}>지역화폐</button>
         </div>
       )}
-      <div className="field"><label htmlFor="cq">검색</label>
-        <input id="cq" type="text" placeholder={local ? '지역 또는 지역화폐 이름' : '카드 이름, 카드사, 지역화폐'} value={q} onChange={(e) => setQ(e.target.value)} autoFocus autoComplete="off" /></div>
-      <div className="benpick" style={{ maxHeight: 340 }}>
+      <div className="benpick">
         {hits.length + locals.length + regions.length === 0 && <div className="bp-empty">검색 결과가 없어요. 아래에서 직접 카드를 만들 수 있어요.</div>}
         {hits.map((c) => {
           const count = c.variants.length;
