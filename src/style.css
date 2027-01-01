@@ -413,7 +413,7 @@
     @keyframes sheetUp { from { transform: translate(-50%, 18px); opacity: .6; } to { transform: translate(-50%, 0); opacity: 1; } }
   }
   .grab { width: 38px; height: 4px; border-radius: 99px; background: var(--surface3); margin: 8px auto 2px; flex: 0 0 auto; }
-  .sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 17px calc(18px + env(safe-area-inset-bottom)); }
+  .sheet-body { min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 17px calc(18px + env(safe-area-inset-bottom)); }
   /* 검색 창: 결과 수가 달라져도 높이와 입력란 위치를 지킨다 */
   .sheet.tall { height: calc(var(--vh, 100vh) * .92); }
   .sheet.tall .sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -502,10 +502,11 @@
   .xchip.on { background: var(--warn-soft); color: var(--warn); border-color: rgba(169, 80, 10, .3); }
   .formerr { margin: 4px 0 6px; font-size: 11.5px; font-weight: 700; color: var(--danger); }
   .sheet-foot {
-    display: flex; gap: 8px; margin-top: 14px; padding-top: 10px; padding-bottom: 2px;
-    position: sticky; bottom: 0; z-index: 3; background: var(--surface);
+    flex: none; display: flex; gap: 8px; z-index: 3; background: var(--surface);
+    padding: 10px 17px calc(14px + env(safe-area-inset-bottom)); border-radius: 0 0 22px 22px;
     box-shadow: 0 -12px 18px -14px rgba(0, 0, 0, .28);
   }
+  .sheet[data-kb] .sheet-foot { padding-top: 8px; padding-bottom: 8px; }
   .sheet-foot .btn { flex: 1; }
   .sheet-foot .btn.danger { flex: 0 0 auto; }
 
