@@ -18,11 +18,12 @@ import { storesOf } from './lib/recommend';
 import { usesBenefit } from './lib/share';
 import { autoExtras, splitExtras, stackable, stackBenefit, toggleExtra } from './lib/stack';
 import { benefitIndex, byCategory, CATEGORY_LABEL, categoryOf, categoryOfBenefit, guessCategory, PAY_CATEGORIES } from './lib/category';
-import { refOf, switchVariant, uniqueId } from './lib/options';
+import { refOf, refreshCards, switchVariant, uniqueId } from './lib/options';
 import { benefitToSave, initialOverride } from './lib/txSave';
 
 const CATALOG = catalogJson as unknown as CatalogCard[];
 const BENEFITS = benefitIndex(CATALOG);
+const fresh = (s: State): State => ({ ...s, cards: refreshCards(s.cards, CATALOG) });
 type Tab = 'wallet' | 'calendar' | 'tx' | 'backup';
 const TABS: [Tab, string][] = [['wallet', '지갑'], ['calendar', '달력'], ['tx', '결제'], ['backup', '백업']];
 type PayInit = { tx?: Transaction; amount?: number; merchant?: string; cardId?: string; benefitId?: string; extraIds?: string[]; benefitOnly?: boolean; date?: string };
@@ -32,7 +33,7 @@ type Pending = { card: Card; from: 'manage' | 'edit' | 'detail' };
 const sumBen = (txs: Transaction[]) => txs.reduce((s, t) => s + (Number(t.benefitAmount) || 0), 0);
 
 export default function App() {
-  const [state, setState] = useState<State>(load);
+  const [state, setState] = useState<State>(() => fresh(load()));
   const [tab, setTab] = useState<Tab>('wallet');
   const [cardId, setCardId] = useState<string | null>(null);
   const [filter, setFilter] = useState('all');
@@ -171,7 +172,7 @@ export default function App() {
           <TxView cards={cards} txs={state.txs} month={month} filter={filter} setFilter={setFilter}
             onNew={() => openPay({})} onEdit={(tx) => setPay({ tx })} />
         ) : (
-          <Backup state={state} onReplace={(s, m) => { setState(s); setToast(m); }} onToast={setToast} />
+          <Backup state={state} onReplace={(s, m) => { setState(fresh(s)); setToast(m); }} onToast={setToast} />
         )}
       </main>
       <nav className="seg tabbar" role="tablist" aria-label="화면">

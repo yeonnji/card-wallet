@@ -3,7 +3,7 @@ import raw from '../data/cards.json';
 import { pickLabel, payTotal, usageOf } from './calc';
 import { fromCatalog, type CatalogCard } from './catalog';
 import { benefitIndex, byCategory, CATEGORIES, categoryOf } from './category';
-import { matchesEntry, ownedKeys, refOf, switchVariant, uniqueId, variantSummary } from './options';
+import { matchesEntry, ownedKeys, refOf, refreshCards, switchVariant, uniqueId, variantSummary } from './options';
 import { benefitToSave } from './txSave';
 import type { BenefitRule, Card, Transaction } from './types';
 
@@ -109,5 +109,30 @@ describe('지출 분류', () => {
     expect(rows.reduce((s, r) => s + r.spend, 0)).toBe(payTotal(list));
     expect(rows.reduce((s, r) => s + r.benefit, 0)).toBe(1200);
     expect(pickLabel(rows.find((r) => r.category === 'subscription')!.txs)).toBe('—');
+  });
+});
+
+describe('추가한 카드에 새 카드 정보 반영', () => {
+  const old = (id: string): Card => {
+    const c = JSON.parse(JSON.stringify(flat.find((x) => x.id === id)!)) as Card;
+    c.verifiedAt = '2026-12-15';
+    c.benefits.forEach((b) => { if (b.period) b.period = { end: '2026-12-31' }; });
+    return c;
+  };
+  it('연장된 기간으로 바꾸고 직접 고친 내용은 남긴다', () => {
+    const own = { ...old('kb-youth-club-B').benefits[0], id: 'b_own', name: '직접 추가' };
+    const mine = { ...old('kb-youth-club-B'), name: '내 카드', target: 123000, order: 5, themeCustom: true, done: { 'kb-x': '2027-01' } };
+    mine.benefits = [...mine.benefits, own];
+    const [next] = refreshCards([mine], catalog);
+    expect(new Set(next.benefits.flatMap((b) => b.period?.end ?? []))).toEqual(new Set(['2027-01-31']));
+    expect(next).toMatchObject({ id: mine.id, name: '내 카드', target: 123000, order: 5, themeCustom: true, done: mine.done, variantKey: 'B', verifiedAt: '2027-01-01' });
+    expect(next.benefits[next.benefits.length - 1]).toMatchObject({ id: 'b_own' });
+    expect(refreshCards([next], catalog)[0]).toBe(next);
+  });
+  it('옵션 정보가 없던 예전 카드도 맞추고, 직접 만든 카드는 건드리지 않는다', () => {
+    const before = { ...legacy('kbank-one-check-' + entry('kbank-one-check').variants[1].key), verifiedAt: '2026-12-19' };
+    expect(refreshCards([before], catalog)[0]).toMatchObject({ variantKey: entry('kbank-one-check').variants[1].key, promoEnd: '2027-02-28' });
+    const custom = { ...before, id: 'custom_1' };
+    expect(refreshCards([custom], catalog)[0]).toBe(custom);
   });
 });

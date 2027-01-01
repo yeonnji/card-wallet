@@ -95,3 +95,12 @@ export function switchVariant(card: Card, entry: CatalogCard, key: string): Card
     unverified: next.unverified,
   };
 }
+
+/** 카드 목록이 새로 확인됐으면 이미 추가한 카드의 혜택도 맞춘다. 이름·색·순서·직접 추가한 혜택은 그대로 둔다 */
+export function refreshCards(cards: Card[], catalog: CatalogCard[]): Card[] {
+  return cards.map((card) => {
+    const ref = refOf(card, catalog);
+    if (!ref || !ref.entry.variants.some((v) => v.key === ref.key) || (card.verifiedAt ?? '') >= ref.entry.verifiedAt) return card;
+    return switchVariant(card, ref.entry, ref.key);
+  });
+}
